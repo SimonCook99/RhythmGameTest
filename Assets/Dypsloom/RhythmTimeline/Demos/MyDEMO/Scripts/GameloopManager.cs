@@ -24,7 +24,9 @@ public class GameloopManager : MonoBehaviour{
     public event EventHandler OnShowErrorLimitUI;
     public event EventHandler OnShowBossWarningUI;
     public event EventHandler OnShowPausePanelUI;
-    public event Action<float> OnUpdateEuphoriaUI;
+
+    public event EventHandler OnMultiplierChangedUI; //evento UI della barra del moltiplicatore
+    public event Action<float> OnUpdateEuphoriaUI; //evento UI della barra di euphoria
     public event Action<int, float> OnUpdateErrorLimitUI;
 
     public event EventHandler OnSongEndedUI;
@@ -52,9 +54,9 @@ public class GameloopManager : MonoBehaviour{
 
     [SerializeField] private List<LevelScoreSO> levelScoresList; //lista dei punteggi richiesti nei vari livelli
 
-    [SerializeField] private List<RhythmTimelineAsset> songChartsList; //lista del chart di tutte le canzoni presenti in game
+    [SerializeField] private List<RhythmTimelineAsset> currentSongChartsList; //lista del chart di tutte le canzoni presenti in game
 
-    [SerializeField] private List<RhythmTimelineAsset> bossChartsList; //lista dei chart delle canzoni boss, presenti ogni 5 canzoni 'normali' (anche se è una lista, per adesso il boss è 1)
+    [SerializeField] private List<RhythmTimelineAsset> currentBossChartsList; //lista dei chart delle canzoni boss, presenti ogni 5 canzoni 'normali' (anche se è una lista, per adesso il boss è 1)
     
     [SerializeField] private List<CardUpgradeSO> allUpgradesList; //lista che contiene tutti gli upgrades del gioco, che sarà poi modificata in base alle carte in possesso del giocatore
     [SerializeField] private List<CardDowngradeSO> allDowngradesList; //lista che contiene tutti gli downgrades del gioco, che sarà poi modificata in base alle carte in possesso del giocatore
@@ -143,7 +145,13 @@ public class GameloopManager : MonoBehaviour{
     }
 
     private void ChangeDifficulty(object sender, EventArgs e){
-        switch(difficultyAmountSO.difficultyAmount){
+
+        //prima di tutto aggiorno la lista dei chart e boss in base alla difficoltà selezionata
+        int difficultyAmount = difficultyAmountSO.difficultyAmount;
+        currentSongChartsList = ChartsManager.Instance.GetChartsList(difficultyAmount).Item1;
+        currentBossChartsList = ChartsManager.Instance.GetChartsList(difficultyAmount).Item2;
+
+        switch(difficultyAmount){
             case 2:
                 levelScoresList[0].requiredScore = 45000;
                 levelScoresList[1].requiredScore = 60000;
@@ -293,11 +301,11 @@ public class GameloopManager : MonoBehaviour{
 
         //PROBABILMENTE QUANDO IN FUTURO CI SARANNO PIU' CANZONI BOSS, QUESTA CONDIZIONE SARA' CAMBIATO IN CurrentLevelIndex %5 == 0 per indicare di scegliere una canzone random tra quelle boss
         if(currentLevelIndex == levelScoresList.Count - 1){
-            playableDirector.playableAsset = bossChartsList[UnityEngine.Random.Range(0, bossChartsList.Count)];
+            playableDirector.playableAsset = currentBossChartsList[UnityEngine.Random.Range(0, currentBossChartsList.Count)];
             OnShowBossWarningUI?.Invoke(this, EventArgs.Empty); //chiamo l'evento per mostrare il pannello di warning dell'arrivo del boss
         }else{
             //seleziona un chart iniziale random
-            playableDirector.playableAsset = songChartsList[UnityEngine.Random.Range(0, songChartsList.Count)];
+            playableDirector.playableAsset = currentSongChartsList[UnityEngine.Random.Range(0, currentSongChartsList.Count)];
             playableDirector.Play();
             state = State.Playing;
         }
@@ -324,6 +332,8 @@ public class GameloopManager : MonoBehaviour{
                 levelScore = currentLevelScore
             }
         );
+
+        OnMultiplierChangedUI?.Invoke(this, EventArgs.Empty);
     }
 
 
@@ -399,7 +409,7 @@ public class GameloopManager : MonoBehaviour{
         allDowngradesList.Remove(chosenCard.downgrade);
 
         //rimuovere anche la canzone appena fatta dalla lista globale dei charts
-        songChartsList.Remove(playableDirector.playableAsset.ConvertTo<RhythmTimelineAsset>());
+        currentSongChartsList.Remove(playableDirector.playableAsset.ConvertTo<RhythmTimelineAsset>());
 
         //aggiornare i vari valori, come l'indice, lo scoregoal da raggiungere, il counter di errori massimi ecc.
         currentLevelIndex++;
@@ -473,6 +483,9 @@ public class GameloopManager : MonoBehaviour{
                         euphoriaActive = true; //segno l'euphoria come attiva
                         scoreManager.SetMultiplier(scoreManager.GetMultiplier() * 2); //raddoppia il moltiplicatore attuale
                         
+                        Debug.Log("molt: " + scoreManager.GetMultiplier());
+                        Debug.Log("active: " + euphoriaActive);
+                        OnMultiplierChangedUI?.Invoke(this, EventArgs.Empty); //aggiorno la UI della barra del moltiplicatore
                         OnEuphoriaActivatedSound?.Invoke(this, EventArgs.Empty);
                         Debug.Log("Euphoria attivata, moltiplicatore raddoppiato!");
                     }
@@ -594,6 +607,8 @@ public class GameloopManager : MonoBehaviour{
             scoreManager.SetMultiplier(6 * euphoriaMultiplier);
         }
 
+        OnMultiplierChangedUI?.Invoke(this, EventArgs.Empty);
+
     }
 
     public List<CardSO> GetCardToChooseList(){
@@ -608,8 +623,17 @@ public class GameloopManager : MonoBehaviour{
         return scrollSpeedIncreaseIndex;
     }
 
+    //servirà a multiplierBarUI per cambiare colore alla barra se l'euphoria è attiva
+    public bool GetEuphoriaActive(){
+        return euphoriaActive;
+    }
+
     public State GetState(){
         return state;
+    }
+
+    public ScoreManager GetScoreManager(){
+        return scoreManager;
     }
 
     //questo metodo viene richiamato dall'UIManager quando deve partire il pannello di warning, e far partire la canzone poco dopo
