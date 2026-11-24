@@ -6,7 +6,6 @@ using Dypsloom.RhythmTimeline.Core.Managers;
 using Dypsloom.RhythmTimeline.Core.Notes;
 using Dypsloom.RhythmTimeline.Effects;
 using Dypsloom.RhythmTimeline.Scoring;
-using NUnit.Framework;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -189,29 +188,29 @@ public class GameloopManager : MonoBehaviour{
 
     private void HandleBreakChain(Note note, NoteAccuracy e){
 
+        if(!e.breakChain) return;
+
+        // 1) Double Error: funziona da solo
+        if(hasDoubleError && e.score < 0){
+            scoreManager.AddScore(e.score); // penalità applicata una seconda volta
+        }
+
         if(!hasMaxErrorLimit) return; //se non ha il downgrade max error limit, non serve fare controlli aggiuntivi
 
+        maxErrorLimitCounter++;
+        OnUpdateErrorLimitUI?.Invoke(maxErrorLimitCounter, maxErrorLimit); //aggiorno la UI del counter degli errori massimi
+        OnIncreasedMaxErrorLimitSound?.Invoke(this, EventArgs.Empty);
+        Debug.Log("Numero di errori: " + maxErrorLimitCounter);
 
-        if(e.breakChain){
+        if(hasDoubleError){
+            maxErrorLimitCounter++; //se il giocatore ha anche il downgrade double error, allora incremento una volta in più il contatore degli errori
+            OnUpdateErrorLimitUI?.Invoke(maxErrorLimitCounter, maxErrorLimit);
+            Debug.Log("Errore doppio, numero di errori: " + maxErrorLimitCounter);
 
-            maxErrorLimitCounter++;
-            OnUpdateErrorLimitUI?.Invoke(maxErrorLimitCounter, maxErrorLimit); //aggiorno la UI del counter degli errori massimi
-            OnIncreasedMaxErrorLimitSound?.Invoke(this, EventArgs.Empty);
-            Debug.Log("Numero di errori: " + maxErrorLimitCounter);
 
-            if(hasDoubleError){
-                maxErrorLimitCounter++; //se il giocatore ha anche il downgrade double error, allora incremento una volta in più il contatore degli errori
-                OnUpdateErrorLimitUI?.Invoke(maxErrorLimitCounter, maxErrorLimit);
-                Debug.Log("Errore doppio, numero di errori: " + maxErrorLimitCounter);
-
-                if(e.name == "Bad"){ //se il giocatore ha il downgrade double error, allora raddoppia anche la perdita di punti causata da un bad o miss
-                    scoreManager.AddScore(scoreSettingsSO.GetGoodNoteAccuracy(100).score); //sottraggo i punti come se fosse un bad, ma raddoppiati
-                }else if(e.name == "Miss"){
-                    scoreManager.AddScore(scoreSettingsSO.GetMissAccuracy().score);
-                }
-            }
-
+            //La sottrazione normale del punteggio della singola nota è gestita da dypsloom (in ScoreManager->AddNoteAccuracyScore)
         }
+        
 
         if(maxErrorLimitCounter >= maxErrorLimit){
             Debug.Log("Hai raggiunto il limite massimo di errori! Riprova il livello.");
@@ -234,6 +233,11 @@ public class GameloopManager : MonoBehaviour{
     }
 
     private void VictoryCheck(PlayableDirector director){
+
+        Debug.Log("VictoryCheck");
+
+        if(state != State.Playing) return; // evita esecuzioni durante game over, menu, ecc.
+
         if(scoreManager.GetScore() >= currentLevelScore.requiredScore){
             Debug.Log("Hai vinto il livello!");
 
@@ -310,7 +314,7 @@ public class GameloopManager : MonoBehaviour{
             state = State.Playing;
         }
 
-	    scoreManager.SetSong(playableDirector.playableAsset.ConvertTo<RhythmTimelineAsset>());
+	    scoreManager.SetSong(playableDirector.playableAsset as RhythmTimelineAsset);
 
         List<IEquipable> playerUpgradesList = Player.Instance.GetAllUpgradesList();
         List<IEquipable> playerDowngradesList = Player.Instance.GetAllDowngradesList();
@@ -409,7 +413,7 @@ public class GameloopManager : MonoBehaviour{
         allDowngradesList.Remove(chosenCard.downgrade);
 
         //rimuovere anche la canzone appena fatta dalla lista globale dei charts
-        currentSongChartsList.Remove(playableDirector.playableAsset.ConvertTo<RhythmTimelineAsset>());
+        currentSongChartsList.Remove(playableDirector.playableAsset as RhythmTimelineAsset);
 
         //aggiornare i vari valori, come l'indice, lo scoregoal da raggiungere, il counter di errori massimi ecc.
         currentLevelIndex++;
@@ -497,7 +501,7 @@ public class GameloopManager : MonoBehaviour{
                     scoreManager.AddScore(currentLevelScore.requiredScore * 2);
                     rhythmDirector.EndSong();
                     playableDirector.Stop();
-                    VictoryCheck(playableDirector);
+                    /* VictoryCheck(playableDirector); */
                 }
 
                 //gestione di cambio stato in pausa

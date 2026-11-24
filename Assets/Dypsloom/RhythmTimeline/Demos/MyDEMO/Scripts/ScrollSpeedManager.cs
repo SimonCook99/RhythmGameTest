@@ -1,6 +1,5 @@
 using System;
 using Dypsloom.RhythmTimeline.Core.Managers;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class ScrollSpeedManager : MonoBehaviour{
@@ -14,10 +13,10 @@ public class ScrollSpeedManager : MonoBehaviour{
     public void HandleScrollSpeed(object sender, CardManagerUI.CardChosenEventArgs e){
         //float newScrollSpeed;
 
-        switch(e.chosenCard.downgrade.name){
+        switch(e.chosenCard.downgrade.Name){
             case "Scrollspeed+ I":
                 Debug.Log("Scroll Speed I chosen, increasing note speed by 10%");
-                rhythmDirector.SetNoteSpeed(rhythmDirector.GetNoteSpeed() * 1.1f); //aumento la velocità del 20%
+                rhythmDirector.SetNoteSpeed(rhythmDirector.GetNoteSpeed() * 1.1f); //aumento la velocità del 10%
                 break;
             case "Scrollspeed+ II":
                 Debug.Log("Scroll Speed II chosen, increasing note speed by 30%");
@@ -34,5 +33,9 @@ public class ScrollSpeedManager : MonoBehaviour{
         }
 
         
+    }
+
+    private void OnDestroy(){
+        CardManagerUI.Instance.OnPlayerCardsListModified -= HandleScrollSpeed;
     }
 }

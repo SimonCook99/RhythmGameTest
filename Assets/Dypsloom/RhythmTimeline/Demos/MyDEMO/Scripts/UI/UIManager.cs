@@ -269,7 +269,7 @@ public class UIManager : MonoBehaviour{
         GameloopManager.Instance.OnShowPausePanelUI -= ShowPausePanelUI;
 
         GameloopManager.Instance.OnShowBossWarningUI -= ShowBossWarningUI;
-        GameloopManager.Instance.OnBossDefeatedUI += ShowCongratulationsPanel;
+        GameloopManager.Instance.OnBossDefeatedUI -= ShowCongratulationsPanel;
 
         GameloopManager.Instance.OnUpdateEuphoriaUI -= UpdateEuphoriaUI;
 
