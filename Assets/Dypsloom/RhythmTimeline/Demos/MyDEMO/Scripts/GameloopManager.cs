@@ -475,7 +475,8 @@ public class GameloopManager : MonoBehaviour{
                     //riporta il moltiplicatore al valore precedente e resetto i contatori di euphoria
                     if(euphoriaDuration <= 0){
                         scoreManager.SetMultiplier(scoreManager.GetMultiplier() / 2);
-                        euphoriaActive = false; 
+                        euphoriaActive = false;
+                        OnMultiplierChangedUI?.Invoke(this, EventArgs.Empty); 
                         euphoriaDuration = euphoriaDurationMax; //resetto la durata per la prossima volta
                         euphoriaCooldown = euphoriaCooldownMax; //resetto il cooldown per la prossima volta
                         Debug.Log("Euphoria finita, moltiplicatore reimpostato!");

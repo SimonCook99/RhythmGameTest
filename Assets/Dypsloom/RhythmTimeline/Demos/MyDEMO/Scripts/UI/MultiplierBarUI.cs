@@ -3,10 +3,9 @@ using System.Collections.Generic;
 using DTT.UI.ProceduralUI;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Rendering;
+using UnityEngine.UI;
 
-public class MultiplierBarUI : MonoBehaviour
-{
+public class MultiplierBarUI : MonoBehaviour{
 
     [SerializeField] private GameObject multiplierFillbar;
     [SerializeField] private TextMeshProUGUI multiplierText;
@@ -18,6 +17,30 @@ public class MultiplierBarUI : MonoBehaviour
     private ParticleSystem.MainModule particlesMain;
 
     private RoundedImage fillbarImage;
+
+
+    
+    //inizio codice AI
+    [SerializeField] private Image glow;
+    [SerializeField] private RectTransform shine;
+    private float intensity, glowAlpha;
+
+    private void SetEffects(Color color, float newIntensity){
+        glow.color = color;
+        intensity = newIntensity;
+    }
+
+    private void Update(){
+        //alone che pulsa
+        glowAlpha = Mathf.MoveTowards(glowAlpha, intensity, Time.deltaTime * 4f);
+        glow.canvasRenderer.SetAlpha(glowAlpha * Mathf.Lerp(0.5f, 0.9f, 0.5f + 0.5f * Mathf.Sin(Time.time * 5f)));
+
+        //riflesso che attraversa la barra, solo ai livelli massimi
+        bool showShine = intensity >= 1f;
+        if(shine.gameObject.activeSelf != showShine) shine.gameObject.SetActive(showShine);
+        if(showShine) shine.anchoredPosition = new Vector2(Mathf.Lerp(-120f, 120f, Mathf.Repeat(Time.time, 1.8f) / 0.8f), 0f);
+    }
+    //fine codice AI
 
 
     private void Awake(){
@@ -62,6 +85,7 @@ public class MultiplierBarUI : MonoBehaviour
                 break;
 
             case 5:
+                particles.Play();
                 SetMultiplierBarUI(4, 1.0f, "X5");
                 break;
             case 6:
@@ -107,14 +131,21 @@ public class MultiplierBarUI : MonoBehaviour
         fillbarImage.color = multiplierColors[colorIndex];
         multiplierText.color = multiplierColors[colorIndex];
         multiplierText.text = multiplierString;
+        particlesMain.startColor = multiplierColors[colorIndex];
+        particlesMain.simulationSpeed = 1f; // reset velocità dopo euphoria
         fillbarImage.fillAmount = fillAmount;
+
+        SetEffects(multiplierColors[colorIndex], colorIndex == 5 ? 1f : colorIndex == 4 ? 0.6f : 0f);
     }
 
     private void SetMultiplierBarEuphoriaUI(float fillAmount, string multiplierString){
         fillbarImage.color = euphoriaColor;
         multiplierText.color = euphoriaColor;
         multiplierText.text = multiplierString;
+        particlesMain.startColor = euphoriaColor;
         fillbarImage.fillAmount = fillAmount;
+
+        SetEffects(euphoriaColor, fillAmount >= 1f ? 1f : 0.5f);
     }
 
     private bool GetEuphoriaActive(){
