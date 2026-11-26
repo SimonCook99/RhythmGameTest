@@ -11,6 +11,8 @@ public class DifficultySettingsPanelUI : MonoBehaviour{
     public event EventHandler OnDifficultySelectedAudio;
 
     private CanvasGroup difficulyPanelCanvasGroup;
+
+    [SerializeField] private List<DifficultySettingsButtonUI> difficultyButtons; // in ordine: difficoltà 0, 1, 2, 3
     
     public static DifficultySettingsPanelUI instance;
 
@@ -18,6 +20,11 @@ public class DifficultySettingsPanelUI : MonoBehaviour{
         instance = this;
 
         difficulyPanelCanvasGroup = GetComponent<CanvasGroup>();
+    }
+
+    private void Start(){
+        int index = Mathf.Clamp(difficultyAmountSO.difficultyAmount, 0, difficultyButtons.Count - 1);
+        difficultyButtons[index].selectedDifficultyVisual(); // solo la modifica visiva, senza invocare l'evento audio
     }
 
     public void SetGameDifficulty(int difficultyAmount){

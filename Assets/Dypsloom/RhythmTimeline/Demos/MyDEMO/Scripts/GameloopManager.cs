@@ -118,6 +118,7 @@ public class GameloopManager : MonoBehaviour{
         currentLevelScore = levelScoresList[currentLevelIndex];
         cardToChooseList = new List<CardSO>();
         state = State.Menu;
+        Time.timeScale = 1;
 
         Instance = this;
     }
@@ -243,6 +244,7 @@ public class GameloopManager : MonoBehaviour{
 
             if(currentLevelIndex == levelScoresList.Count - 1){
                 OnBossDefeatedUI?.Invoke(this, EventArgs.Empty);
+                state = State.Menu; //cambio lo stato nella schermata di vittoria per non rimanere in playing
                 return;
             }
 

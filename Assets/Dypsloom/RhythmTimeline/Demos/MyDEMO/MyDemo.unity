@@ -6483,6 +6483,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DifficultySettingsPanelUI
   difficultyAmountSO: {fileID: 11400000, guid: 280693d57e4a23f4a955e40162b03f9e, type: 2}
+  difficultyButtons:
+  - {fileID: 1830712571}
+  - {fileID: 1062462776}
+  - {fileID: 1303487713}
+  - {fileID: 1842800734}
 --- !u!225 &913449642
 CanvasGroup:
   m_ObjectHideFlags: 0
