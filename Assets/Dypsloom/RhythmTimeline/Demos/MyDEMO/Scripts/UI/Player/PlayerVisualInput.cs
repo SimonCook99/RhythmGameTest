@@ -20,32 +20,56 @@ public class PlayerVisualInput : MonoBehaviour{
     [SerializeField] private RhythmInputManager rhythmInputManager;
     private SimpleInputActionKey[] trackInputsArray;
 
+    private Vector3[] defaultScales; //scala iniziale di ogni input, usata come valore assoluto di riferimento
+    private bool visualsReset = true; //evita di reimpostare le visuals a ogni frame quando non si è in Playing
+
     private void Awake(){
         trackInputsArray = rhythmInputManager.GetInputs();
+
+        defaultScales = new Vector3[inputsVisuals.Length];
+        for(int i = 0; i < inputsVisuals.Length; i++){
+            defaultScales[i] = inputsVisuals[i].inputSpriterenderer.transform.localScale;
+        }
     }
 
 
     private void Update(){
         if(GameloopManager.Instance.GetState() != GameloopManager.State.Playing){
+            //fuori dal Playing (pausa, scelta carte...) un rilascio andrebbe perso: riporto tutti gli input allo stato di default
+            if(!visualsReset){
+                ResetAllVisuals();
+            }
             return;
         }
 
+        visualsReset = false;
         CheckIfPressedInput();
     }
 
     private void CheckIfPressedInput(){
 
-        //trackInputsArray tiene traccia degli input di rhythmInputManager, e agisce tramite i metodi GeiInputDown e GetInputUp dello script SimpleInputActionKey 
+        //trackInputsArray tiene traccia degli input di rhythmInputManager, e agisce tramite i metodi GeiInputDown e GetInputUp dello script SimpleInputActionKey
         for(int i = 0; i < trackInputsArray.Length; i++){
             if(trackInputsArray[i].GetInputDown()){
                 inputsVisuals[i].inputSpriterenderer.sprite = inputsVisuals[i].pressedSprite;
-                inputsVisuals[i].inputSpriterenderer.transform.localScale += new Vector3(1f,1f,1f);
+                inputsVisuals[i].inputSpriterenderer.transform.localScale = defaultScales[i] + Vector3.one;
             }
 
             if(trackInputsArray[i].GetInputUp()){
-                inputsVisuals[i].inputSpriterenderer.sprite = inputsVisuals[i].defaultSprite;
-                inputsVisuals[i].inputSpriterenderer.transform.localScale -= new Vector3(1f,1f,1f);
+                SetDefaultVisual(i);
             }
         }
+    }
+
+    private void ResetAllVisuals(){
+        for(int i = 0; i < inputsVisuals.Length; i++){
+            SetDefaultVisual(i);
+        }
+        visualsReset = true;
+    }
+
+    private void SetDefaultVisual(int i){
+        inputsVisuals[i].inputSpriterenderer.sprite = inputsVisuals[i].defaultSprite;
+        inputsVisuals[i].inputSpriterenderer.transform.localScale = defaultScales[i];
     }
 }

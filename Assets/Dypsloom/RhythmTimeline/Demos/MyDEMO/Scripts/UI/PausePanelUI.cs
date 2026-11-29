@@ -63,17 +63,16 @@ public class PausePanelUI : MonoBehaviour{
             canvasGroup.blocksRaycasts = false;
 
             resumeTimer -= Time.unscaledDeltaTime;
-            Debug.Log("Dovrebbe ora incrementare il timer, timer: " + resumeTimer);
             countdownTextUI.text = Mathf.Ceil(resumeTimer).ToString();
 
             if(resumeTimer <= 0f){
-                OnResumeGame?.Invoke(this, EventArgs.Empty); //gameloopmanager ascolterà l'evento
-
-                //resetto i dati
+                //resetto i dati PRIMA di invocare l'evento: se un listener lancia un'eccezione,
+                //il countdown non rimane bloccato richiamando ResumeGame a ogni frame
                 countdownTextUI.gameObject.SetActive(false);
                 resumeTimer = 3f;
                 hasResumed = false;
 
+                OnResumeGame?.Invoke(this, EventArgs.Empty); //gameloopmanager ascolterà l'evento
             }
         }
     }

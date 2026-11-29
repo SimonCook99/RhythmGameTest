@@ -2,11 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Dypsloom.RhythmTimeline.Core;
+using Dypsloom.RhythmTimeline.Core.Input;
 using Dypsloom.RhythmTimeline.Core.Managers;
 using Dypsloom.RhythmTimeline.Core.Notes;
-using Dypsloom.RhythmTimeline.Effects;
 using Dypsloom.RhythmTimeline.Scoring;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Playables;
@@ -62,6 +61,8 @@ public class GameloopManager : MonoBehaviour{
     [SerializeField] private RhythmDirector rhythmDirector; //il rhythm director che gestisce la timeline del livello attuale
 
     [SerializeField] private PlayableDirector playableDirector;
+
+    [SerializeField] private RhythmInputManager rhythmInputManager; //per bloccare l'input delle note durante pausa e countdown
 
 
 
@@ -119,6 +120,11 @@ public class GameloopManager : MonoBehaviour{
         cardToChooseList = new List<CardSO>();
         state = State.Menu;
         Time.timeScale = 1;
+
+        //se il riferimento non è assegnato nell'Inspector, lo cerco nella scena
+        if(rhythmInputManager == null){
+            rhythmInputManager = FindFirstObjectByType<RhythmInputManager>();
+        }
 
         Instance = this;
     }
@@ -185,6 +191,9 @@ public class GameloopManager : MonoBehaviour{
         Time.timeScale = 1;
         AudioListener.pause = false;
         rhythmDirector.UnPause();
+
+        //riattivo l'input solo a fine countdown: i tasti lasciati durante la pausa vengono rilasciati ora
+        rhythmInputManager.SetInputBlocked(false);
     }
 
     private void HandleBreakChain(Note note, NoteAccuracy e){
@@ -472,7 +481,6 @@ public class GameloopManager : MonoBehaviour{
 
                     //qui il parametro passato alla UI è il valore normalizzato che corrisponde al fillamount che scende da 1 a 0 
                     OnUpdateEuphoriaUI?.Invoke(euphoriaDuration / euphoriaDurationMax);
-                    Debug.Log("Durata rimanente di Euphoria: " + euphoriaDuration + " secondi");
                 
                     //riporta il moltiplicatore al valore precedente e resetto i contatori di euphoria
                     if(euphoriaDuration <= 0){
@@ -532,6 +540,7 @@ public class GameloopManager : MonoBehaviour{
         //mi assicuro che il tasto funzioni solo quando il giocatore sta in play (e non ad esempio mentre sceglie la carta)
         if(state == State.Playing){
             state = State.Pause;
+            rhythmInputManager.SetInputBlocked(true); //durante pausa e countdown i tasti non arrivano alle note
             OnShowPausePanelUI?.Invoke(this, EventArgs.Empty);
         }
     }

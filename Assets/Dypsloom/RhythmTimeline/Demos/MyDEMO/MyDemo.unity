@@ -18200,26 +18200,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rhythm Director
       objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371657, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_PlayableAsset
+    - target: {fileID: 3321798695791371656, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
+      propertyPath: OutputAudioMixerGroup
       value: 
-      objectReference: {fileID: 11400000, guid: b2f658ee10c3df34092746877b45d4e4, type: 2}
-    - target: {fileID: 3321798695791371657, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_SceneBindings.Array.size
-      value: 65
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371657, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_SceneBindings.Array.data[62].key
-      value: 
-      objectReference: {fileID: -8061500592283294511, guid: bbf3c7f9c63601046a7cf503f1c46a82, type: 2}
-    - target: {fileID: 3321798695791371657, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_SceneBindings.Array.data[63].key
-      value: 
-      objectReference: {fileID: 254964114403673659, guid: 39e3b63a270433c488b06eb48eb600ca, type: 2}
-    - target: {fileID: 3321798695791371657, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_SceneBindings.Array.data[64].key
-      value: 
-      objectReference: {fileID: 254964114403673659, guid: b2f658ee10c3df34092746877b45d4e4, type: 2}
+      objectReference: {fileID: -1964147615449577372, guid: a7962faced78b9d48a6b95bad6aa39a8, type: 2}
     - target: {fileID: 3321798695791371657, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
       propertyPath: m_SceneBindings.Array.data[63].value
       value: 
@@ -18228,18 +18212,6 @@ PrefabInstance:
       propertyPath: m_SceneBindings.Array.data[64].value
       value: 
       objectReference: {fileID: 9021719783595813195}
-    - target: {fileID: 3321798695791371658, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_Bpm
-      value: 130
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371658, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_NoteSpeed
-      value: 0.07
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371658, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_SpawnTimeRange.x
-      value: 7
-      objectReference: {fileID: 0}
     - target: {fileID: 3321798695791371658, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
       propertyPath: 'm_TrackObjects.Array.data[0]'
       value: 
@@ -18295,146 +18267,6 @@ PrefabInstance:
     - target: {fileID: 3321798695791371659, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_DisableMouseInputInBuild
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_DisableMouseInputInEditor
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_DisableTouchInputInEditor
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[0].m_NewKey
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[1].m_NewKey
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[2].m_NewKey
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[3].m_NewKey
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[0].m_InputAction.m_SingletonActionBindings.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[1].m_InputAction.m_SingletonActionBindings.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[2].m_InputAction.m_SingletonActionBindings.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[3].m_InputAction.m_SingletonActionBindings.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[0].m_InputAction.m_SingletonActionBindings.Array.data[0].m_Id
-      value: dd7a1d98-be93-44b9-8e76-bd90f8c6cbb7
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[0].m_InputAction.m_SingletonActionBindings.Array.data[1].m_Id
-      value: 308dcf84-3b97-4e10-97eb-f284b3c9295f
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[1].m_InputAction.m_SingletonActionBindings.Array.data[0].m_Id
-      value: 1ea33054-e88c-42c4-8f1e-89ce8ec82c07
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[1].m_InputAction.m_SingletonActionBindings.Array.data[1].m_Id
-      value: aa4cd4da-3cc7-4a53-871a-8405480dab51
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[2].m_InputAction.m_SingletonActionBindings.Array.data[0].m_Id
-      value: 33910fb8-76e5-487d-bc75-b4c00ef96a41
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[2].m_InputAction.m_SingletonActionBindings.Array.data[1].m_Id
-      value: 4921751f-8b9b-498d-91b3-574ef4cbaa2f
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[3].m_InputAction.m_SingletonActionBindings.Array.data[0].m_Id
-      value: 0a583da3-6279-4e98-b585-816e14035e0b
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[3].m_InputAction.m_SingletonActionBindings.Array.data[1].m_Id
-      value: 16b89e75-a563-42af-a8fd-0b8f58fc1daf
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[0].m_InputAction.m_SingletonActionBindings.Array.data[0].m_Path
-      value: <Keyboard>/a
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[0].m_InputAction.m_SingletonActionBindings.Array.data[1].m_Path
-      value: <Keyboard>/leftArrow
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[1].m_InputAction.m_SingletonActionBindings.Array.data[0].m_Path
-      value: <Keyboard>/s
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[1].m_InputAction.m_SingletonActionBindings.Array.data[1].m_Path
-      value: <Keyboard>/downArrow
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[2].m_InputAction.m_SingletonActionBindings.Array.data[0].m_Path
-      value: <Keyboard>/w
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[2].m_InputAction.m_SingletonActionBindings.Array.data[1].m_Path
-      value: <Keyboard>/upArrow
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[3].m_InputAction.m_SingletonActionBindings.Array.data[0].m_Path
-      value: <Keyboard>/d
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[3].m_InputAction.m_SingletonActionBindings.Array.data[1].m_Path
-      value: <Keyboard>/rightArrow
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[0].m_InputAction.m_SingletonActionBindings.Array.data[0].m_Action
-      value: Input
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[0].m_InputAction.m_SingletonActionBindings.Array.data[1].m_Action
-      value: Input
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[1].m_InputAction.m_SingletonActionBindings.Array.data[0].m_Action
-      value: Input
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[1].m_InputAction.m_SingletonActionBindings.Array.data[1].m_Action
-      value: Input
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[2].m_InputAction.m_SingletonActionBindings.Array.data[0].m_Action
-      value: Input
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[2].m_InputAction.m_SingletonActionBindings.Array.data[1].m_Action
-      value: Input
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[3].m_InputAction.m_SingletonActionBindings.Array.data[0].m_Action
-      value: Input
-      objectReference: {fileID: 0}
-    - target: {fileID: 3321798695791371660, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
-      propertyPath: m_TrackInput.Array.data[3].m_InputAction.m_SingletonActionBindings.Array.data[1].m_Action
-      value: Input
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19238,7 +19070,13 @@ MonoBehaviour:
   maxErrorLimitIncreasedSound: {fileID: 8300000, guid: 4b24acbad0fa555419e3bcfd75429c7d, type: 3}
   bossWarningSound: {fileID: 8300000, guid: 81c83c1b0f5da8c44bdc2a3baaf47014, type: 3}
   bossDefeatedSound: {fileID: 8300000, guid: 1c85af63e7e354d4bac0d0cb333f781b, type: 3}
-  mainMixer: {fileID: 24100000, guid: 656b1462e1c672445af288a338698670, type: 2}
+  mainMixer: {fileID: 24100000, guid: a7962faced78b9d48a6b95bad6aa39a8, type: 2}
+  sfxGroup: {fileID: 0}
+  bossWarningVolume: 1
+  errorSoundVolume: 0.6
+  errorSoundMinInterval: 0.08
+  errorPitchRandomRange: 0.03
+  errorPitchAtLimit: 1.25
 --- !u!82 &9021719783595813198
 AudioSource:
   m_ObjectHideFlags: 0
@@ -19248,7 +19086,7 @@ AudioSource:
   m_GameObject: {fileID: 9021719783595813161}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 24300002, guid: 656b1462e1c672445af288a338698670, type: 2}
+  OutputAudioMixerGroup: {fileID: -1964147615449577372, guid: a7962faced78b9d48a6b95bad6aa39a8, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: e99521dbbb4b8b9468e14edc00934bee, type: 3}
   m_PlayOnAwake: 1

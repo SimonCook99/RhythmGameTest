@@ -49,7 +49,8 @@ public class UIManager : MonoBehaviour{
 
     void Awake(){
         startPanel.SetActive(true);
-        cardChoosingPanel.SetActive(false);
+        //cardChoosingPanel viene disattivato in Start: se lo disattivassi qui, l'Awake di CardManagerUI (che sta su quel pannello)
+        //potrebbe non essere eseguito, lasciando CardManagerUI.Instance nullo o riferito alla scena precedente
         /* gameOverPanel.SetActive(false); */
         
         pausePanelCanvasGroup = pausePanel.GetComponent<CanvasGroup>();
@@ -83,6 +84,9 @@ public class UIManager : MonoBehaviour{
     }
 
     void Start(){
+        //tutti gli Awake sono già stati eseguiti, quindi CardManagerUI.Instance è stato impostato
+        cardChoosingPanel.SetActive(false);
+
         GameloopManager.Instance.OnScoreGoalSet += ShowScoreToPass;
 
         GameloopManager.Instance.OnSongEndedUI += ShowCardChoosingPanel;
@@ -160,7 +164,6 @@ public class UIManager : MonoBehaviour{
     private void UpdateErrorLimitUI(int errorCounter, float errorLimit){
         //aggiorno la UI del counter degli errori massimi, ad esempio cambiando il testo o attivando/disattivando dei simboli
         errorLimitCounterText.text = errorCounter.ToString();
-        Debug.Log("Valore normalizzato: " + errorCounter / errorLimit);
         errorLimitCounterMeter.GetComponent<RoundedImage>().fillAmount = errorCounter / errorLimit;
     }
 
