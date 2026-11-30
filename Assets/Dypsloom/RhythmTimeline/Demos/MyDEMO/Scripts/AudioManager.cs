@@ -2,6 +2,13 @@ using System;
 using UnityEngine;
 using UnityEngine.Audio;
 
+//canali di volume regolabili dal giocatore, collegati ai parametri esposti del Main Mixer
+public enum VolumeChannel{
+    Master,
+    Music,
+    Sfx
+}
+
 public class AudioManager : MonoBehaviour{
 
     [SerializeField] private AudioClip cardAppearanceSound;
@@ -19,7 +26,7 @@ public class AudioManager : MonoBehaviour{
 
     [Header("Volumi dei singoli SFX (moltiplicano il volume del gruppo SFX del mixer)")]
     [Range(0f, 1f)] [SerializeField] private float bossWarningVolume = 1f;
-    [Range(0f, 1f)] [SerializeField] private float errorSoundVolume = 0.5f;
+    [Range(0f, 1f)] [SerializeField] private float errorSoundVolume = 0.6f;
 
     [Header("Suono errori (downgrade Max Error Limit)")]
     [Tooltip("Tempo minimo tra due suoni di errore, per evitare che si accavallino durante una serie di errori.")]
@@ -29,7 +36,7 @@ public class AudioManager : MonoBehaviour{
     [Tooltip("Pitch raggiunto quando il contatore degli errori arriva al limite massimo (parte da 1).")]
     [SerializeField] private float errorPitchAtLimit = 1.25f;
 
-    public static AudioManager instance;
+    public static AudioManager Instance {get; private set;}
 
     private AudioSource musicSource; //musica del menù, già presente sul GameObject
     private AudioSource sfxSource; //sorgente 2D condivisa da tutti gli SFX
@@ -38,8 +45,22 @@ public class AudioManager : MonoBehaviour{
     private float lastErrorSoundTime = -1f;
     private float errorRatio = 0f; //rapporto errori attuali / limite massimo (0 = nessun errore, 1 = limite raggiunto)
 
+    //VOLUMI DEL GIOCATORE: nomi dei parametri esposti nel mixer e chiavi dei PlayerPrefs, nello stesso ordine di VolumeChannel
+    private static readonly string[] MixerVolumeParameters = { "MasterVolume", "MusicVolume", "SFXVolume" };
+    private static readonly string[] VolumePrefsKeys = { "Volume_Master", "Volume_Music", "Volume_Sfx" };
+    private const float MinVolumeDb = -80f; //volume del mixer corrispondente al silenzio
+
+    private readonly float[] channelVolumes = { 1f, 1f, 1f }; //valori dei cursori, da 0 a 1 (1 = livello impostato nel mixer)
+    private readonly float[] channelBaseDb = { 0f, 0f, 0f }; //livello di ogni canale nel mixer, letto in Start
+    private bool mixerReady = false; //SetFloat funziona solo da Start in poi
+
     private void Awake(){
-        instance = this;
+        if(Instance != null && Instance != this){
+            Debug.LogError("C'è più di un AudioManager nella scena: questo viene disattivato.", gameObject);
+            enabled = false;
+            return;
+        }
+        Instance = this;
 
         //prendo la sorgente della musica PRIMA di aggiungere quelle degli SFX, così GetComponent non le confonde
         musicSource = GetComponent<AudioSource>();
@@ -53,6 +74,11 @@ public class AudioManager : MonoBehaviour{
 
         sfxSource = CreateSfxSource();
         errorSource = CreateSfxSource();
+
+        //leggo subito i volumi salvati (senza applicarli), così il pannello delle opzioni li trova già pronti nel suo Start
+        for(int i = 0; i < channelVolumes.Length; i++){
+            channelVolumes[i] = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumePrefsKeys[i], 1f));
+        }
     }
 
     //crea una sorgente 2D collegata al gruppo SFX del mixer
@@ -78,11 +104,61 @@ public class AudioManager : MonoBehaviour{
 
         CardManagerUI.Instance.OnCardClickSound += PlayCardClickSound;
 
-        DifficultySettingsPanelUI.instance.OnDifficultySelectedAudio += PlayDifficultySettingsSound;
+        DifficultySettingsPanelUI.Instance.OnDifficultySelectedAudio += PlayDifficultySettingsSound;
 
         //in caso di back to menù dalla schermata di pausa, mi assicuro che al ricaricamento della scena, l'audio riprenda normalmente alla schermata iniziale
         AudioListener.pause = false;
 
+        InitializeMixerVolumes();
+    }
+
+    //legge il livello di ogni canale impostato nel mixer e ci applica sopra i volumi del giocatore.
+    //va fatto in Start: in Awake Unity ignora SetFloat sui mixer
+    private void InitializeMixerVolumes(){
+        if(mainMixer == null) return;
+
+        for(int i = 0; i < MixerVolumeParameters.Length; i++){
+            //il mixer è un asset: i valori cambiati da codice restano in memoria anche dopo la ricarica della scena.
+            //ClearFloat riporta il parametro al valore dello snapshot, così il livello di partenza non si sposta a ogni ricarica
+            mainMixer.ClearFloat(MixerVolumeParameters[i]);
+
+            if(mainMixer.GetFloat(MixerVolumeParameters[i], out float baseDb)){
+                channelBaseDb[i] = baseDb;
+            }else{
+                Debug.LogWarning("Parametro \"" + MixerVolumeParameters[i] + "\" non trovato tra quelli esposti nel Main Mixer.");
+            }
+        }
+
+        mixerReady = true;
+
+        for(int i = 0; i < channelVolumes.Length; i++){
+            ApplyVolume(i);
+        }
+    }
+
+    //valore del cursore (0-1) per il canale richiesto
+    public float GetVolume(VolumeChannel channel){
+        return channelVolumes[(int)channel];
+    }
+
+    //imposta il volume di un canale (0 = silenzio, 1 = livello del mixer) e lo memorizza nei PlayerPrefs.
+    //il salvataggio su disco (PlayerPrefs.Save) viene fatto alla chiusura del pannello delle opzioni
+    public void SetVolume(VolumeChannel channel, float value){
+        int i = (int)channel;
+        channelVolumes[i] = Mathf.Clamp01(value);
+        PlayerPrefs.SetFloat(VolumePrefsKeys[i], channelVolumes[i]);
+        ApplyVolume(i);
+    }
+
+    private void ApplyVolume(int i){
+        if(!mixerReady) return;
+        mainMixer.SetFloat(MixerVolumeParameters[i], channelBaseDb[i] + LinearToDecibel(channelVolumes[i]));
+    }
+
+    //il volume si percepisce in modo logaritmico: 1 = 0 dB, 0.5 = circa -6 dB, 0.25 = circa -12 dB, 0 = silenzio
+    private static float LinearToDecibel(float value){
+        if(value <= 0.0001f) return MinVolumeDb;
+        return Mathf.Max(MinVolumeDb, 20f * Mathf.Log10(value));
     }
 
     //tutti gli SFX passano da qui
@@ -134,6 +210,17 @@ public class AudioManager : MonoBehaviour{
         musicSource.Stop();
     }
 
+    //usato dai test di calibrazione: mette in pausa la musica del menù e poi la fa ripartire dal punto in cui era
+    public void SetMenuMusicPaused(bool paused){
+        if(musicSource == null) return;
+
+        if(paused){
+            musicSource.Pause();
+        }else{
+            musicSource.UnPause();
+        }
+    }
+
     private void PlayCardAppearanceSound(object sender, EventArgs e){
         PlaySfx(cardAppearanceSound);
     }
@@ -143,18 +230,29 @@ public class AudioManager : MonoBehaviour{
     }
 
     void OnDestroy(){
-        UIManager.Instance.OnEuphoriaReadySound -= PlayEuphoriaReadySound;
-        UIManager.Instance.OnStopMenuSound -= StopAmbientMusic;
-        UIManager.Instance.OnBossWarningSound -= PlayBossWarningSound;
-        UIManager.Instance.OnBossDefeatedSound -= PlayBossDefeatedSound;
+        if(Instance == this) Instance = null;
 
-        GameloopManager.Instance.OnCardsAppearSound -= PlayCardAppearanceSound;
-        GameloopManager.Instance.OnEuphoriaActivatedSound -= PlayEuphoriaActivatedSound;
-        GameloopManager.Instance.OnIncreasedMaxErrorLimitSound -= PlayMaxErrorLimitSound;
-        GameloopManager.Instance.OnUpdateErrorLimitUI -= UpdateErrorRatio;
+        //durante il cambio scena gli altri manager possono essere già stati distrutti (e la loro Instance azzerata)
+        if(UIManager.Instance != null){
+            UIManager.Instance.OnEuphoriaReadySound -= PlayEuphoriaReadySound;
+            UIManager.Instance.OnStopMenuSound -= StopAmbientMusic;
+            UIManager.Instance.OnBossWarningSound -= PlayBossWarningSound;
+            UIManager.Instance.OnBossDefeatedSound -= PlayBossDefeatedSound;
+        }
 
-        CardManagerUI.Instance.OnCardClickSound -= PlayCardClickSound;
+        if(GameloopManager.Instance != null){
+            GameloopManager.Instance.OnCardsAppearSound -= PlayCardAppearanceSound;
+            GameloopManager.Instance.OnEuphoriaActivatedSound -= PlayEuphoriaActivatedSound;
+            GameloopManager.Instance.OnIncreasedMaxErrorLimitSound -= PlayMaxErrorLimitSound;
+            GameloopManager.Instance.OnUpdateErrorLimitUI -= UpdateErrorRatio;
+        }
 
-        DifficultySettingsPanelUI.instance.OnDifficultySelectedAudio -= PlayDifficultySettingsSound;
+        if(CardManagerUI.Instance != null){
+            CardManagerUI.Instance.OnCardClickSound -= PlayCardClickSound;
+        }
+
+        if(DifficultySettingsPanelUI.Instance != null){
+            DifficultySettingsPanelUI.Instance.OnDifficultySelectedAudio -= PlayDifficultySettingsSound;
+        }
     }
 }

@@ -419,7 +419,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1587133033856674524}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b8d77db154a94005bd37283618d6fb40, type: 3}
+  m_Script: {fileID: 11500000, guid: e91fa746faf04e0389aa00de9368d2a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_UpdateWithTimeline: 1
@@ -433,6 +433,8 @@ MonoBehaviour:
   m_ActiveLineColor: {r: 0.19607843, g: 0.7254902, b: 0.023529412, a: 1}
   m_AutoPerfectRelease: 1
   m_RemoveNoteIfMissed: 1
+  sustainPointsPerBeat: 50
+  sustainTicksPerBeat: 8
 --- !u!1 &2367465758212223605
 GameObject:
   m_ObjectHideFlags: 0

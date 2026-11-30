@@ -19,7 +19,7 @@ public class PausePanelUI : MonoBehaviour{
     private CanvasGroup canvasGroup; //canvas group del pannello di pausa
     private CanvasGroup yourCardsPanelCanvasGroup; //canvas group del pannello yourCards
 
-    public static PausePanelUI instance;
+    public static PausePanelUI Instance {get; private set;}
 
     public event EventHandler OnResumeGame;
     public event EventHandler OnShowYourCardsUI;
@@ -27,6 +27,12 @@ public class PausePanelUI : MonoBehaviour{
 
 
     private void Awake(){
+        if(Instance != null && Instance != this){
+            Debug.LogError("C'è più di un PausePanelUI nella scena: questo viene disattivato.", gameObject);
+            enabled = false;
+            return;
+        }
+        Instance = this;
 
         resumeTimer = 3f;
         hasResumed = false;
@@ -35,20 +41,18 @@ public class PausePanelUI : MonoBehaviour{
         //non posso disattivare yorCardsPanel altrimenti la prima volta che lo chiamo non ascolta l'evento
         //quindi prendo il suo canvasGroup e lo disattivo da lì, e lo riattivo nella funzione ShowYourCardsPanel
         yourCardsPanelCanvasGroup = yourCardsPanel.GetComponent<CanvasGroup>();
-        yourCardsPanelCanvasGroup.alpha = 0;
-        yourCardsPanelCanvasGroup.interactable = false;
-        yourCardsPanelCanvasGroup.blocksRaycasts = false;
+        yourCardsPanelCanvasGroup.Hide();
 
         resumeButton.onClick.AddListener(ResumeGame);
         yourCardsButton.onClick.AddListener(ShowYourCardsPanel);
+    }
 
-        instance = this;
+    private void OnDestroy(){
+        if(Instance == this) Instance = null;
     }
 
     private void ShowYourCardsPanel(){
-        yourCardsPanelCanvasGroup.alpha = 1;
-        yourCardsPanelCanvasGroup.interactable = true;
-        yourCardsPanelCanvasGroup.blocksRaycasts = true;
+        yourCardsPanelCanvasGroup.Show();
         
         OnShowYourCardsUI?.Invoke(this, EventArgs.Empty);
     }
@@ -58,9 +62,7 @@ public class PausePanelUI : MonoBehaviour{
             countdownTextUI.gameObject.SetActive(true);
 
             //rendo invisibile il pannello di pausa
-            canvasGroup.alpha = 0;
-            canvasGroup.interactable = false;
-            canvasGroup.blocksRaycasts = false;
+            canvasGroup.Hide();
 
             resumeTimer -= Time.unscaledDeltaTime;
             countdownTextUI.text = Mathf.Ceil(resumeTimer).ToString();

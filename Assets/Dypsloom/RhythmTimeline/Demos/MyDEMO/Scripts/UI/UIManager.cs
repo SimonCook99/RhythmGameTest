@@ -48,6 +48,13 @@ public class UIManager : MonoBehaviour{
     private CanvasGroup pausePanelCanvasGroup;
 
     void Awake(){
+        if(Instance != null && Instance != this){
+            Debug.LogError("C'è più di un UIManager nella scena: questo viene disattivato.", gameObject);
+            enabled = false;
+            return;
+        }
+        Instance = this;
+
         startPanel.SetActive(true);
         //cardChoosingPanel viene disattivato in Start: se lo disattivassi qui, l'Awake di CardManagerUI (che sta su quel pannello)
         //potrebbe non essere eseguito, lasciando CardManagerUI.Instance nullo o riferito alla scena precedente
@@ -56,9 +63,7 @@ public class UIManager : MonoBehaviour{
         pausePanelCanvasGroup = pausePanel.GetComponent<CanvasGroup>();
 
         //rendo inattivo il pannello di pausa
-        pausePanelCanvasGroup.alpha = 0;
-        pausePanelCanvasGroup.interactable = false;
-        pausePanelCanvasGroup.blocksRaycasts = false;
+        pausePanelCanvasGroup.Hide();
 
         /* difficultySettingsPanel.SetActive(false);
         optionsPanel.SetActive(false); */
@@ -74,13 +79,6 @@ public class UIManager : MonoBehaviour{
 
         bossWarningPanel.SetActive(false);
         congratulationsPanel.SetActive(false);
-
-        if(Instance != null && Instance != this){
-            Destroy(gameObject);
-            return;
-        }
-
-        Instance = this;
     }
 
     void Start(){
@@ -108,26 +106,19 @@ public class UIManager : MonoBehaviour{
     }
 
     public void ShowDifficultySettingsPanelUI(){
-        difficultySettingsCanvasGroup.alpha = 1;
-        difficultySettingsCanvasGroup.blocksRaycasts = true;
-        difficultySettingsCanvasGroup.interactable = true;
+        difficultySettingsCanvasGroup.Show();
         startCreditSongsText.gameObject.SetActive(false);
     }
 
     public void ShowOptionsPanelUI(){
-        optionsCanvasGroup.alpha = 1;
-        optionsCanvasGroup.blocksRaycasts = true;
-        optionsCanvasGroup.interactable = true;
+        optionsCanvasGroup.Show();
         startCreditSongsText.gameObject.SetActive(false);
     }
 
     private void ShowPausePanelUI(object sender, EventArgs e){
         //rendo visibile il pannello di pausa tramite canvasGroup
-        pausePanelCanvasGroup.alpha = 1;
-        pausePanelCanvasGroup.interactable = true;
-        pausePanelCanvasGroup.blocksRaycasts = true;
+        pausePanelCanvasGroup.Show();
     }
-
     private void ShowCongratulationsPanel(object sender, EventArgs e){
         congratulationsPanel.SetActive(true);
         OnBossDefeatedSound?.Invoke(this, EventArgs.Empty);
@@ -188,18 +179,16 @@ public class UIManager : MonoBehaviour{
     }
 
     private void ShowGameOverPanel(object sender, EventArgs e){
-        /* gameOverPanel?.SetActive(true); */
         if(gameOverPanel != null){
-
-            CanvasGroup gameoverCanvasGroup = gameOverPanel.GetComponent<CanvasGroup>();
-            gameoverCanvasGroup.alpha = 1;
-            gameoverCanvasGroup.interactable = true;
-            gameoverCanvasGroup.blocksRaycasts = true;
+            gameOverPanel.GetComponent<CanvasGroup>().Show();
         }
     }
 
     private void ShowCardChoosingPanel(object sender, EventArgs e){
-        cardChoosingPanel?.SetActive(true);
+        //con gli oggetti Unity uso il confronto esplicito: il "?." non riconosce un oggetto già distrutto
+        if(cardChoosingPanel != null){
+            cardChoosingPanel.SetActive(true);
+        }
 
         //chiamo il metodo in CardManagerUI che si occupa di ricavare le carte e mostrarle seguendo il template
         CardManagerUI.Instance.ShowCards();
@@ -225,34 +214,7 @@ public class UIManager : MonoBehaviour{
         OnGameStart?.Invoke(this, EventArgs.Empty);
     }
 
-    //funzione chiamata dal tasto di retry del gameover, che ricarica la scena
-    //ho provato la soluzione asincrona per chiamare il restartgame post caricamento scena, ma sembra che l'oggetto venga distrutto prima
-    //VEDI COME RISOLVERE IN CASO, MAGARI FACENDO UN RESET MANUALE DEI DATI INVECE DI CARICARE LA SCENA (anche se ho dei dubbi sulla lista dei charting) o eventualmente lasciare solo il tasto di back to menù
-    public void RestartGame(){
-        StartCoroutine(RestartNewGame());
-    }
-
-    private IEnumerator RestartNewGame(){
-        Debug.Log("Restarting game...");
-        var currentScene = SceneManager.GetActiveScene().name;
-
-        //caricamento asincrono della scena, per evitare blocchi durante il caricamento
-        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(currentScene);
-
-        while (!asyncLoad.isDone){
-            yield return null;
-        }
-
-        Debug.Log("Scene reloaded, starting game...");
-        StartGame(); //solo una volta completato il caricamento della scena, chiamo StartGame() per far partire il gioco
-    }
-
     public void BackToMainMenu(){
-        /* CanvasGroup gameoverCanvasGroup = gameOverPanel.GetComponent<CanvasGroup>();
-        gameoverCanvasGroup.alpha = 0;
-        gameoverCanvasGroup.interactable = false;
-        gameoverCanvasGroup.blocksRaycasts = false; */
-
         var currentScene = SceneManager.GetActiveScene().name;
         SceneManager.LoadScene(currentScene);
     }
@@ -262,23 +224,30 @@ public class UIManager : MonoBehaviour{
     }
 
     private void OnDestroy(){
-        GameloopManager.Instance.OnScoreGoalSet -= ShowScoreToPass;
-        GameloopManager.Instance.OnSongEndedUI -= ShowCardChoosingPanel;
-        GameloopManager.Instance.OnRunEnded -= ShowGameOverPanel;
+        if(Instance == this) Instance = null;
 
-        GameloopManager.Instance.OnShowEuphoriaUI -= ShowEuphoriaUI;
-        GameloopManager.Instance.OnShowErrorLimitUI -= ShowErrorLimitUI;
+        //durante il cambio scena gli altri manager possono essere già stati distrutti (e la loro Instance azzerata)
+        if(GameloopManager.Instance != null){
+            GameloopManager.Instance.OnScoreGoalSet -= ShowScoreToPass;
+            GameloopManager.Instance.OnSongEndedUI -= ShowCardChoosingPanel;
+            GameloopManager.Instance.OnRunEnded -= ShowGameOverPanel;
 
-        GameloopManager.Instance.OnShowPausePanelUI -= ShowPausePanelUI;
+            GameloopManager.Instance.OnShowEuphoriaUI -= ShowEuphoriaUI;
+            GameloopManager.Instance.OnShowErrorLimitUI -= ShowErrorLimitUI;
 
-        GameloopManager.Instance.OnShowBossWarningUI -= ShowBossWarningUI;
-        GameloopManager.Instance.OnBossDefeatedUI -= ShowCongratulationsPanel;
+            GameloopManager.Instance.OnShowPausePanelUI -= ShowPausePanelUI;
 
-        GameloopManager.Instance.OnUpdateEuphoriaUI -= UpdateEuphoriaUI;
+            GameloopManager.Instance.OnShowBossWarningUI -= ShowBossWarningUI;
+            GameloopManager.Instance.OnBossDefeatedUI -= ShowCongratulationsPanel;
 
-        GameloopManager.Instance.OnUpdateErrorLimitUI -= UpdateErrorLimitUI;
+            GameloopManager.Instance.OnUpdateEuphoriaUI -= UpdateEuphoriaUI;
 
-        ScoreChainbuffManager.Instance.OnChainBuffActivated -= ShowPointsBoostText;
+            GameloopManager.Instance.OnUpdateErrorLimitUI -= UpdateErrorLimitUI;
+        }
+
+        if(ScoreChainbuffManager.Instance != null){
+            ScoreChainbuffManager.Instance.OnChainBuffActivated -= ShowPointsBoostText;
+        }
     }
 
     public GameObject GetCardChoosingPanel(){

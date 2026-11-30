@@ -23,9 +23,18 @@ public class CardManagerUI : MonoBehaviour{
     public event EventHandler OnCardClickSound;
 
     void Awake(){
-        cardTemplate.SetActive(false);
-        
+        if(Instance != null && Instance != this){
+            Debug.LogError("C'è più di un CardManagerUI nella scena: questo viene disattivato.", gameObject);
+            enabled = false;
+            return;
+        }
         Instance = this;
+
+        cardTemplate.SetActive(false);
+    }
+
+    private void OnDestroy(){
+        if(Instance == this) Instance = null;
     }
 
 

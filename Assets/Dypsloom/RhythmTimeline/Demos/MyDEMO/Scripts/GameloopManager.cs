@@ -56,8 +56,14 @@ public class GameloopManager : MonoBehaviour{
 
     [SerializeField] private List<RhythmTimelineAsset> currentBossChartsList; //lista dei chart delle canzoni boss, presenti ogni 5 canzoni 'normali' (anche se è una lista, per adesso il boss è 1)
     
-    [SerializeField] private List<CardUpgradeSO> allUpgradesList; //lista che contiene tutti gli upgrades del gioco, che sarà poi modificata in base alle carte in possesso del giocatore
-    [SerializeField] private List<CardDowngradeSO> allDowngradesList; //lista che contiene tutti gli downgrades del gioco, che sarà poi modificata in base alle carte in possesso del giocatore
+    [SerializeField] private List<CardUpgradeSO> allUpgradesList; //lista di partenza di tutti gli upgrades del gioco (non viene modificata durante la partita)
+    [SerializeField] private List<CardDowngradeSO> allDowngradesList; //lista di partenza di tutti i downgrades del gioco (non viene modificata durante la partita)
+
+    //copie delle liste di partenza, modificate durante la partita in base alle carte scelte dal giocatore
+    private List<CardUpgradeSO> upgradesPool;
+    private List<CardDowngradeSO> downgradesPool;
+
+    private const int CardsToChoose = 3; //numero di carte proposte a fine canzone
     [SerializeField] private RhythmDirector rhythmDirector; //il rhythm director che gestisce la timeline del livello attuale
 
     [SerializeField] private PlayableDirector playableDirector;
@@ -79,9 +85,9 @@ public class GameloopManager : MonoBehaviour{
     
     [SerializeField] private bool hasEuphoria = false; //Variabile che monitora se il giocatore ha l'upgrade "Euphoria", che raddoppia temporaneamente il moltiplicatore
     [SerializeField] private float euphoriaDuration = 7f; //contatore della durata dell'effetto di euphoria, che scende da 7 secondi a 0 quando è attiva
-    [SerializeField] private const float euphoriaDurationMax = 7f; //durata dell'effetto di euphoria attiva
+    private const float euphoriaDurationMax = 7f; //durata dell'effetto di euphoria attiva
     [SerializeField] private float euphoriaCooldown = 20f; //contatore corrente che scenderà a partire dal valore cooldownMax
-    [SerializeField] private const float euphoriaCooldownMax = 20f; //Il giocatore potrà attivarlo dopo almeno 20 secondi
+    private const float euphoriaCooldownMax = 20f; //Il giocatore potrà attivarlo dopo almeno 20 secondi
     private bool euphoriaActive = false;
     
     /* [SerializeField] private int harderMultiplierCounter = 5; */ //quando il player ha il downgrade "HarderMultiplier", questo valore sarà sommato a quello base per settare il moltiplicatore
@@ -100,8 +106,10 @@ public class GameloopManager : MonoBehaviour{
     //[SerializeField] private List<CardDowngradeSO> scrollSpeedIncreaseListSO; //lista con i downgrade successivi di scrollspeed+ I
 
 
-    [SerializeField] private int[] defaultMultiplierChanges = new int[] {10, 20, 30, 40, 50}; //array che contiene i valori base a cui cambiare moltiplicatore, usato per resettare il contatore dell'harder multiplier a ogni inizio canzone
-    private bool hasChangedMultiplier = false; //variabile che monitora se è stato già modificato l'array di moltiplicatore (in caso il gicoatore abbia harder multiplier), in modo da non incrementare i valori a ripetizione
+    [SerializeField] private int[] defaultMultiplierChanges = new int[] {10, 20, 30, 40, 50}; //soglie di chain (in ordine crescente) a cui il moltiplicatore sale di 1. Non vengono mai modificate durante la partita
+    [SerializeField] private int harderMultiplierStep = 5; //con il downgrade Harder Multiplier, la soglia i-esima aumenta di step*(i+1): 10,20,30,40,50 => 15,30,45,60,75
+    private const int MaxMultiplierBase = 4; //moltiplicatore massimo senza l'upgrade X6 (Euphoria esclusa)
+    private const int MaxMultiplierWithX6 = 6; //moltiplicatore massimo con l'upgrade X6 (Euphoria esclusa)
     
     private float maxErrorLimit = 20f; //il numero iniziale di errori massimi concessi al giocatore quando raccoglie il downgrade "Max Error Limit"
     private int maxErrorLimitCounter = 0; //contatore che conterà il numero di volte in cui il giocatore romperà la combo con un bad o miss, arrivato a 20 sarà gameover
@@ -115,9 +123,21 @@ public class GameloopManager : MonoBehaviour{
 
 
     void Awake(){
+        if(Instance != null && Instance != this){
+            Debug.LogError("C'è più di un GameloopManager nella scena: questo viene disattivato.", gameObject);
+            enabled = false;
+            return;
+        }
+        Instance = this;
+
         currentLevelIndex = 0;
         currentLevelScore = levelScoresList[currentLevelIndex];
         cardToChooseList = new List<CardSO>();
+
+        //lavoro su copie: le liste dell'Inspector restano intatte e una nuova partita può ripartire da quelle
+        upgradesPool = new List<CardUpgradeSO>(allUpgradesList);
+        downgradesPool = new List<CardDowngradeSO>(allDowngradesList);
+
         state = State.Menu;
         Time.timeScale = 1;
 
@@ -125,8 +145,6 @@ public class GameloopManager : MonoBehaviour{
         if(rhythmInputManager == null){
             rhythmInputManager = FindFirstObjectByType<RhythmInputManager>();
         }
-
-        Instance = this;
     }
 
     void Start(){
@@ -140,8 +158,9 @@ public class GameloopManager : MonoBehaviour{
         playableDirector.stopped += VictoryCheck;
 
         scoreManager.OnNoteScore += HandleBreakChain;
+        scoreManager.OnNoteScore += HandleMultiplierOnNoteScore; //sostituisce i collegamenti di HandleMultiplier fatti nell'Inspector
 
-        PausePanelUI.instance.OnResumeGame += ResumeGame;
+        PausePanelUI.Instance.OnResumeGame += ResumeGame;
 
     }
 
@@ -154,8 +173,10 @@ public class GameloopManager : MonoBehaviour{
 
         //prima di tutto aggiorno la lista dei chart e boss in base alla difficoltà selezionata
         int difficultyAmount = difficultyAmountSO.difficultyAmount;
-        currentSongChartsList = ChartsManager.Instance.GetChartsList(difficultyAmount).Item1;
-        currentBossChartsList = ChartsManager.Instance.GetChartsList(difficultyAmount).Item2;
+        //copio le liste: rimuovendo le canzoni già giocate non devo modificare quelle di ChartsManager
+        var charts = ChartsManager.Instance.GetChartsList(difficultyAmount);
+        currentSongChartsList = new List<RhythmTimelineAsset>(charts.Item1);
+        currentBossChartsList = new List<RhythmTimelineAsset>(charts.Item2);
 
         switch(difficultyAmount){
             case 2:
@@ -286,27 +307,66 @@ public class GameloopManager : MonoBehaviour{
     }
 
 
+    //crea le carte da scegliere evitando i doppioni finché le liste lo permettono:
+    //1) prima cerca carte con upgrade E downgrade non ancora usati nelle altre carte
+    //2) poi carte con almeno uno dei due nuovo
+    //3) poi qualsiasi combinazione non ancora proposta
+    //4) solo se le combinazioni possibili sono meno delle carte da mostrare, accetta carte uguali
     private List<CardSO> CreateRandomCards(){
         List<CardSO> cardsList = new List<CardSO>();
 
-        for(int i = 0; i < 3; i++){
-
-            
-            int randomUpgradeIndex = UnityEngine.Random.Range(0, allUpgradesList.Count);
-            int randomDowngradeIndex = UnityEngine.Random.Range(0, allDowngradesList.Count);
-
-            CardSO card = ScriptableObject.CreateInstance<CardSO>();
-
-            card.upgrade = allUpgradesList[randomUpgradeIndex];
-            card.downgrade = allDowngradesList[randomDowngradeIndex];
-
-            cardsList.Add(card);
-            
+        if(upgradesPool.Count == 0 || downgradesPool.Count == 0){
+            Debug.LogError("Impossibile creare le carte: upgrade disponibili " + upgradesPool.Count + ", downgrade disponibili " + downgradesPool.Count + ". Aggiungi carte alle liste del GameloopManager.");
+            return cardsList;
         }
 
+        //tutte le combinazioni possibili upgrade + downgrade, in ordine casuale
+        List<(CardUpgradeSO up, CardDowngradeSO down)> combinations = new List<(CardUpgradeSO up, CardDowngradeSO down)>();
+        foreach(CardUpgradeSO upgrade in upgradesPool){
+            foreach(CardDowngradeSO downgrade in downgradesPool){
+                combinations.Add((upgrade, downgrade));
+            }
+        }
+        Shuffle(combinations);
+
+        List<(CardUpgradeSO up, CardDowngradeSO down)> chosen = new List<(CardUpgradeSO up, CardDowngradeSO down)>();
+
+        for(int pass = 0; pass < 3 && chosen.Count < CardsToChoose; pass++){
+            foreach(var combination in combinations){
+                if(chosen.Count >= CardsToChoose) break;
+                if(chosen.Contains(combination)) continue;
+
+                bool newUpgrade = !chosen.Exists(c => c.up == combination.up);
+                bool newDowngrade = !chosen.Exists(c => c.down == combination.down);
+
+                if(pass == 0 && !(newUpgrade && newDowngrade)) continue;
+                if(pass == 1 && !(newUpgrade || newDowngrade)) continue;
+
+                chosen.Add(combination);
+            }
+        }
+
+        //caso limite: meno combinazioni possibili che carte da mostrare
+        while(chosen.Count < CardsToChoose){
+            chosen.Add(combinations[UnityEngine.Random.Range(0, combinations.Count)]);
+        }
+
+        foreach(var combination in chosen){
+            CardSO card = ScriptableObject.CreateInstance<CardSO>();
+            card.upgrade = combination.up;
+            card.downgrade = combination.down;
+            cardsList.Add(card);
+        }
 
         return cardsList;
+    }
 
+    //mescola una lista sul posto (algoritmo di Fisher-Yates)
+    private void Shuffle<T>(List<T> list){
+        for(int i = list.Count - 1; i > 0; i--){
+            int j = UnityEngine.Random.Range(0, i + 1);
+            (list[i], list[j]) = (list[j], list[i]);
+        }
     }
 
     private void StartGame(object sender, EventArgs e){
@@ -314,11 +374,29 @@ public class GameloopManager : MonoBehaviour{
         //mi assicuro che a inizio brano, il timescale sia a 1 per mostrare correttamente le accuracy delle note
         Time.timeScale = 1;
 
+        //applico la calibrazione del giocatore (scheda Calibration delle opzioni) prima che parta la canzone
+        rhythmDirector.SetLatencyOffsets(LatencySettings.AudioOffsetMs, LatencySettings.VideoOffsetMs);
+
         //PROBABILMENTE QUANDO IN FUTURO CI SARANNO PIU' CANZONI BOSS, QUESTA CONDIZIONE SARA' CAMBIATO IN CurrentLevelIndex %5 == 0 per indicare di scegliere una canzone random tra quelle boss
         if(currentLevelIndex == levelScoresList.Count - 1){
+            if(currentBossChartsList.Count == 0){
+                Debug.LogError("Nessuna canzone boss per la difficoltà " + difficultyAmountSO.difficultyAmount + ": aggiungila in ChartsManager.");
+                return;
+            }
             playableDirector.playableAsset = currentBossChartsList[UnityEngine.Random.Range(0, currentBossChartsList.Count)];
             OnShowBossWarningUI?.Invoke(this, EventArgs.Empty); //chiamo l'evento per mostrare il pannello di warning dell'arrivo del boss
         }else{
+            //se le canzoni sono finite (più livelli che canzoni), ricarico la lista della difficoltà invece di bloccare il gioco
+            if(currentSongChartsList.Count == 0){
+                Debug.LogWarning("Canzoni esaurite al livello " + (currentLevelIndex + 1) + ": ricarico la lista della difficoltà. Aggiungi canzoni in ChartsManager per evitare ripetizioni.");
+                currentSongChartsList = new List<RhythmTimelineAsset>(ChartsManager.Instance.GetChartsList(difficultyAmountSO.difficultyAmount).Item1);
+
+                if(currentSongChartsList.Count == 0){
+                    Debug.LogError("Nessuna canzone per la difficoltà " + difficultyAmountSO.difficultyAmount + ": aggiungila in ChartsManager.");
+                    return;
+                }
+            }
+
             //seleziona un chart iniziale random
             playableDirector.playableAsset = currentSongChartsList[UnityEngine.Random.Range(0, currentSongChartsList.Count)];
             playableDirector.Play();
@@ -348,7 +426,9 @@ public class GameloopManager : MonoBehaviour{
             }
         );
 
-        OnMultiplierChangedUI?.Invoke(this, EventArgs.Empty);
+        //SetSong ha riportato il moltiplicatore a x1: lo ricalcolo subito (es. con X2 Base la prima nota della canzone deve già valere x2)
+        //HandleMultiplier aggiorna anche la UI della barra del moltiplicatore
+        HandleMultiplier();
     }
 
 
@@ -365,7 +445,7 @@ public class GameloopManager : MonoBehaviour{
         //se tra gli upgrade del giocatore c'è quello passato come parametro, allora cambio il valore della variabile booleana dedicata
         if(playerUpgradeOrDowngradeList.Find(x => x.Name == name) != null){
             toggle = true;
-            HandleMultiplier(); //(SPECIFICO PER X2 BASE) chiamo manualmente la funzione per aggiornare il moltiplicatore allo start, ancora prima di qualsiasi nota
+            //il moltiplicatore (es. X2 Base) viene ricalcolato alla fine di StartGame, dopo tutti questi controlli
         }
     }
 
@@ -381,10 +461,10 @@ public class GameloopManager : MonoBehaviour{
         
             if(chosedCard.upgrade.Name == name + " I"){
                 index++;
-                allUpgradesList.Add((CardUpgradeSO)progressionList[0]);
+                upgradesPool.Add((CardUpgradeSO)progressionList[0]);
             }else if (chosedCard.upgrade.Name == name + " II"){
                 index++;
-                allUpgradesList.Add((CardUpgradeSO)progressionList[1]);
+                upgradesPool.Add((CardUpgradeSO)progressionList[1]);
             }else if(chosedCard.upgrade.Name == name + " III"){
                 index++;
             }
@@ -393,10 +473,10 @@ public class GameloopManager : MonoBehaviour{
 
             if(chosedCard.downgrade.Name == name + " I"){
                 index++;
-                allDowngradesList.Add((CardDowngradeSO)progressionList[0]);
+                downgradesPool.Add((CardDowngradeSO)progressionList[0]);
             }else if (chosedCard.downgrade.Name == name + " II"){
                 index++;
-                allDowngradesList.Add((CardDowngradeSO)progressionList[1]);
+                downgradesPool.Add((CardDowngradeSO)progressionList[1]);
             }else if(chosedCard.downgrade.Name == name + " III"){
                 index++;
             }
@@ -409,7 +489,7 @@ public class GameloopManager : MonoBehaviour{
     public void NextLevel(CardSO chosenCard){
 
         //Rimuovere l'upgrade della carta dalla lista globale degli upgrade, in modo che non esca più come upgrade possibile per le carte future
-        allUpgradesList.Remove(chosenCard.upgrade);
+        upgradesPool.Remove(chosenCard.upgrade);
         
         
         //passo la card appena scelta, il nome dell'upgrade/downgrade da controllare, la lista di upgrade/downgrade in progressione di riferimento e l'indice relativo, utile a livello di gameplay
@@ -421,7 +501,7 @@ public class GameloopManager : MonoBehaviour{
 
 
         //Rimuovere il downgrade dalla lista globale degli downgrade, in modo che non esca più come upgrade possibile per le carte future
-        allDowngradesList.Remove(chosenCard.downgrade);
+        downgradesPool.Remove(chosenCard.downgrade);
 
         //rimuovere anche la canzone appena fatta dalla lista globale dei charts
         currentSongChartsList.Remove(playableDirector.playableAsset as RhythmTimelineAsset);
@@ -545,86 +625,49 @@ public class GameloopManager : MonoBehaviour{
         }
     }
 
-    //funzione messa nell'inspector, nello score event receiver script
+    //chiamata una volta per ogni nota giudicata (evento OnNoteScore, dopo che il punteggio della nota è stato aggiunto)
+    private void HandleMultiplierOnNoteScore(Note note, NoteAccuracy accuracy){
+        HandleMultiplier();
+    }
+
+    //calcola il moltiplicatore a partire dalla chain attuale e dagli upgrade/downgrade del giocatore
     public void HandleMultiplier(){
 
         int currentChain = scoreManager.GetChain();
 
-        //moltiplicatore dell'euphoria, di default inattivo (x1) e che diventa x2 quando attivo
-        int euphoriaMultiplier = 1;
+        //1) quante soglie di chain sono state raggiunte (da 0 a 5): ognuna vale +1 al moltiplicatore
+        int thresholdsReached = 0;
+        for(int i = 0; i < defaultMultiplierChanges.Length; i++){
+            if(currentChain >= GetMultiplierThreshold(i)){
+                thresholdsReached++;
+            }
+        }
 
+        //2) si parte da x1, +1 per ogni soglia raggiunta, +1 se il giocatore ha l'upgrade X2 Base
+        int multiplier = 1 + thresholdsReached + (hasPlayerX2Base ? 1 : 0);
+
+        //3) tetto massimo: x4 normalmente, x6 solo con l'upgrade X6
+        int maxMultiplier = hasPlayerX6 ? MaxMultiplierWithX6 : MaxMultiplierBase;
+        multiplier = Mathf.Min(multiplier, maxMultiplier);
+
+        //4) Euphoria attiva raddoppia il risultato (anche oltre il tetto: x8, x10, x12)
         if(euphoriaActive){
-            euphoriaMultiplier = 2;
+            multiplier *= 2;
         }
 
-        if(hasHarderMultiplier && !hasChangedMultiplier){
-            defaultMultiplierChanges[0] += 5; //valore minimo per il x2 (10 => 15)
-            defaultMultiplierChanges[1] += 10; //valore minimo per il x3 (20 => 30)
-            defaultMultiplierChanges[2] += 15; //valore minimo per il x4 (30 => 45)
-            defaultMultiplierChanges[3] += 20; //valore minimo per il x5 (40 => 60)
-            defaultMultiplierChanges[4] += 25; //valore minimo per il x6 (50 => 75)
-            
-            hasChangedMultiplier = true; //l'incremento viene fatto solo una volta
-        }
-
-        /* Debug.Log("HandlePointsAndMultiplier"); */
-
-        //Se il player ha l'upgrade X2 Base, allora il moltiplicatore partirà da x2
-        if(currentChain < defaultMultiplierChanges[0]){
-            if(hasPlayerX2Base){
-                scoreManager.SetMultiplier(2 * euphoriaMultiplier);
-            } else {
-                scoreManager.SetMultiplier(1 * euphoriaMultiplier);
-            }
-        }
-
-        if(currentChain >= defaultMultiplierChanges[0] && currentChain < defaultMultiplierChanges[1]){
-            
-            if(hasPlayerX2Base){ //se il giocatore ha il x2 base, il moltiplicatore sarà x3
-                scoreManager.SetMultiplier(3 * euphoriaMultiplier);
-            } else {
-                scoreManager.SetMultiplier(2 * euphoriaMultiplier);
-            }
-        }
-
-        if(currentChain >= defaultMultiplierChanges[1] && currentChain < defaultMultiplierChanges[2]){
-
-            if(hasPlayerX2Base){
-                scoreManager.SetMultiplier(4 * euphoriaMultiplier);
-            } else {
-                scoreManager.SetMultiplier(3 * euphoriaMultiplier);
-            }
-            
-        }
-
-        if(currentChain >= defaultMultiplierChanges[2] && currentChain < defaultMultiplierChanges[3]){
-
-            //il moltiplicatore può andare a x5 in anticipo solo se il giocatore ha sia il x2 base che il x6 raggiungibile
-            if(hasPlayerX2Base && hasPlayerX6){
-                scoreManager.SetMultiplier(5 * euphoriaMultiplier);
-            }else{
-                scoreManager.SetMultiplier(4 * euphoriaMultiplier);
-            }
-
-        }
-
-        //il moltiplicatore può andare a x5 o x6 SOLO se ha l'upgrade x6 dedicato
-        if(hasPlayerX6 && currentChain >= defaultMultiplierChanges[3] && currentChain < defaultMultiplierChanges[4]){
-
-            //se ha anche il x2 base, allora il giocatore raggiungere il x6 in anticipo
-            if(hasPlayerX2Base){
-                scoreManager.SetMultiplier(6 * euphoriaMultiplier);
-            } else {
-                scoreManager.SetMultiplier(5 * euphoriaMultiplier);
-            }
-        }
-
-        if(hasPlayerX6 && currentChain >= defaultMultiplierChanges[4]){
-            scoreManager.SetMultiplier(6 * euphoriaMultiplier);
-        }
-
+        scoreManager.SetMultiplier(multiplier);
         OnMultiplierChangedUI?.Invoke(this, EventArgs.Empty);
+    }
 
+    //soglia di chain per il livello i del moltiplicatore, alzata dal downgrade Harder Multiplier (l'array di base non viene mai modificato)
+    private int GetMultiplierThreshold(int i){
+        int threshold = defaultMultiplierChanges[i];
+
+        if(hasHarderMultiplier){
+            threshold += harderMultiplierStep * (i + 1);
+        }
+
+        return threshold;
     }
 
     public List<CardSO> GetCardToChooseList(){
@@ -658,8 +701,23 @@ public class GameloopManager : MonoBehaviour{
     }
 
     private void OnDestroy(){
-        UIManager.Instance.OnGameStart -= StartGame;
-        playableDirector.stopped -= VictoryCheck;
-        scoreManager.OnNoteScore -= HandleBreakChain;
+        if(Instance == this) Instance = null;
+
+        //durante il cambio scena gli altri manager possono essere già stati distrutti (e la loro Instance azzerata)
+        if(UIManager.Instance != null){
+            UIManager.Instance.OnDifficultyChanged -= ChangeDifficulty;
+            UIManager.Instance.OnGameStart -= StartGame;
+            UIManager.Instance.OnGameStartAfterBossWarning -= ChangeGameStateAfterBossWarningPanel;
+        }
+
+        if(PausePanelUI.Instance != null){
+            PausePanelUI.Instance.OnResumeGame -= ResumeGame;
+        }
+
+        if(playableDirector != null) playableDirector.stopped -= VictoryCheck;
+        if(scoreManager != null){
+            scoreManager.OnNoteScore -= HandleBreakChain;
+            scoreManager.OnNoteScore -= HandleMultiplierOnNoteScore;
+        }
     }
 }

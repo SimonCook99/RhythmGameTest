@@ -36,6 +36,8 @@ public class ScrollSpeedManager : MonoBehaviour{
     }
 
     private void OnDestroy(){
-        CardManagerUI.Instance.OnPlayerCardsListModified -= HandleScrollSpeed;
+        if(CardManagerUI.Instance != null){
+            CardManagerUI.Instance.OnPlayerCardsListModified -= HandleScrollSpeed;
+        }
     }
 }

@@ -17,17 +17,13 @@ public class YourCardsPanelUI : MonoBehaviour{
 
         CanvasGroup canvasGroup = GetComponent<CanvasGroup>();
 
-        backToPauseButton.onClick.AddListener(() => {
-            canvasGroup.alpha = 0;
-            canvasGroup.interactable = false;
-            canvasGroup.blocksRaycasts = false;
-        });
+        backToPauseButton.onClick.AddListener(() => canvasGroup.Hide());
 
         cardTemplate.SetActive(false);
     }
 
     void Start(){
-        PausePanelUI.instance.OnShowYourCardsUI += ShowPlayerCards;
+        PausePanelUI.Instance.OnShowYourCardsUI += ShowPlayerCards;
     }
 
     private void ShowPlayerCards(object sender, EventArgs e){

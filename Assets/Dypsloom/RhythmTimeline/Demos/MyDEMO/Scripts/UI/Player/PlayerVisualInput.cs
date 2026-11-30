@@ -42,8 +42,26 @@ public class PlayerVisualInput : MonoBehaviour{
             return;
         }
 
-        visualsReset = false;
+        //primo frame di gioco dopo pausa o scelta carte: i tasti ancora tenuti premuti tornano visivamente "premuti"
+        if(visualsReset){
+            SyncWithHeldKeys();
+            visualsReset = false;
+        }
+
         CheckIfPressedInput();
+    }
+
+    private void SyncWithHeldKeys(){
+        for(int i = 0; i < trackInputsArray.Length && i < inputsVisuals.Length; i++){
+            if(trackInputsArray[i].GetInput()){
+                SetPressedVisual(i);
+            }
+        }
+    }
+
+    private void SetPressedVisual(int i){
+        inputsVisuals[i].inputSpriterenderer.sprite = inputsVisuals[i].pressedSprite;
+        inputsVisuals[i].inputSpriterenderer.transform.localScale = defaultScales[i] + Vector3.one;
     }
 
     private void CheckIfPressedInput(){
@@ -51,8 +69,7 @@ public class PlayerVisualInput : MonoBehaviour{
         //trackInputsArray tiene traccia degli input di rhythmInputManager, e agisce tramite i metodi GeiInputDown e GetInputUp dello script SimpleInputActionKey
         for(int i = 0; i < trackInputsArray.Length; i++){
             if(trackInputsArray[i].GetInputDown()){
-                inputsVisuals[i].inputSpriterenderer.sprite = inputsVisuals[i].pressedSprite;
-                inputsVisuals[i].inputSpriterenderer.transform.localScale = defaultScales[i] + Vector3.one;
+                SetPressedVisual(i);
             }
 
             if(trackInputsArray[i].GetInputUp()){

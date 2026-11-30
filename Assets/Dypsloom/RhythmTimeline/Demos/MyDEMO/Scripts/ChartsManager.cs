@@ -16,7 +16,16 @@ public class ChartsManager : MonoBehaviour{
     public static ChartsManager Instance { get; private set; }
 
     private void Awake(){
+        if(Instance != null && Instance != this){
+            Debug.LogError("C'è più di un ChartsManager nella scena: questo viene disattivato.", gameObject);
+            enabled = false;
+            return;
+        }
         Instance = this;
+    }
+
+    private void OnDestroy(){
+        if(Instance == this) Instance = null;
     }
 
 

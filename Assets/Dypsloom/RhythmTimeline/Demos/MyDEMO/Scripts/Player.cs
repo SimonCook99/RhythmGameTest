@@ -9,8 +9,14 @@ public class Player : MonoBehaviour
     public static Player Instance {get; private set;}
 
     void Awake(){
-        playerCardsList = new List<CardSO>();
+        if(Instance != null && Instance != this){
+            Debug.LogError("C'è più di un Player nella scena: questo viene disattivato.", gameObject);
+            enabled = false;
+            return;
+        }
         Instance = this;
+
+        playerCardsList = new List<CardSO>();
     }
 
     void Start(){
@@ -68,6 +74,14 @@ public class Player : MonoBehaviour
     }
 
     private void OnDestroy(){
-        CardManagerUI.Instance.OnPlayerCardsListModified -= UpdatePlayerCardsList;
+        if(Instance == this) Instance = null;
+
+        if(CardManagerUI.Instance != null){
+            CardManagerUI.Instance.OnPlayerCardsListModified -= UpdatePlayerCardsList;
+        }
+
+        if(GameloopManager.Instance != null){
+            GameloopManager.Instance.OnRunEnded -= GameOver;
+        }
     }
 }

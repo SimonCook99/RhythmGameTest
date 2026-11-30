@@ -14,12 +14,21 @@ public class DifficultySettingsPanelUI : MonoBehaviour{
 
     [SerializeField] private List<DifficultySettingsButtonUI> difficultyButtons; // in ordine: difficoltà 0, 1, 2, 3
     
-    public static DifficultySettingsPanelUI instance;
+    public static DifficultySettingsPanelUI Instance {get; private set;}
 
     private void Awake(){
-        instance = this;
+        if(Instance != null && Instance != this){
+            Debug.LogError("C'è più di un DifficultySettingsPanelUI nella scena: questo viene disattivato.", gameObject);
+            enabled = false;
+            return;
+        }
+        Instance = this;
 
         difficulyPanelCanvasGroup = GetComponent<CanvasGroup>();
+    }
+
+    private void OnDestroy(){
+        if(Instance == this) Instance = null;
     }
 
     private void Start(){
@@ -33,9 +42,7 @@ public class DifficultySettingsPanelUI : MonoBehaviour{
     }
 
     public void HideDifficultyPanel(){
-        difficulyPanelCanvasGroup.alpha = 0;
-        difficulyPanelCanvasGroup.blocksRaycasts = false;
-        difficulyPanelCanvasGroup.interactable = false;
+        difficulyPanelCanvasGroup.Hide();
     }
 
 }
