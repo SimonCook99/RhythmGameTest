@@ -9,6 +9,7 @@ using Dypsloom.RhythmTimeline.Scoring;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Playables;
+using UnityEngine.Timeline;
 
 public class GameloopManager : MonoBehaviour{
 
@@ -384,6 +385,7 @@ public class GameloopManager : MonoBehaviour{
                 return;
             }
             playableDirector.playableAsset = currentBossChartsList[UnityEngine.Random.Range(0, currentBossChartsList.Count)];
+            ApplyVfxSetting(); //prima del Play, che qui parte dopo il pannello di warning (UIManager)
             OnShowBossWarningUI?.Invoke(this, EventArgs.Empty); //chiamo l'evento per mostrare il pannello di warning dell'arrivo del boss
         }else{
             //se le canzoni sono finite (più livelli che canzoni), ricarico la lista della difficoltà invece di bloccare il gioco
@@ -399,6 +401,7 @@ public class GameloopManager : MonoBehaviour{
 
             //seleziona un chart iniziale random
             playableDirector.playableAsset = currentSongChartsList[UnityEngine.Random.Range(0, currentSongChartsList.Count)];
+            ApplyVfxSetting();
             playableDirector.Play();
             state = State.Playing;
         }
@@ -437,6 +440,22 @@ public class GameloopManager : MonoBehaviour{
         harderMultiplierCounter = 5;
     } */
 
+
+    //con VFX off (spunta nel pannello della difficoltà) scollego le Signal Track del chart appena assegnato: senza un destinatario
+    //i segnali (animazioni dei tasti e cambi di velocità) vengono ignorati. Va chiamata dopo aver assegnato playableAsset e PRIMA del Play,
+    //perché i binding vengono letti quando il grafo si costruisce. Modifica solo il director nella scena, non l'asset della timeline.
+    //con VFX on non tocco nulla: restano i binding dell'Inspector (la scelta si fa una volta per partita e ogni partita ricarica la scena)
+    private void ApplyVfxSetting(){
+        if(VfxSettings.Enabled) return;
+
+        if(playableDirector.playableAsset is not TimelineAsset timeline) return;
+
+        foreach(TrackAsset track in timeline.GetOutputTracks()){
+            if(track is SignalTrack){
+                playableDirector.SetGenericBinding(track, null);
+            }
+        }
+    }
 
     //funzione che viene chiamata a inizio canzone, vede se è presente un determinato upgrade e in caso, modifica la sua variabile booleana dedicata
     private void CheckUpgradeOrDownGrade(string name, ref bool toggle, List<IEquipable> playerUpgradeOrDowngradeList){
