@@ -454,7 +454,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 61.629533366300166
+  m_Time: 61.64603574667126
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -470,7 +470,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 59.483858530409634
+  m_Time: 59.50036091078073
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -1926,7 +1926,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 116.62435898582142
+  m_Time: 116.63804611961048
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -1956,7 +1956,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 69.62082712259144
+  m_Time: 69.6386417588219
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -2083,7 +2083,7 @@ MonoBehaviour:
   m_Name: RhythmClip(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)
   m_EditorClassIdentifier: Dypsloom.RhythmTimeline::Dypsloom.RhythmTimeline.Core.Playables.RhythmClip
   m_RhythmPlayableBehaviour:
-    m_NoteDefinition: {fileID: 11400000, guid: 9c1ca4cfa2217aa49bb7e0086e609dd1, type: 2}
+    m_NoteDefinition: {fileID: 11400000, guid: 896268a4f458733439242ea25830961d, type: 2}
   m_ClipParameters:
     m_IntParameter: 0
     m_StringParameter: 
@@ -2130,7 +2130,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 54.557493491098285
+  m_Time: 54.57399587146938
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -2370,7 +2370,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 61.94966876413673
+  m_Time: 61.966171144507825
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -4171,7 +4171,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 116.84615384615384
+  m_Time: 116.8598409799429
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -4243,7 +4243,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 56.09129251167178
+  m_Time: 56.107794892042875
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -4581,7 +4581,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 71.79230854660273
+  m_Time: 71.8101231828332
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -5335,7 +5335,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 115.16811171145395
+  m_Time: 115.18179884524301
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -5479,7 +5479,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 114.24466846947774
+  m_Time: 114.2583556032668
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -5495,7 +5495,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 70.86029733344913
+  m_Time: 70.8781119696796
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -5553,7 +5553,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 119.93614005087875
+  m_Time: 119.94982718466781
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -5939,7 +5939,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 72.38438943716196
+  m_Time: 72.40220407339243
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -5955,7 +5955,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 118.3950099368723
+  m_Time: 118.40869707066136
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -7601,7 +7601,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 115.7777833205003
+  m_Time: 115.79147045428937
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -8541,7 +8541,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 118.85463010347807
+  m_Time: 118.86831723726714
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -8557,7 +8557,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 116.39224752805268
+  m_Time: 116.40593466184174
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -8733,7 +8733,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 62.243173599243164
+  m_Time: 62.25967597961426
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -10757,7 +10757,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 86.0782432874044
+    m_Start: 86.05768969853722
     m_ClipIn: 0
     m_Asset: {fileID: 8361098707462001398}
     m_Duration: 0.1538461595773697
@@ -12827,7 +12827,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 75.03569945799998
+    m_Start: 74.99871215331248
     m_ClipIn: 0
     m_Asset: {fileID: 173711441148042220}
     m_Duration: 0.1538461595773697
@@ -12896,7 +12896,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 76.30236612466665
+    m_Start: 76.26537881997915
     m_ClipIn: 0
     m_Asset: {fileID: 7435582637923401831}
     m_Duration: 0.1538461595773697
@@ -12965,7 +12965,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 77.5215968881662
+    m_Start: 77.4846095834787
     m_ClipIn: 0
     m_Asset: {fileID: -6874857732113362437}
     m_Duration: 0.1538461595773697
@@ -13034,7 +13034,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 78.88569945799998
+    m_Start: 78.84871215331248
     m_ClipIn: 0
     m_Asset: {fileID: 3174774214142006172}
     m_Duration: 0.1538461595773697
@@ -13103,7 +13103,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 79.98569945799998
+    m_Start: 79.94871215331248
     m_ClipIn: 0
     m_Asset: {fileID: -5858119464706253011}
     m_Duration: 0.1538461595773697
@@ -13172,7 +13172,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 80.56903279133331
+    m_Start: 80.53204548664581
     m_ClipIn: 0
     m_Asset: {fileID: 7961525700545244834}
     m_Duration: 0.1538461595773697
@@ -13241,7 +13241,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 81.21903279133332
+    m_Start: 81.18204548664582
     m_ClipIn: 0
     m_Asset: {fileID: -4935763693350598087}
     m_Duration: 0.1538461595773697
@@ -13310,7 +13310,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 82.40236612466666
+    m_Start: 82.36537881997916
     m_ClipIn: 0
     m_Asset: {fileID: 6689623516977560551}
     m_Duration: 0.1538461595773697
@@ -13379,7 +13379,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 85.4282432874044
+    m_Start: 85.44498980840049
     m_ClipIn: 0
     m_Asset: {fileID: 884633154797892365}
     m_Duration: 0.1538461595773697
@@ -13655,7 +13655,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 97.11694414927027
+    m_Start: 97.15384614811494
     m_ClipIn: 0
     m_Asset: {fileID: 1957249761006579074}
     m_Duration: 0.1538461595773697
@@ -13793,7 +13793,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 99.58104671910405
+    m_Start: 99.6153846096534
     m_ClipIn: 0
     m_Asset: {fileID: -4638315388739381362}
     m_Duration: 0.1538461595773697
@@ -14000,7 +14000,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 94.02816612787355
+    m_Start: 94.06681412343796
     m_ClipIn: 0
     m_Asset: {fileID: -8149128572651675358}
     m_Duration: 0.1538461595773697
@@ -14495,7 +14495,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 57.02330372482538
+  m_Time: 57.039806105196476
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -14677,7 +14677,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 116.53846153846153
+  m_Time: 116.5521486722506
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -14897,7 +14897,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 119.62708379410637
+  m_Time: 119.64077092789543
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -14937,7 +14937,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 113.63431269088045
+  m_Time: 113.64799982466951
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -15063,7 +15063,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 120.08670396071214
+  m_Time: 120.1003910945012
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -15117,7 +15117,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 114.70849154484817
+  m_Time: 114.72217867863723
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -15375,7 +15375,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 60.40319334343076
+  m_Time: 60.41969572380185
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -15537,7 +15537,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 113.31417729304388
+  m_Time: 113.32786442683295
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -15591,7 +15591,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 57.316808559931815
+  m_Time: 57.33331094030291
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -18356,7 +18356,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 84.1782432874044
+    m_Start: 84.20021350567157
     m_ClipIn: 0
     m_Asset: {fileID: 3860002193446879951}
     m_Duration: 0.1538461595773697
@@ -21599,7 +21599,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 74.40236612466666
+    m_Start: 74.36537881997916
     m_ClipIn: 0
     m_Asset: {fileID: -3709889612914011576}
     m_Duration: 0.1538461595773697
@@ -21668,7 +21668,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 76.88569945799999
+    m_Start: 76.84871215331249
     m_ClipIn: 0
     m_Asset: {fileID: 9139017351351401164}
     m_Duration: 0.1538461595773697
@@ -21737,7 +21737,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 78.13826355483289
+    m_Start: 78.10127625014539
     m_ClipIn: 0
     m_Asset: {fileID: 8425009325814877633}
     m_Duration: 0.1538461595773697
@@ -21806,7 +21806,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 78.76903279133333
+    m_Start: 78.73204548664583
     m_ClipIn: 0
     m_Asset: {fileID: 509269012814590767}
     m_Duration: 0.1538461595773697
@@ -21875,7 +21875,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 79.35236612466666
+    m_Start: 79.31537881997916
     m_ClipIn: 0
     m_Asset: {fileID: -1246579792894236911}
     m_Duration: 0.1538461595773697
@@ -21944,7 +21944,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 81.80236612466666
+    m_Start: 81.76537881997916
     m_ClipIn: 0
     m_Asset: {fileID: 6439412255692972040}
     m_Duration: 0.1538461595773697
@@ -22082,7 +22082,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 96.48104671910406
+    m_Start: 96.51913265660406
     m_ClipIn: 0
     m_Asset: {fileID: 3174164888930315264}
     m_Duration: 0.1538461595773697
@@ -22220,7 +22220,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 98.94771338577073
+    m_Start: 98.9775672065715
     m_ClipIn: 0
     m_Asset: {fileID: -8379357462258704862}
     m_Duration: 0.1538461595773697
@@ -22289,7 +22289,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 94.61848970176891
+    m_Start: 94.65484376671031
     m_ClipIn: 0
     m_Asset: {fileID: -7460545527568133004}
     m_Duration: 0.1538461595773697
@@ -22358,7 +22358,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 101.4624834060669
+    m_Start: 101.48068291787058
     m_ClipIn: 0
     m_Asset: {fileID: -4581281788335242810}
     m_Duration: 0.1538461595773697
@@ -23083,7 +23083,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 57.61538461538462
+  m_Time: 57.631886995755714
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -23775,7 +23775,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 70.55035496782511
+  m_Time: 70.56816960405558
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -23839,7 +23839,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 73.76725769042969
+  m_Time: 73.78507232666016
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 90131be69fffa7345b33a15a4ff86966, type: 2}
@@ -23907,7 +23907,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 57.931957385502756
+  m_Time: 57.94845976587385
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -24121,7 +24121,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 114.55364750390157
+  m_Time: 114.56733463769064
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -24379,7 +24379,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 55.16784926969558
+  m_Time: 55.184351650066674
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -24589,7 +24589,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 72.08581338170916
+  m_Time: 72.10362801793963
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -24845,7 +24845,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 54.23735809326172
+  m_Time: 54.25386047363281
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -25293,7 +25293,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 62.54174965469597
+  m_Time: 62.55825203506706
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -25757,7 +25757,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 55.78135014604777
+  m_Time: 55.797852526418865
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -27158,7 +27158,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 82.43416159053643
+    m_Start: 82.39717428584893
     m_ClipIn: 0
     m_Asset: {fileID: -8688725510386667576}
     m_Duration: 1.1987179487179418
@@ -30332,7 +30332,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 75.80621228424403
+    m_Start: 75.76922497955653
     m_ClipIn: 0
     m_Asset: {fileID: -2651066953468131698}
     m_Duration: 0.1538461595773697
@@ -30401,7 +30401,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 76.435699458
+    m_Start: 76.3987121533125
     m_ClipIn: 0
     m_Asset: {fileID: 5848122475267360908}
     m_Duration: 0.1538461595773697
@@ -30470,7 +30470,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 78.55236612466666
+    m_Start: 78.51537881997916
     m_ClipIn: 0
     m_Asset: {fileID: 642950953840644273}
     m_Duration: 0.1538461595773697
@@ -30539,7 +30539,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 80.7228789509107
+    m_Start: 80.6858916462232
     m_ClipIn: 0
     m_Asset: {fileID: -458854032056559974}
     m_Duration: 0.1538461595773697
@@ -30608,7 +30608,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 81.35236612466666
+    m_Start: 81.31537881997916
     m_ClipIn: 0
     m_Asset: {fileID: -7486769638724216432}
     m_Duration: 0.1538461595773697
@@ -32426,7 +32426,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 60.70771518535912
+  m_Time: 60.724217565730214
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -33086,7 +33086,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 61.01765755098313
+  m_Time: 61.034159931354225
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -33372,7 +33372,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 59.77818734012544
+  m_Time: 59.794689720496535
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -33402,7 +33402,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 114.85816934582994
+  m_Time: 114.871856479619
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -33484,7 +33484,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 56.703168326988816
+  m_Time: 56.71967070735991
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -34642,7 +34642,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 54.85182230081409
+  m_Time: 54.868324681185186
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -35747,7 +35747,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 70.24583312589675
+  m_Time: 70.26364776212722
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -36155,7 +36155,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 118.2401658959257
+  m_Time: 118.25385302971476
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -36435,7 +36435,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 69.00636291503906
+  m_Time: 69.02417755126953
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -37149,7 +37149,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 119.47223975315977
+  m_Time: 119.48592688694883
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -37379,7 +37379,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 71.47217314876616
+  m_Time: 71.48998778499663
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -37689,7 +37689,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 59.16372313257307
+  m_Time: 59.18022551294416
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -37861,7 +37861,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 69.93685409147292
+  m_Time: 69.95466872770339
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -38245,7 +38245,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 116.70384615957737
+  m_Time: 116.71753329336643
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -38437,7 +38437,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 69.32649831287563
+  m_Time: 69.3443129491061
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -39223,7 +39223,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 60.09421430900693
+  m_Time: 60.11071668937802
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -39391,7 +39391,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 113.92864150059626
+  m_Time: 113.94232863438532
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -42039,7 +42039,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 88.3282432874044
+    m_Start: 88.31900409062706
     m_ClipIn: 0
     m_Asset: {fileID: 1638190386324169895}
     m_Duration: 0.1538461595773697
@@ -42177,7 +42177,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 83.76157662073774
+    m_Start: 83.70534171653098
     m_ClipIn: 0
     m_Asset: {fileID: -3991725324229661017}
     m_Duration: 0.49487178914058916
@@ -42246,7 +42246,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 86.22097397316247
+    m_Start: 86.20042038429528
     m_ClipIn: 0
     m_Asset: {fileID: 6863810446784679850}
     m_Duration: 0.49487178914058916
@@ -46386,7 +46386,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 74.55621228424403
+    m_Start: 74.51922497955653
     m_ClipIn: 0
     m_Asset: {fileID: -1992534348197195509}
     m_Duration: 0.1538461595773697
@@ -46455,7 +46455,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 75.18954561757737
+    m_Start: 75.15255831288987
     m_ClipIn: 0
     m_Asset: {fileID: 5582855446333660278}
     m_Duration: 0.1538461595773697
@@ -46524,7 +46524,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 75.65236612466666
+    m_Start: 75.61537881997916
     m_ClipIn: 0
     m_Asset: {fileID: 7390306285147629699}
     m_Duration: 0.1538461595773697
@@ -46593,7 +46593,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 76.085699458
+    m_Start: 76.0487121533125
     m_ClipIn: 0
     m_Asset: {fileID: 3199843618350058288}
     m_Duration: 0.1538461595773697
@@ -46662,7 +46662,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 77.03954561757737
+    m_Start: 77.00255831288987
     m_ClipIn: 0
     m_Asset: {fileID: -4189581135753795544}
     m_Duration: 0.1538461595773697
@@ -46731,7 +46731,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 77.67544304774358
+    m_Start: 77.63845574305608
     m_ClipIn: 0
     m_Asset: {fileID: -2779279282797340771}
     m_Duration: 0.1538461595773697
@@ -46800,7 +46800,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 78.29210971441026
+    m_Start: 78.25512240972276
     m_ClipIn: 0
     m_Asset: {fileID: 7473695922277032643}
     m_Duration: 0.1538461595773697
@@ -46869,7 +46869,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 79.50621228424403
+    m_Start: 79.46922497955653
     m_ClipIn: 0
     m_Asset: {fileID: -1340309115908082941}
     m_Duration: 0.1538461595773697
@@ -46938,7 +46938,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 80.13954561757737
+    m_Start: 80.10255831288987
     m_ClipIn: 0
     m_Asset: {fileID: 5921125186519160470}
     m_Duration: 0.1538461595773697
@@ -47007,7 +47007,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 81.00236612466666
+    m_Start: 80.96537881997916
     m_ClipIn: 0
     m_Asset: {fileID: 7468605275889528898}
     m_Duration: 0.1538461595773697
@@ -47076,7 +47076,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 81.95621228424403
+    m_Start: 81.91922497955653
     m_ClipIn: 0
     m_Asset: {fileID: 8692465371463755029}
     m_Duration: 0.1538461595773697
@@ -47421,7 +47421,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 89.24490995407106
+    m_Start: 89.21417875289919
     m_ClipIn: 0
     m_Asset: {fileID: -5689831169954507421}
     m_Duration: 0.5166666666666799
@@ -47628,7 +47628,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 91.70279150987281
+    m_Start: 91.68014746690406
     m_ClipIn: 0
     m_Asset: {fileID: 2010795163959216777}
     m_Duration: 0.5166666666666799
@@ -47907,7 +47907,7 @@ MonoBehaviour:
     m_Start: 93.53329433873296
     m_ClipIn: 0
     m_Asset: {fileID: 5430767828982518675}
-    m_Duration: 0.49487178914058916
+    m_Duration: 0.5436287381901224
     m_TimeScale: 1
     m_ParentTrack: {fileID: 8035224068857435404}
     m_EaseInDuration: 0
@@ -48183,7 +48183,7 @@ MonoBehaviour:
     m_Start: 96.04044407152878
     m_ClipIn: 0
     m_Asset: {fileID: 405325218401436433}
-    m_Duration: 0.49487178914058916
+    m_Duration: 0.5312258540819954
     m_TimeScale: 1
     m_ParentTrack: {fileID: 8035224068857435404}
     m_EaseInDuration: 0
@@ -48735,7 +48735,7 @@ MonoBehaviour:
     m_Start: 101.57373914963158
     m_ClipIn: 0
     m_Asset: {fileID: 6981742594282580573}
-    m_Duration: 0.49487178914058916
+    m_Duration: 0.5883547603319954
     m_TimeScale: 1
     m_ParentTrack: {fileID: 8035224068857435404}
     m_EaseInDuration: 0
@@ -49364,7 +49364,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 117
+  m_Time: 117.01368713378906
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -49380,7 +49380,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 118.54468773785406
+  m_Time: 118.55837487164312
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -49476,7 +49476,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 119.77676159508813
+  m_Time: 119.7904487288772
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -49578,7 +49578,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 116.08590242195015
+  m_Time: 116.09958955573921
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}
@@ -49660,7 +49660,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 55.47682830411941
+  m_Time: 55.4933306844905
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 5168056de31557e479c5bddc0bb0ea9c, type: 2}

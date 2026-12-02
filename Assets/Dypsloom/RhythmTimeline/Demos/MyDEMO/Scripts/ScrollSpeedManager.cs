@@ -7,7 +7,7 @@ public class ScrollSpeedManager : MonoBehaviour{
     [SerializeField] private RhythmDirector rhythmDirector;
 
     void Start(){
-        CardManagerUI.Instance.OnPlayerCardsListModified += HandleScrollSpeed;
+        CardManagerUI.Instance.OnCardChosen += HandleScrollSpeed;
     }
 
     public void HandleScrollSpeed(object sender, CardManagerUI.CardChosenEventArgs e){
@@ -37,7 +37,7 @@ public class ScrollSpeedManager : MonoBehaviour{
 
     private void OnDestroy(){
         if(CardManagerUI.Instance != null){
-            CardManagerUI.Instance.OnPlayerCardsListModified -= HandleScrollSpeed;
+            CardManagerUI.Instance.OnCardChosen -= HandleScrollSpeed;
         }
     }
 }

@@ -5,18 +5,15 @@ using UnityEngine.UI;
 
 public class DifficultySettingsPanelUI : MonoBehaviour{
 
-    [SerializeField] private DifficultyAmountSO difficultyAmountSO; //ScriptableObject che sarà modificato al click dei singoli bottoni
-
     //evento che sarà intercettato dall'audio manager per riprodurre un SFX quando si cambia difficoltà
-    public event EventHandler OnDifficultySelectedAudio;
+    public event EventHandler OnDifficultySelected;
 
     private CanvasGroup difficulyPanelCanvasGroup;
 
     [SerializeField] private List<DifficultySettingsButtonUI> difficultyButtons; // in ordine: difficoltà 0, 1, 2, 3
 
-    //spunta "VFX enabled": compare solo su Normal e Hard, gli unici chart con gli effetti collegati (vedi VfxSettings)
+    //spunta "VFX enabled": compare solo sulle difficoltà con hasVfxOption (Normal e Hard), gli unici chart con gli effetti collegati (vedi VfxSettings)
     [SerializeField] private Toggle vfxToggle;
-    private const int MinDifficultyWithVfx = 2;
     
     public static DifficultySettingsPanelUI Instance {get; private set;}
 
@@ -40,18 +37,20 @@ public class DifficultySettingsPanelUI : MonoBehaviour{
     }
 
     private void Start(){
-        int index = Mathf.Clamp(difficultyAmountSO.difficultyAmount, 0, difficultyButtons.Count - 1);
+        //riparto dall'ultima difficoltà scelta dal giocatore (salvata nei PlayerPrefs)
+        int index = Mathf.Clamp(DifficultySettings.SelectedDifficulty, 0, difficultyButtons.Count - 1);
         difficultyButtons[index].selectedDifficultyVisual(); // solo la modifica visiva, senza invocare l'evento audio
 
         vfxToggle.SetIsOnWithoutNotify(VfxSettings.Enabled); //senza notifica: è solo la lettura del valore salvato
         vfxToggle.onValueChanged.AddListener(OnVfxToggleChanged);
-        UpdateVfxToggleVisibility(difficultyAmountSO.difficultyAmount);
+        UpdateVfxToggleVisibility(index);
     }
 
+    //chiamata dall'OnClick dei pulsanti della difficoltà, con l'indice 0 Chill, 1 Easy, 2 Normal, 3 Hard
     public void SetGameDifficulty(int difficultyAmount){
-        difficultyAmountSO.difficultyAmount = difficultyAmount;
+        DifficultySettings.SelectedDifficulty = difficultyAmount;
         UpdateVfxToggleVisibility(difficultyAmount);
-        OnDifficultySelectedAudio?.Invoke(this,EventArgs.Empty);
+        OnDifficultySelected?.Invoke(this,EventArgs.Empty);
     }
 
     private void OnVfxToggleChanged(bool isOn){
@@ -59,7 +58,7 @@ public class DifficultySettingsPanelUI : MonoBehaviour{
     }
 
     private void UpdateVfxToggleVisibility(int difficultyAmount){
-        vfxToggle.gameObject.SetActive(difficultyAmount >= MinDifficultyWithVfx);
+        vfxToggle.gameObject.SetActive(GameloopManager.Instance.GetDifficultyConfig(difficultyAmount).hasVfxOption);
     }
 
     public void HideDifficultyPanel(){

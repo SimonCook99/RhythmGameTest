@@ -51,20 +51,16 @@ Le modifiche nel codice sono riconoscibili dai commenti `AGGIUNTO DA ME`, `AGGIU
 ### `Scripts/Scoring/ScoreManager.cs`
 **Data:** 2026-04-21
 - Aggiunto `public float GetMultiplier()`, che restituisce `m_ScoreMultiplier`. Lo usano Euphoria e la barra del moltiplicatore.
-- Aggiunto `public virtual void AddScoreFlat(float score)`: come `AddScore` ma senza il moltiplicatore. Lo usano i bonus della chain (`ScoreChainbuffManager`). *Non ha un commento nel file: da confermare che sia un'aggiunta e non parte dell'originale.*
+- Aggiunto `public virtual void AddScoreFlat(float score)`: come `AddScore` ma senza il moltiplicatore. Lo usano i bonus della chain (`ScoreChainbuffManager`). Confermato come aggiunta dal confronto con il pacchetto originale; il commento `FUNZIONE AGGIUNTA DA ME` è stato aggiunto il 2026-12-02 (backup: `ScoreManager.cs.backup~`).
 
 ---
 
-## File da verificare
+## Verifica completa (2026-12-02)
 
-Questi file hanno una data di modifica diversa da quella dell'importazione, ma non hanno commenti che indichino una modifica. Potrebbero essere stati cambiati a mano oppure dall'aggiornamento automatico delle API di Unity (per esempio durante il passaggio al nuovo Input System). Per esserne sicuri, confrontarli con quelli del pacchetto originale.
+Tutti i 52 script di `Scripts/` sono stati confrontati con quelli del pacchetto originale (`Rhythm Timeline 2 - Rhythm Game Framework Editor.unitypackage`, nella cache dell'Asset Store in `%APPDATA%/Unity/Asset Store-5.x/dypsloom/`), ignorando le differenze di fine riga.
 
-| File | Data |
-|---|---|
-| `Scripts/EventReceivers/ScoreEventReceiver.cs` | 2026-03-01 |
-| `Scripts/Core/Input/CrossPlatformInput.cs` | 2026-03-15 |
-| `Scripts/Core/Input/NoteRaycaster.cs` | 2026-03-15 |
-| `Scripts/UI/SongChooserPanelHandler.cs` | 2026-03-15 |
+- **Sono diversi solo i 7 file elencati sopra**, e ogni blocco modificato ha il suo commento di riferimento. Non ci sono altre modifiche, file aggiunti o file mancanti.
+- I 4 file che erano "da verificare" (`ScoreEventReceiver.cs`, `CrossPlatformInput.cs`, `NoteRaycaster.cs`, `SongChooserPanelHandler.cs`) sono **identici agli originali**: la data di modifica diversa veniva da un salvataggio o da una reimportazione senza cambiamenti nel contenuto.
 
 ---
 

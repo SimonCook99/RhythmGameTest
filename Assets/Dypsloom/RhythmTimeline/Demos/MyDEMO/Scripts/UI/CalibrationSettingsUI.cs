@@ -13,6 +13,10 @@ public class CalibrationSettingsUI : MonoBehaviour{
     [SerializeField] private TextMeshProUGUI audioOffsetText;
     [SerializeField] private Slider videoOffsetSlider;
     [SerializeField] private TextMeshProUGUI videoOffsetText;
+    [Tooltip("Tacca verticale che segna lo 0 sul cursore audio (figlia di Handle Slide Area, sotto la maniglia).")]
+    [SerializeField] private RectTransform audioZeroTick;
+    [Tooltip("Tacca verticale che segna lo 0 sul cursore video (figlia di Handle Slide Area, sotto la maniglia).")]
+    [SerializeField] private RectTransform videoZeroTick;
     [SerializeField] private Button resetButton;
     [Tooltip("Contenitore di descrizione e cursori, nascosto durante il test video per fare spazio all'indicatore.")]
     [SerializeField] private CanvasGroup manualSettingsGroup;
@@ -42,8 +46,8 @@ public class CalibrationSettingsUI : MonoBehaviour{
     }
 
     private void Start(){
-        SetupSlider(audioOffsetSlider, audioOffsetText, LatencySettings.AudioOffsetMs, value => LatencySettings.AudioOffsetMs = value);
-        SetupSlider(videoOffsetSlider, videoOffsetText, LatencySettings.VideoOffsetMs, value => LatencySettings.VideoOffsetMs = value);
+        SetupSlider(audioOffsetSlider, audioOffsetText, audioZeroTick, LatencySettings.AudioOffsetMs, value => LatencySettings.AudioOffsetMs = value);
+        SetupSlider(videoOffsetSlider, videoOffsetText, videoZeroTick, LatencySettings.VideoOffsetMs, value => LatencySettings.VideoOffsetMs = value);
 
         if(resetButton != null){
             resetButton.onClick.AddListener(() => {
@@ -147,11 +151,12 @@ public class CalibrationSettingsUI : MonoBehaviour{
 
     // ---------- REGOLAZIONE MANUALE ----------
 
-    private void SetupSlider(Slider slider, TextMeshProUGUI valueText, float savedValue, System.Action<float> save){
+    private void SetupSlider(Slider slider, TextMeshProUGUI valueText, RectTransform zeroTick, float savedValue, System.Action<float> save){
         if(slider == null) return;
 
         slider.minValue = LatencySettings.MinOffsetMs;
         slider.maxValue = LatencySettings.MaxOffsetMs;
+        PlaceZeroTick(zeroTick);
         slider.wholeNumbers = true; //valori al millisecondo
         slider.SetValueWithoutNotify(savedValue);
         UpdateValueText(valueText, savedValue);
@@ -160,6 +165,17 @@ public class CalibrationSettingsUI : MonoBehaviour{
             save(value);
             UpdateValueText(valueText, value);
         });
+    }
+
+    //l'intervallo è asimmetrico (-300 / +750 ms), quindi lo 0 non sta al centro: sposto la tacca nel punto in cui
+    //si trova la maniglia quando il valore è 0. La tacca è figlia di Handle Slide Area, che ha la stessa corsa della maniglia
+    private void PlaceZeroTick(RectTransform zeroTick){
+        if(zeroTick == null) return;
+
+        float zeroPosition = Mathf.InverseLerp(LatencySettings.MinOffsetMs, LatencySettings.MaxOffsetMs, 0f);
+        zeroTick.anchorMin = new Vector2(zeroPosition, zeroTick.anchorMin.y);
+        zeroTick.anchorMax = new Vector2(zeroPosition, zeroTick.anchorMax.y);
+        zeroTick.anchoredPosition = new Vector2(0f, zeroTick.anchoredPosition.y);
     }
 
     //usati anche dai test automatici per applicare il risultato misurato

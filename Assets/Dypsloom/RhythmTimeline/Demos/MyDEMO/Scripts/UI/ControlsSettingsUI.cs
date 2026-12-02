@@ -143,6 +143,9 @@ public class ControlsSettingsUI : MonoBehaviour{
     // il secondo è l'intero che indica l'indice dell'array di bindings
     //il terzo è l'indice per identificare il tipo di input, in modo tale che vengano salvati 4 chiavi diverse in base all'input
     private void RebindInput(InputAction inputAction, int rebindingIndex, int inputIndex){
+        //tasto attuale della casella: serve per lo scambio se il nuovo tasto è già usato altrove
+        string previousPath = inputAction.bindings[rebindingIndex].effectivePath;
+
         inputAction.Disable();
 
         var rebinding = inputAction.PerformInteractiveRebinding(rebindingIndex)
@@ -167,17 +170,46 @@ public class ControlsSettingsUI : MonoBehaviour{
                 callback.Dispose(); //non dovrebbe essere necessario ma per essere sicuri lo metto
                 inputAction.Enable();
 
+                //se il tasto era già usato da un'altra casella, quella prende il tasto che aveva prima questa
+                string newPath = inputAction.bindings[rebindingIndex].effectivePath;
+                SwapDuplicateBinding(inputIndex, rebindingIndex, newPath, previousPath);
+
                 //Salvo i comandi come JSON nella variabile PLAYER_BINDINGS
-                PlayerPrefs.SetString(
-                    PLAYER_BINDINGS + inputIndex,
-                    inputAction.SaveBindingOverridesAsJson()
-                );
-                PlayerPrefs.Save();
+                SaveBindings(inputIndex);
 
                 //aggiorno i testi del bottone col nuovo valore
                 ShowOrHidePressToRebindPanel(false);
                 UpdateButtonVisuals();
         }).Start();
+    }
+
+    //cerca un'altra casella (anche l'altra riga della stessa corsia) che usa già il tasto appena assegnato
+    //e le dà il tasto che aveva prima la casella modificata: i due tasti si scambiano e nessuna corsia resta senza tasto.
+    //es. corsia 2 = F, corsia 4 = K: assegnando K alla corsia 2 si ottiene corsia 2 = K e corsia 4 = F
+    private void SwapDuplicateBinding(int changedInput, int changedBinding, string newPath, string previousPath){
+        if(SamePath(newPath, previousPath)) return; //riassegnato lo stesso tasto: niente da scambiare
+
+        for(int i = 0; i < inputs.Length; i++){
+            InputAction action = inputs[i].GetInputAction();
+
+            for(int b = 0; b < action.bindings.Count; b++){
+                if(i == changedInput && b == changedBinding) continue; //è la casella appena modificata
+                if(!SamePath(action.bindings[b].effectivePath, newPath)) continue;
+
+                action.ApplyBindingOverride(b, previousPath);
+                if(i != changedInput) SaveBindings(i); //la corsia modificata viene salvata dal chiamante
+                return; //con lo scambio non possono esistere altri doppioni
+            }
+        }
+    }
+
+    private static bool SamePath(string a, string b){
+        return string.Equals(a, b, System.StringComparison.OrdinalIgnoreCase);
+    }
+
+    private void SaveBindings(int inputIndex){
+        PlayerPrefs.SetString(PLAYER_BINDINGS + inputIndex, inputs[inputIndex].GetInputAction().SaveBindingOverridesAsJson());
+        PlayerPrefs.Save();
     }
 
     private void UpdateButtonVisuals(){

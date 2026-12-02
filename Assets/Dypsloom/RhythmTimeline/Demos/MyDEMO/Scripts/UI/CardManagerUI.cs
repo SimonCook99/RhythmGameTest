@@ -6,11 +6,11 @@ using UnityEngine.UI;
 
 public class CardManagerUI : MonoBehaviour{
 
-    //evento che scatta ogni volta che viene aggiunta, o più in generale modificata la lista delle carte del player
+    //evento che scatta quando il giocatore sceglie una carta: Player la aggiunge alla sua lista, AudioManager suona il click
     public class CardChosenEventArgs : EventArgs{
         public CardSO chosenCard;
     }
-    public event EventHandler<CardChosenEventArgs> OnPlayerCardsListModified;
+    public event EventHandler<CardChosenEventArgs> OnCardChosen;
 
 
     public GameObject cardContainer; //il contenitore dove al suo interno inseriamo le carte, con il layout group
@@ -20,7 +20,6 @@ public class CardManagerUI : MonoBehaviour{
 
     public static CardManagerUI Instance {get; private set;}
 
-    public event EventHandler OnCardClickSound;
 
     void Awake(){
         if(Instance != null && Instance != this){
@@ -76,9 +75,7 @@ public class CardManagerUI : MonoBehaviour{
 
                 UIManager.Instance.GetCardChoosingPanel().SetActive(false);
 
-                OnCardClickSound?.Invoke(this, EventArgs.Empty);
-
-                OnPlayerCardsListModified?.Invoke(this, new CardChosenEventArgs{
+                OnCardChosen?.Invoke(this, new CardChosenEventArgs{
                     chosenCard = card
                 });
             });

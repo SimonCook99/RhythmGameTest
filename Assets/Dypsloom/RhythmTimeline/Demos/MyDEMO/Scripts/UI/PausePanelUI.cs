@@ -21,8 +21,8 @@ public class PausePanelUI : MonoBehaviour{
 
     public static PausePanelUI Instance {get; private set;}
 
-    public event EventHandler OnResumeGame;
-    public event EventHandler OnShowYourCardsUI;
+    public event EventHandler OnResumeCountdownFinished; //finito il countdown dopo Resume (GameloopManager: riprende la canzone)
+    public event EventHandler OnYourCardsOpened; //aperto il pannello "Your cards" dalla pausa (YourCardsPanelUI: mostra le carte del giocatore)
 
 
 
@@ -54,7 +54,7 @@ public class PausePanelUI : MonoBehaviour{
     private void ShowYourCardsPanel(){
         yourCardsPanelCanvasGroup.Show();
         
-        OnShowYourCardsUI?.Invoke(this, EventArgs.Empty);
+        OnYourCardsOpened?.Invoke(this, EventArgs.Empty);
     }
 
     private void Update(){
@@ -74,7 +74,7 @@ public class PausePanelUI : MonoBehaviour{
                 resumeTimer = 3f;
                 hasResumed = false;
 
-                OnResumeGame?.Invoke(this, EventArgs.Empty); //gameloopmanager ascolterà l'evento
+                OnResumeCountdownFinished?.Invoke(this, EventArgs.Empty); //gameloopmanager ascolterà l'evento
             }
         }
     }

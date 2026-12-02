@@ -125,26 +125,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scoreManager: {fileID: 8174169364904292256}
-  currentLevelScore: {fileID: 0}
-  levelScoresList:
-  - {fileID: 11400000, guid: 6cee9a5532666d4499d4c453730fb13f, type: 2}
-  - {fileID: 11400000, guid: ed11fb7ee8d27e149bcc1819ff19b40c, type: 2}
-  - {fileID: 11400000, guid: 4f7ce3509fa0a424eb84517ec45ff637, type: 2}
-  songChartsList:
-  - {fileID: 11400000, guid: 84845c07f60a4534d90c3d934c931613, type: 2}
-  - {fileID: 11400000, guid: fb62a5ecc59b00147b3bbdead6df9f8e, type: 2}
-  - {fileID: 11400000, guid: dec9fe0170bb9ed43bdb49c10761fa68, type: 2}
-  - {fileID: 11400000, guid: aad3f69d1ead36f4f83734749de91947, type: 2}
-  - {fileID: 11400000, guid: 805bf5cf737222d4aad7eae55ffdcb35, type: 2}
-  - {fileID: 11400000, guid: 2a3123ec8aecc2f4d9c3340bae568d20, type: 2}
-  - {fileID: 11400000, guid: 7348a15a3ae29024aa9a35620c7cf285, type: 2}
-  - {fileID: 11400000, guid: ae5296b351b40bd488a4bad8b8e1a786, type: 2}
-  - {fileID: 11400000, guid: 36b42a42da000ea449e8f20243ffc336, type: 2}
-  - {fileID: 11400000, guid: fe2e9c1d1c5657544bee3e929e22369d, type: 2}
-  - {fileID: 11400000, guid: 7baae8dcca3d5014f9dbf6569af15737, type: 2}
-  - {fileID: 11400000, guid: dcb7e815ee6af044cb9ecdf45a06e591, type: 2}
-  - {fileID: 11400000, guid: f0d1a7fd5958c8b448a074e9042495ec, type: 2}
-  - {fileID: 11400000, guid: ac2a5a9b109faa048aae37dead74cf2a, type: 2}
+  difficultyConfigs: []
+  currentSongChartsList: []
+  currentBossChartsList: []
   allUpgradesList:
   - {fileID: 11400000, guid: ae2bf18db50ef4a4f9c6fe5f82a7b575, type: 2}
   - {fileID: 11400000, guid: 3c668f6978acfdb4dac0622d46b4451f, type: 2}
@@ -155,6 +138,20 @@ MonoBehaviour:
   - {fileID: 11400000, guid: dd549523f3bcf584fbf4ebcae7ab1484, type: 2}
   rhythmDirector: {fileID: 0}
   playableDirector: {fileID: 0}
+  rhythmInputManager: {fileID: 0}
+  currentLevelIndex: 0
+  hasMaxErrorLimit: 0
+  hasDoubleError: 0
+  scoreSettingsSO: {fileID: 0}
+  hasEuphoria: 0
+  euphoriaDuration: 7
+  euphoriaCooldown: 20
+  chainBuffIndex: 0
+  chainBuffListSOPonte: []
+  scrollSpeedIncreaseIndex: 0
+  scrollSpeedIncreaseListSOPonte: []
+  defaultMultiplierChanges: 0a000000140000001e0000002800000032000000
+  harderMultiplierStep: 5
 --- !u!114 &96173370818232502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -169,5 +166,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   startPanel: {fileID: 0}
   cardChoosingPanel: {fileID: 0}
+  pausePanel: {fileID: 0}
   gameOverPanel: {fileID: 0}
+  difficultySettingsPanel: {fileID: 0}
+  optionsPanel: {fileID: 0}
   scoreToPassText: {fileID: 0}
+  startCreditSongsText: {fileID: 0}
+  scoreBuffText: {fileID: 0}
+  euphoriaBar: {fileID: 0}
+  euphoriaBarMeter: {fileID: 0}
+  euphoriaButtonInput: {fileID: 0}
+  errorLimitCounter: {fileID: 0}
+  errorLimitCounterMeter: {fileID: 0}
+  errorLimitCounterText: {fileID: 0}
+  bossWarningPanel: {fileID: 0}
+  congratulationsPanel: {fileID: 0}

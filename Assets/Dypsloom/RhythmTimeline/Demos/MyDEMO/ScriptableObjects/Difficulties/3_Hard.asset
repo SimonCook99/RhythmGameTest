@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a7d5a709ddd22b4783542fb5f7481d8, type: 3}
+  m_Name: 3_Hard
+  m_EditorClassIdentifier: Assembly-CSharp::DifficultyConfigSO
+  levelScoreGoals: a0860100f0490200605b0300e0930400237a0800
+  maxErrorLimit: 20
+  canSkipSongs: 0
+  hasVfxOption: 1
+  songCharts:
+  - {fileID: 11400000, guid: e636793492644454aa42b384059176d6, type: 2}
+  - {fileID: 11400000, guid: fd675d6e782807b49a20cd1458dc6052, type: 2}
+  - {fileID: 11400000, guid: bbf3c7f9c63601046a7cf503f1c46a82, type: 2}
+  - {fileID: 11400000, guid: 434484424b9853541b7bffe246601ab0, type: 2}
+  bossCharts:
+  - {fileID: 11400000, guid: 39e3b63a270433c488b06eb48eb600ca, type: 2}

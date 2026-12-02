@@ -14,28 +14,29 @@ using UnityEngine.Timeline;
 public class GameloopManager : MonoBehaviour{
 
     public class ScoreToPass : EventArgs{
-        public LevelScoreSO levelScore;
+        public uint requiredScore;
     }
-    public event EventHandler<ScoreToPass> OnScoreGoalSet;
+    //CONVENZIONE: ogni evento ha il nome di CIÒ CHE È SUCCESSO (On + soggetto + fatto), non di ciò che deve fare chi ascolta.
+    //è chi si iscrive a decidere la reazione (mostrare un pannello, suonare un effetto...), e più ascoltatori possono usare lo stesso evento
 
-    //eventi per mostrare e aggiornare la UI dei metri di euphoria e counter di errori massimi
-    public event EventHandler OnShowEuphoriaUI;
-    public event EventHandler OnShowErrorLimitUI;
-    public event EventHandler OnShowBossWarningUI;
-    public event EventHandler OnShowPausePanelUI;
+    //partita e livelli
+    public event EventHandler<ScoreToPass> OnScoreGoalSet; //inizio di ogni livello, con l'obiettivo da raggiungere (UIManager)
+    public event EventHandler OnBossLevelStarting; //sta per partire il livello del boss (UIManager: pannello di warning; AudioManager: suono)
+    public event EventHandler OnLevelCompleted; //livello superato, si passa alla scelta delle carte (UIManager: pannello delle carte; AudioManager: suono)
+    public event EventHandler OnBossDefeated; //boss battuto, partita vinta (UIManager: pannello di congratulazioni; AudioManager: suono)
+    public event EventHandler OnRunEnded; //partita persa (UIManager: game over; Player: svuota le carte)
+    public event EventHandler OnGamePaused; //il gioco è stato messo in pausa (UIManager: pannello di pausa)
 
-    public event EventHandler OnMultiplierChangedUI; //evento UI della barra del moltiplicatore
-    public event Action<float> OnUpdateEuphoriaUI; //evento UI della barra di euphoria
-    public event Action<int, float> OnUpdateErrorLimitUI;
+    //carte ottenute che hanno una UI dedicata
+    public event EventHandler OnEuphoriaAcquired; //il giocatore ha preso l'upgrade Euphoria (UIManager: mostra la barra)
+    public event EventHandler OnMaxErrorLimitAcquired; //il giocatore ha preso il downgrade Max Error Limit (UIManager: mostra il contatore)
 
-    public event EventHandler OnSongEndedUI;
-    public event EventHandler OnBossDefeatedUI;
-
-    public event EventHandler OnRunEnded;
-
-    public event EventHandler OnCardsAppearSound;
-    public event EventHandler OnEuphoriaActivatedSound;
-    public event EventHandler OnIncreasedMaxErrorLimitSound;
+    //valori che cambiano durante la canzone
+    public event EventHandler OnMultiplierChanged; //il moltiplicatore è cambiato (MultiplierBarUI)
+    public event Action<float> OnEuphoriaMeterChanged; //riempimento della barra di Euphoria, da 0 a 1 (UIManager)
+    public event Action<int, float> OnErrorCountChanged; //errori contati e limite massimo, anche quando il contatore viene azzerato (UIManager, AudioManager)
+    public event EventHandler OnErrorRegistered; //una chain rotta è stata contata per Max Error Limit, una volta per errore (AudioManager: suono)
+    public event EventHandler OnEuphoriaActivated; //il giocatore ha attivato Euphoria (AudioManager: suono)
 
     public enum State{
         Menu,
@@ -49,9 +50,11 @@ public class GameloopManager : MonoBehaviour{
 
     [SerializeField] private ScoreManager scoreManager;
 
-    [SerializeField] private LevelScoreSO currentLevelScore; //livello attuale
+    [SerializeField] private List<DifficultyConfigSO> difficultyConfigs; //in ordine: 0 Chill, 1 Easy, 2 Normal, 3 Hard (l'indice è quello di DifficultySettings)
+    private DifficultyConfigSO currentDifficulty; //configurazione della partita in corso: viene solo letta, mai modificata
 
-    [SerializeField] private List<LevelScoreSO> levelScoresList; //lista dei punteggi richiesti nei vari livelli
+    private uint CurrentRequiredScore => currentDifficulty.levelScoreGoals[currentLevelIndex]; //obiettivo del livello attuale
+    private int LevelsCount => currentDifficulty.levelScoreGoals.Length; //numero di livelli della partita (l'ultimo è il boss)
 
     [SerializeField] private List<RhythmTimelineAsset> currentSongChartsList; //lista del chart di tutte le canzoni presenti in game
 
@@ -112,11 +115,9 @@ public class GameloopManager : MonoBehaviour{
     private const int MaxMultiplierBase = 4; //moltiplicatore massimo senza l'upgrade X6 (Euphoria esclusa)
     private const int MaxMultiplierWithX6 = 6; //moltiplicatore massimo con l'upgrade X6 (Euphoria esclusa)
     
-    private float maxErrorLimit = 20f; //il numero iniziale di errori massimi concessi al giocatore quando raccoglie il downgrade "Max Error Limit"
+    private float maxErrorLimit = 20f; //errori massimi concessi con il downgrade "Max Error Limit", letto dalla difficoltà in ApplyDifficulty
     private int maxErrorLimitCounter = 0; //contatore che conterà il numero di volte in cui il giocatore romperà la combo con un bad o miss, arrivato a 20 sarà gameover
 
-
-    [SerializeField] private DifficultyAmountSO difficultyAmountSO;
 
     public static GameloopManager Instance {get; private set;}
 
@@ -132,7 +133,8 @@ public class GameloopManager : MonoBehaviour{
         Instance = this;
 
         currentLevelIndex = 0;
-        currentLevelScore = levelScoresList[currentLevelIndex];
+        //valore di partenza valido anche prima che il giocatore scelga la difficoltà (viene riletto in ApplyDifficulty)
+        currentDifficulty = GetDifficultyConfig(DifficultySettings.SelectedDifficulty);
         cardToChooseList = new List<CardSO>();
 
         //lavoro su copie: le liste dell'Inspector restano intatte e una nuova partita può ripartire da quelle
@@ -150,18 +152,16 @@ public class GameloopManager : MonoBehaviour{
 
     void Start(){
 
-        UIManager.Instance.OnDifficultyChanged += ChangeDifficulty;
+        UIManager.Instance.OnRunStarted += StartRun;
 
-        UIManager.Instance.OnGameStart += StartGame;
-
-        UIManager.Instance.OnGameStartAfterBossWarning += ChangeGameStateAfterBossWarningPanel;
+        UIManager.Instance.OnBossWarningFinished += ChangeGameStateAfterBossWarningPanel;
 
         playableDirector.stopped += VictoryCheck;
 
         scoreManager.OnNoteScore += HandleBreakChain;
         scoreManager.OnNoteScore += HandleMultiplierOnNoteScore; //sostituisce i collegamenti di HandleMultiplier fatti nell'Inspector
 
-        PausePanelUI.Instance.OnResumeGame += ResumeGame;
+        PausePanelUI.Instance.OnResumeCountdownFinished += ResumeGame;
 
     }
 
@@ -170,42 +170,26 @@ public class GameloopManager : MonoBehaviour{
         state = State.Playing; //cambio lo stato del gioco solo a fine animazione del warningPanel
     }
 
-    private void ChangeDifficulty(object sender, EventArgs e){
+    //restituisce la configurazione della difficoltà, con un indice fuori intervallo riportato dentro la lista
+    public DifficultyConfigSO GetDifficultyConfig(int difficultyIndex){
+        return difficultyConfigs[Mathf.Clamp(difficultyIndex, 0, difficultyConfigs.Count - 1)];
+    }
 
-        //prima di tutto aggiorno la lista dei chart e boss in base alla difficoltà selezionata
-        int difficultyAmount = difficultyAmountSO.difficultyAmount;
-        //copio le liste: rimuovendo le canzoni già giocate non devo modificare quelle di ChartsManager
-        var charts = ChartsManager.Instance.GetChartsList(difficultyAmount);
-        currentSongChartsList = new List<RhythmTimelineAsset>(charts.Item1);
-        currentBossChartsList = new List<RhythmTimelineAsset>(charts.Item2);
+    //inizio di una nuova partita (pulsante Start): prima applico la difficoltà scelta, poi parte il primo livello.
+    //l'ordine conta, perché StartGame usa le canzoni e gli obiettivi della difficoltà
+    private void StartRun(object sender, EventArgs e){
+        ApplyDifficulty();
+        StartGame(sender, e);
+    }
 
-        switch(difficultyAmount){
-            case 2:
-                levelScoresList[0].requiredScore = 45000;
-                levelScoresList[1].requiredScore = 60000;
-                levelScoresList[2].requiredScore = 80000;
-                levelScoresList[3].requiredScore = 100000;
-                levelScoresList[4].requiredScore = 180000;
-                maxErrorLimit = 30f;
-            break;
-            case 3:
-                levelScoresList[0].requiredScore = 100000;
-                levelScoresList[1].requiredScore = 150000;
-                levelScoresList[2].requiredScore = 220000;
-                levelScoresList[3].requiredScore = 300000;
-                levelScoresList[4].requiredScore = 555555;
-                maxErrorLimit = 20f;
-            break;
+    private void ApplyDifficulty(){
+        currentDifficulty = GetDifficultyConfig(DifficultySettings.SelectedDifficulty);
 
-            default: //difficoltà 0 e 1 sono uguali di punteggio. La differenza è che con 0, il giocatore può premere P per skippare la canzone
-                levelScoresList[0].requiredScore = 15000;
-                levelScoresList[1].requiredScore = 25000;
-                levelScoresList[2].requiredScore = 40000;
-                levelScoresList[3].requiredScore = 60000;
-                levelScoresList[4].requiredScore = 80000;
-                maxErrorLimit = 50f; //aumento il numero massimo di errori concessi per le difficoltà più basse
-            break;
-        }
+        //copio le liste: rimuovendo le canzoni già giocate non devo modificare quelle dell'asset
+        currentSongChartsList = new List<RhythmTimelineAsset>(currentDifficulty.songCharts);
+        currentBossChartsList = new List<RhythmTimelineAsset>(currentDifficulty.bossCharts);
+
+        maxErrorLimit = currentDifficulty.maxErrorLimit;
     }
 
     private void ResumeGame(object sender, EventArgs e){
@@ -230,13 +214,13 @@ public class GameloopManager : MonoBehaviour{
         if(!hasMaxErrorLimit) return; //se non ha il downgrade max error limit, non serve fare controlli aggiuntivi
 
         maxErrorLimitCounter++;
-        OnUpdateErrorLimitUI?.Invoke(maxErrorLimitCounter, maxErrorLimit); //aggiorno la UI del counter degli errori massimi
-        OnIncreasedMaxErrorLimitSound?.Invoke(this, EventArgs.Empty);
+        OnErrorCountChanged?.Invoke(maxErrorLimitCounter, maxErrorLimit); //aggiorno la UI del counter degli errori massimi
+        OnErrorRegistered?.Invoke(this, EventArgs.Empty);
         Debug.Log("Numero di errori: " + maxErrorLimitCounter);
 
         if(hasDoubleError){
             maxErrorLimitCounter++; //se il giocatore ha anche il downgrade double error, allora incremento una volta in più il contatore degli errori
-            OnUpdateErrorLimitUI?.Invoke(maxErrorLimitCounter, maxErrorLimit);
+            OnErrorCountChanged?.Invoke(maxErrorLimitCounter, maxErrorLimit);
             Debug.Log("Errore doppio, numero di errori: " + maxErrorLimitCounter);
 
 
@@ -249,7 +233,6 @@ public class GameloopManager : MonoBehaviour{
 
             //reimposto i valori iniziali
             currentLevelIndex = 0;
-            currentLevelScore = levelScoresList[currentLevelIndex];
             state = State.Menu;
             maxErrorLimitCounter = 0;
             hasMaxErrorLimit = false;
@@ -270,11 +253,11 @@ public class GameloopManager : MonoBehaviour{
 
         if(state != State.Playing) return; // evita esecuzioni durante game over, menu, ecc.
 
-        if(scoreManager.GetScore() >= currentLevelScore.requiredScore){
+        if(scoreManager.GetScore() >= CurrentRequiredScore){
             Debug.Log("Hai vinto il livello!");
 
-            if(currentLevelIndex == levelScoresList.Count - 1){
-                OnBossDefeatedUI?.Invoke(this, EventArgs.Empty);
+            if(currentLevelIndex == LevelsCount - 1){
+                OnBossDefeated?.Invoke(this, EventArgs.Empty);
                 state = State.Menu; //cambio lo stato nella schermata di vittoria per non rimanere in playing
                 return;
             }
@@ -283,13 +266,9 @@ public class GameloopManager : MonoBehaviour{
 
             cardToChooseList = CreateRandomCards();
 
-            OnCardsAppearSound?.Invoke(this, EventArgs.Empty);
-
-
-            OnSongEndedUI?.Invoke(this, EventArgs.Empty);
+            OnLevelCompleted?.Invoke(this, EventArgs.Empty); //UI: pannello di scelta delle carte; audio: suono delle carte
             /* currentLevelIndex++;
-            if(currentLevelIndex < levelScoresList.Count){
-                currentLevelScore = levelScoresList[currentLevelIndex];
+            if(currentLevelIndex < LevelsCount){
                 StartGame(this, EventArgs.Empty);
             } else {
                 Debug.Log("Hai vinto il gioco!");
@@ -299,7 +278,6 @@ public class GameloopManager : MonoBehaviour{
 
             //reimposto i valori iniziali
             currentLevelIndex = 0;
-            currentLevelScore = levelScoresList[currentLevelIndex];
             state = State.Menu;
             
             //questo evento serve sia alla UI per mostrare il pannello di gameover, sia al player per svuotare le card in suo possesso
@@ -379,22 +357,22 @@ public class GameloopManager : MonoBehaviour{
         rhythmDirector.SetLatencyOffsets(LatencySettings.AudioOffsetMs, LatencySettings.VideoOffsetMs);
 
         //PROBABILMENTE QUANDO IN FUTURO CI SARANNO PIU' CANZONI BOSS, QUESTA CONDIZIONE SARA' CAMBIATO IN CurrentLevelIndex %5 == 0 per indicare di scegliere una canzone random tra quelle boss
-        if(currentLevelIndex == levelScoresList.Count - 1){
+        if(currentLevelIndex == LevelsCount - 1){
             if(currentBossChartsList.Count == 0){
-                Debug.LogError("Nessuna canzone boss per la difficoltà " + difficultyAmountSO.difficultyAmount + ": aggiungila in ChartsManager.");
+                Debug.LogError("Nessuna canzone boss nella difficoltà " + currentDifficulty.name + ": aggiungila in Boss Charts dell'asset.", currentDifficulty);
                 return;
             }
             playableDirector.playableAsset = currentBossChartsList[UnityEngine.Random.Range(0, currentBossChartsList.Count)];
             ApplyVfxSetting(); //prima del Play, che qui parte dopo il pannello di warning (UIManager)
-            OnShowBossWarningUI?.Invoke(this, EventArgs.Empty); //chiamo l'evento per mostrare il pannello di warning dell'arrivo del boss
+            OnBossLevelStarting?.Invoke(this, EventArgs.Empty); //chiamo l'evento per mostrare il pannello di warning dell'arrivo del boss
         }else{
             //se le canzoni sono finite (più livelli che canzoni), ricarico la lista della difficoltà invece di bloccare il gioco
             if(currentSongChartsList.Count == 0){
-                Debug.LogWarning("Canzoni esaurite al livello " + (currentLevelIndex + 1) + ": ricarico la lista della difficoltà. Aggiungi canzoni in ChartsManager per evitare ripetizioni.");
-                currentSongChartsList = new List<RhythmTimelineAsset>(ChartsManager.Instance.GetChartsList(difficultyAmountSO.difficultyAmount).Item1);
+                Debug.LogWarning("Canzoni esaurite al livello " + (currentLevelIndex + 1) + ": ricarico la lista della difficoltà. Aggiungi canzoni in Song Charts di " + currentDifficulty.name + " per evitare ripetizioni.", currentDifficulty);
+                currentSongChartsList = new List<RhythmTimelineAsset>(currentDifficulty.songCharts);
 
                 if(currentSongChartsList.Count == 0){
-                    Debug.LogError("Nessuna canzone per la difficoltà " + difficultyAmountSO.difficultyAmount + ": aggiungila in ChartsManager.");
+                    Debug.LogError("Nessuna canzone nella difficoltà " + currentDifficulty.name + ": aggiungila in Song Charts dell'asset.", currentDifficulty);
                     return;
                 }
             }
@@ -425,7 +403,7 @@ public class GameloopManager : MonoBehaviour{
 
         //Triggero l'evento per permettere alla UI di mostrare il punteggio da raggiungere
         OnScoreGoalSet?.Invoke(this, new ScoreToPass{
-                levelScore = currentLevelScore
+                requiredScore = CurrentRequiredScore
             }
         );
 
@@ -446,7 +424,8 @@ public class GameloopManager : MonoBehaviour{
     //perché i binding vengono letti quando il grafo si costruisce. Modifica solo il director nella scena, non l'asset della timeline.
     //con VFX on non tocco nulla: restano i binding dell'Inspector (la scelta si fa una volta per partita e ogni partita ricarica la scena)
     private void ApplyVfxSetting(){
-        if(VfxSettings.Enabled) return;
+        //le difficoltà senza la spunta (Chill, Easy) tengono i binding dell'Inspector, qualunque sia la scelta salvata
+        if(VfxSettings.Enabled || !currentDifficulty.hasVfxOption) return;
 
         if(playableDirector.playableAsset is not TimelineAsset timeline) return;
 
@@ -530,7 +509,7 @@ public class GameloopManager : MonoBehaviour{
 
         if(maxErrorLimitCounter != 0){ //resetto il counter di errori in caso sia stato modificato durante la canzone precedente
             maxErrorLimitCounter = 0;
-            OnUpdateErrorLimitUI?.Invoke(maxErrorLimitCounter, maxErrorLimit); //resetto la UI del counter degli errori massimi
+            OnErrorCountChanged?.Invoke(maxErrorLimitCounter, maxErrorLimit); //resetto la UI del counter degli errori massimi
         }
 
         if(euphoriaCooldown != euphoriaCooldownMax){ //resetto il contatore di euphoria al suo valore massimo, così che parta vuoto alla prossima canzone
@@ -541,15 +520,14 @@ public class GameloopManager : MonoBehaviour{
 
         //in caso il giocatore abbia scelto un'upgrade che aggiorni la UI di gioco, chiamo il suo evento dedicato
         if(chosenCard.upgrade.Name == "Euphoria"){
-            OnShowEuphoriaUI?.Invoke(this, EventArgs.Empty);
+            OnEuphoriaAcquired?.Invoke(this, EventArgs.Empty);
         }
 
         if(chosenCard.downgrade.Name == "Max Error Limit"){
-            OnShowErrorLimitUI?.Invoke(this, EventArgs.Empty);
+            OnMaxErrorLimitAcquired?.Invoke(this, EventArgs.Empty);
         }
 
-        if(currentLevelIndex < levelScoresList.Count){
-            currentLevelScore = levelScoresList[currentLevelIndex];
+        if(currentLevelIndex < LevelsCount){
             StartGame(this, EventArgs.Empty); //chiamo la funzione startGame per la prossima canzone
         } else {
             Debug.Log("Hai vinto il gioco!");
@@ -572,20 +550,20 @@ public class GameloopManager : MonoBehaviour{
                     euphoriaCooldown -= Time.deltaTime;
 
                     //passo come parametro alla UI il valore normalizzato da inserire come fillamount della barra (sale pian piano)
-                    OnUpdateEuphoriaUI?.Invoke(1 - (euphoriaCooldown / euphoriaCooldownMax));
+                    OnEuphoriaMeterChanged?.Invoke(1 - (euphoriaCooldown / euphoriaCooldownMax));
                 }
 
                 if(euphoriaActive){
                     euphoriaDuration -= Time.deltaTime;
 
                     //qui il parametro passato alla UI è il valore normalizzato che corrisponde al fillamount che scende da 1 a 0 
-                    OnUpdateEuphoriaUI?.Invoke(euphoriaDuration / euphoriaDurationMax);
+                    OnEuphoriaMeterChanged?.Invoke(euphoriaDuration / euphoriaDurationMax);
                 
                     //riporta il moltiplicatore al valore precedente e resetto i contatori di euphoria
                     if(euphoriaDuration <= 0){
                         scoreManager.SetMultiplier(scoreManager.GetMultiplier() / 2);
                         euphoriaActive = false;
-                        OnMultiplierChangedUI?.Invoke(this, EventArgs.Empty); 
+                        OnMultiplierChanged?.Invoke(this, EventArgs.Empty); 
                         euphoriaDuration = euphoriaDurationMax; //resetto la durata per la prossima volta
                         euphoriaCooldown = euphoriaCooldownMax; //resetto il cooldown per la prossima volta
                         Debug.Log("Euphoria finita, moltiplicatore reimpostato!");
@@ -599,16 +577,16 @@ public class GameloopManager : MonoBehaviour{
                         
                         Debug.Log("molt: " + scoreManager.GetMultiplier());
                         Debug.Log("active: " + euphoriaActive);
-                        OnMultiplierChangedUI?.Invoke(this, EventArgs.Empty); //aggiorno la UI della barra del moltiplicatore
-                        OnEuphoriaActivatedSound?.Invoke(this, EventArgs.Empty);
+                        OnMultiplierChanged?.Invoke(this, EventArgs.Empty); //aggiorno la UI della barra del moltiplicatore
+                        OnEuphoriaActivated?.Invoke(this, EventArgs.Empty);
                         Debug.Log("Euphoria attivata, moltiplicatore raddoppiato!");
                     }
                 }
 
                 //DEBUG RAPIDO PER TERMINARE LA CANZONE NON APPENA SI RAGGIUNGE L'OBIETTIVO IN PUNTI
                 //DA RIMUOVERE
-                if(Keyboard.current.pKey.wasPressedThisFrame && difficultyAmountSO.difficultyAmount == 0){
-                    scoreManager.AddScore(currentLevelScore.requiredScore * 2);
+                if(Keyboard.current.pKey.wasPressedThisFrame && currentDifficulty.canSkipSongs){
+                    scoreManager.AddScore(CurrentRequiredScore * 2);
                     rhythmDirector.EndSong();
                     playableDirector.Stop();
                     /* VictoryCheck(playableDirector); */
@@ -640,7 +618,7 @@ public class GameloopManager : MonoBehaviour{
         if(state == State.Playing){
             state = State.Pause;
             rhythmInputManager.SetInputBlocked(true); //durante pausa e countdown i tasti non arrivano alle note
-            OnShowPausePanelUI?.Invoke(this, EventArgs.Empty);
+            OnGamePaused?.Invoke(this, EventArgs.Empty);
         }
     }
 
@@ -675,7 +653,7 @@ public class GameloopManager : MonoBehaviour{
         }
 
         scoreManager.SetMultiplier(multiplier);
-        OnMultiplierChangedUI?.Invoke(this, EventArgs.Empty);
+        OnMultiplierChanged?.Invoke(this, EventArgs.Empty);
     }
 
     //soglia di chain per il livello i del moltiplicatore, alzata dal downgrade Harder Multiplier (l'array di base non viene mai modificato)
@@ -724,13 +702,12 @@ public class GameloopManager : MonoBehaviour{
 
         //durante il cambio scena gli altri manager possono essere già stati distrutti (e la loro Instance azzerata)
         if(UIManager.Instance != null){
-            UIManager.Instance.OnDifficultyChanged -= ChangeDifficulty;
-            UIManager.Instance.OnGameStart -= StartGame;
-            UIManager.Instance.OnGameStartAfterBossWarning -= ChangeGameStateAfterBossWarningPanel;
+            UIManager.Instance.OnRunStarted -= StartRun;
+            UIManager.Instance.OnBossWarningFinished -= ChangeGameStateAfterBossWarningPanel;
         }
 
         if(PausePanelUI.Instance != null){
-            PausePanelUI.Instance.OnResumeGame -= ResumeGame;
+            PausePanelUI.Instance.OnResumeCountdownFinished -= ResumeGame;
         }
 
         if(playableDirector != null) playableDirector.stopped -= VictoryCheck;

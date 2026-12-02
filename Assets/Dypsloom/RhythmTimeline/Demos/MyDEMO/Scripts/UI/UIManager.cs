@@ -35,13 +35,9 @@ public class UIManager : MonoBehaviour{
 
     public static UIManager Instance {get; private set;}
 
-    public event EventHandler OnGameStart;
-    public event EventHandler OnGameStartAfterBossWarning; //evento intercettato dal gameloopManager per impostare lo stato di gioco a play solo dopo l'animazione del pannello di warning
-    public event EventHandler OnDifficultyChanged;
-    public event EventHandler OnEuphoriaReadySound; //evento che sarà intercettato dall'audioMamager
-    public event EventHandler OnStopMenuSound;
-    public event EventHandler OnBossWarningSound;
-    public event EventHandler OnBossDefeatedSound;
+    public event EventHandler OnRunStarted; //pulsante Start: inizia una nuova partita (GameloopManager: difficoltà e primo livello; AudioManager: ferma la musica del menù)
+    public event EventHandler OnBossWarningFinished; //finita l'animazione del pannello di warning (GameloopManager: stato Playing)
+    public event EventHandler OnEuphoriaReady; //la barra di Euphoria è piena e si può attivare (AudioManager: suono)
 
 
     //il componente canvcasGroup permette tramite il parametro alpha, di nascondere e mostrare il pannello all'occorrenza senza disattivarlo dalla scena, evitando nullReference
@@ -87,20 +83,20 @@ public class UIManager : MonoBehaviour{
 
         GameloopManager.Instance.OnScoreGoalSet += ShowScoreToPass;
 
-        GameloopManager.Instance.OnSongEndedUI += ShowCardChoosingPanel;
+        GameloopManager.Instance.OnLevelCompleted += ShowCardChoosingPanel;
         GameloopManager.Instance.OnRunEnded += ShowGameOverPanel;
 
-        GameloopManager.Instance.OnShowEuphoriaUI += ShowEuphoriaUI;
-        GameloopManager.Instance.OnShowErrorLimitUI += ShowErrorLimitUI;
+        GameloopManager.Instance.OnEuphoriaAcquired += ShowEuphoriaUI;
+        GameloopManager.Instance.OnMaxErrorLimitAcquired += ShowErrorLimitUI;
 
-        GameloopManager.Instance.OnShowPausePanelUI += ShowPausePanelUI;
+        GameloopManager.Instance.OnGamePaused += ShowPausePanelUI;
 
-        GameloopManager.Instance.OnShowBossWarningUI += ShowBossWarningUI;
-        GameloopManager.Instance.OnBossDefeatedUI += ShowCongratulationsPanel;
+        GameloopManager.Instance.OnBossLevelStarting += ShowBossWarningUI;
+        GameloopManager.Instance.OnBossDefeated += ShowCongratulationsPanel;
 
-        GameloopManager.Instance.OnUpdateErrorLimitUI += UpdateErrorLimitUI;
+        GameloopManager.Instance.OnErrorCountChanged += UpdateErrorLimitUI;
 
-        GameloopManager.Instance.OnUpdateEuphoriaUI += UpdateEuphoriaUI;
+        GameloopManager.Instance.OnEuphoriaMeterChanged += UpdateEuphoriaUI;
 
         ScoreChainbuffManager.Instance.OnChainBuffActivated += ShowPointsBoostText;
     }
@@ -121,19 +117,17 @@ public class UIManager : MonoBehaviour{
     }
     private void ShowCongratulationsPanel(object sender, EventArgs e){
         congratulationsPanel.SetActive(true);
-        OnBossDefeatedSound?.Invoke(this, EventArgs.Empty);
     }
 
     private void ShowBossWarningUI(object sender, EventArgs e){
         bossWarningPanel.SetActive(true);
-        OnBossWarningSound?.Invoke(this, EventArgs.Empty);
     }
 
     
     public void HideBossWarningPanel(){
         bossWarningPanel.SetActive(false);
 
-        OnGameStartAfterBossWarning?.Invoke(this, EventArgs.Empty);
+        OnBossWarningFinished?.Invoke(this, EventArgs.Empty);
 
         GameloopManager.Instance.GetPlayableDirector().Play(); //faccio partire la canzone una volta finita l'animazione del pannello
     }
@@ -144,7 +138,7 @@ public class UIManager : MonoBehaviour{
 
         if(fillAmount >= 1f){
             euphoriaButtonInput.SetActive(true);
-            OnEuphoriaReadySound?.Invoke(this, EventArgs.Empty);
+            OnEuphoriaReady?.Invoke(this, EventArgs.Empty);
         }else{
             euphoriaButtonInput.SetActive(false);
         }
@@ -197,7 +191,7 @@ public class UIManager : MonoBehaviour{
 
     private void ShowScoreToPass(object sender, GameloopManager.ScoreToPass e){
     
-        scoreToPassText.text = "Minimum required: " + e.levelScore.requiredScore.ToString();
+        scoreToPassText.text = "Minimum required: " + e.requiredScore.ToString();
     }
 
     //funzione chiamata dal tasto Credits del menu principale, che mostra o nasconde il testo dei crediti delle canzoni
@@ -209,9 +203,7 @@ public class UIManager : MonoBehaviour{
         startPanel.SetActive(false);
         difficultySettingsPanel.SetActive(false);
         /* gameOverPanel.SetActive(false); */
-        OnStopMenuSound?.Invoke(this, EventArgs.Empty); //fermo la musica del menù
-        OnDifficultyChanged?.Invoke(this, EventArgs.Empty);
-        OnGameStart?.Invoke(this, EventArgs.Empty);
+        OnRunStarted?.Invoke(this, EventArgs.Empty); //GameloopManager applica la difficoltà e fa partire il primo livello, AudioManager ferma la musica del menù
     }
 
     public void BackToMainMenu(){
@@ -229,20 +221,20 @@ public class UIManager : MonoBehaviour{
         //durante il cambio scena gli altri manager possono essere già stati distrutti (e la loro Instance azzerata)
         if(GameloopManager.Instance != null){
             GameloopManager.Instance.OnScoreGoalSet -= ShowScoreToPass;
-            GameloopManager.Instance.OnSongEndedUI -= ShowCardChoosingPanel;
+            GameloopManager.Instance.OnLevelCompleted -= ShowCardChoosingPanel;
             GameloopManager.Instance.OnRunEnded -= ShowGameOverPanel;
 
-            GameloopManager.Instance.OnShowEuphoriaUI -= ShowEuphoriaUI;
-            GameloopManager.Instance.OnShowErrorLimitUI -= ShowErrorLimitUI;
+            GameloopManager.Instance.OnEuphoriaAcquired -= ShowEuphoriaUI;
+            GameloopManager.Instance.OnMaxErrorLimitAcquired -= ShowErrorLimitUI;
 
-            GameloopManager.Instance.OnShowPausePanelUI -= ShowPausePanelUI;
+            GameloopManager.Instance.OnGamePaused -= ShowPausePanelUI;
 
-            GameloopManager.Instance.OnShowBossWarningUI -= ShowBossWarningUI;
-            GameloopManager.Instance.OnBossDefeatedUI -= ShowCongratulationsPanel;
+            GameloopManager.Instance.OnBossLevelStarting -= ShowBossWarningUI;
+            GameloopManager.Instance.OnBossDefeated -= ShowCongratulationsPanel;
 
-            GameloopManager.Instance.OnUpdateEuphoriaUI -= UpdateEuphoriaUI;
+            GameloopManager.Instance.OnEuphoriaMeterChanged -= UpdateEuphoriaUI;
 
-            GameloopManager.Instance.OnUpdateErrorLimitUI -= UpdateErrorLimitUI;
+            GameloopManager.Instance.OnErrorCountChanged -= UpdateErrorLimitUI;
         }
 
         if(ScoreChainbuffManager.Instance != null){

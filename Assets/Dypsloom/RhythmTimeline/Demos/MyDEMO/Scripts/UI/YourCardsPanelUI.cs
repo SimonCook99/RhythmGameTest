@@ -23,7 +23,14 @@ public class YourCardsPanelUI : MonoBehaviour{
     }
 
     void Start(){
-        PausePanelUI.Instance.OnShowYourCardsUI += ShowPlayerCards;
+        PausePanelUI.Instance.OnYourCardsOpened += ShowPlayerCards;
+    }
+
+    private void OnDestroy(){
+        //durante il cambio scena PausePanelUI può essere già stato distrutto (e la sua Instance azzerata)
+        if(PausePanelUI.Instance != null){
+            PausePanelUI.Instance.OnYourCardsOpened -= ShowPlayerCards;
+        }
     }
 
     private void ShowPlayerCards(object sender, EventArgs e){

@@ -52,7 +52,14 @@ public class MultiplierBarUI : MonoBehaviour{
     }
 
     private void Start(){
-        GameloopManager.Instance.OnMultiplierChangedUI += UpdateMultiplierUI;    
+        GameloopManager.Instance.OnMultiplierChanged += UpdateMultiplierUI;
+    }
+
+    private void OnDestroy(){
+        //durante il cambio scena GameloopManager può essere già stato distrutto (e la sua Instance azzerata)
+        if(GameloopManager.Instance != null){
+            GameloopManager.Instance.OnMultiplierChanged -= UpdateMultiplierUI;
+        }
     }
 
     private void UpdateMultiplierUI(object sender, EventArgs e){

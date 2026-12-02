@@ -20,7 +20,7 @@ public class Player : MonoBehaviour
     }
 
     void Start(){
-        CardManagerUI.Instance.OnPlayerCardsListModified += UpdatePlayerCardsList;
+        CardManagerUI.Instance.OnCardChosen += UpdatePlayerCardsList;
 
         GameloopManager.Instance.OnRunEnded += GameOver;
     }
@@ -77,7 +77,7 @@ public class Player : MonoBehaviour
         if(Instance == this) Instance = null;
 
         if(CardManagerUI.Instance != null){
-            CardManagerUI.Instance.OnPlayerCardsListModified -= UpdatePlayerCardsList;
+            CardManagerUI.Instance.OnCardChosen -= UpdatePlayerCardsList;
         }
 
         if(GameloopManager.Instance != null){

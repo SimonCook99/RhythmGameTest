@@ -92,19 +92,19 @@ public class AudioManager : MonoBehaviour{
 
     private void Start(){
 
-        UIManager.Instance.OnEuphoriaReadySound += PlayEuphoriaReadySound;
-        UIManager.Instance.OnStopMenuSound += StopAmbientMusic;
-        UIManager.Instance.OnBossWarningSound += PlayBossWarningSound;
-        UIManager.Instance.OnBossDefeatedSound += PlayBossDefeatedSound;
+        UIManager.Instance.OnEuphoriaReady += PlayEuphoriaReadySound;
+        UIManager.Instance.OnRunStarted += StopAmbientMusic;
 
-        GameloopManager.Instance.OnCardsAppearSound += PlayCardAppearanceSound;
-        GameloopManager.Instance.OnEuphoriaActivatedSound += PlayEuphoriaActivatedSound;
-        GameloopManager.Instance.OnIncreasedMaxErrorLimitSound += PlayMaxErrorLimitSound;
-        GameloopManager.Instance.OnUpdateErrorLimitUI += UpdateErrorRatio;
+        GameloopManager.Instance.OnBossLevelStarting += PlayBossWarningSound;
+        GameloopManager.Instance.OnBossDefeated += PlayBossDefeatedSound;
+        GameloopManager.Instance.OnLevelCompleted += PlayCardAppearanceSound;
+        GameloopManager.Instance.OnEuphoriaActivated += PlayEuphoriaActivatedSound;
+        GameloopManager.Instance.OnErrorRegistered += PlayMaxErrorLimitSound;
+        GameloopManager.Instance.OnErrorCountChanged += UpdateErrorRatio;
 
-        CardManagerUI.Instance.OnCardClickSound += PlayCardClickSound;
+        CardManagerUI.Instance.OnCardChosen += PlayCardClickSound;
 
-        DifficultySettingsPanelUI.Instance.OnDifficultySelectedAudio += PlayDifficultySettingsSound;
+        DifficultySettingsPanelUI.Instance.OnDifficultySelected += PlayDifficultySettingsSound;
 
         //in caso di back to menù dalla schermata di pausa, mi assicuro che al ricaricamento della scena, l'audio riprenda normalmente alla schermata iniziale
         AudioListener.pause = false;
@@ -234,25 +234,25 @@ public class AudioManager : MonoBehaviour{
 
         //durante il cambio scena gli altri manager possono essere già stati distrutti (e la loro Instance azzerata)
         if(UIManager.Instance != null){
-            UIManager.Instance.OnEuphoriaReadySound -= PlayEuphoriaReadySound;
-            UIManager.Instance.OnStopMenuSound -= StopAmbientMusic;
-            UIManager.Instance.OnBossWarningSound -= PlayBossWarningSound;
-            UIManager.Instance.OnBossDefeatedSound -= PlayBossDefeatedSound;
+            UIManager.Instance.OnEuphoriaReady -= PlayEuphoriaReadySound;
+            UIManager.Instance.OnRunStarted -= StopAmbientMusic;
         }
 
         if(GameloopManager.Instance != null){
-            GameloopManager.Instance.OnCardsAppearSound -= PlayCardAppearanceSound;
-            GameloopManager.Instance.OnEuphoriaActivatedSound -= PlayEuphoriaActivatedSound;
-            GameloopManager.Instance.OnIncreasedMaxErrorLimitSound -= PlayMaxErrorLimitSound;
-            GameloopManager.Instance.OnUpdateErrorLimitUI -= UpdateErrorRatio;
+            GameloopManager.Instance.OnBossLevelStarting -= PlayBossWarningSound;
+            GameloopManager.Instance.OnBossDefeated -= PlayBossDefeatedSound;
+            GameloopManager.Instance.OnLevelCompleted -= PlayCardAppearanceSound;
+            GameloopManager.Instance.OnEuphoriaActivated -= PlayEuphoriaActivatedSound;
+            GameloopManager.Instance.OnErrorRegistered -= PlayMaxErrorLimitSound;
+            GameloopManager.Instance.OnErrorCountChanged -= UpdateErrorRatio;
         }
 
         if(CardManagerUI.Instance != null){
-            CardManagerUI.Instance.OnCardClickSound -= PlayCardClickSound;
+            CardManagerUI.Instance.OnCardChosen -= PlayCardClickSound;
         }
 
         if(DifficultySettingsPanelUI.Instance != null){
-            DifficultySettingsPanelUI.Instance.OnDifficultySelectedAudio -= PlayDifficultySettingsSound;
+            DifficultySettingsPanelUI.Instance.OnDifficultySelected -= PlayDifficultySettingsSound;
         }
     }
 }

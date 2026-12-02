@@ -3233,6 +3233,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 289164759}
   m_CullTransparentMesh: 1
+--- !u!1 &291239587
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 291239588}
+  - component: {fileID: 291239590}
+  - component: {fileID: 291239589}
+  m_Layer: 5
+  m_Name: ZeroTick
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &291239588
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 291239587}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 498771150}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.2857143, y: 0}
+  m_AnchorMax: {x: 0.2857143, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 3, y: 4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &291239589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 291239587}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.15, g: 0.15, b: 0.15, a: 0.9}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &291239590
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 291239587}
+  m_CullTransparentMesh: 1
 --- !u!1 &318506592
 GameObject:
   m_ObjectHideFlags: 0
@@ -5755,6 +5830,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 291239588}
   - {fileID: 717871417}
   m_Father: {fileID: 380104052}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -9342,7 +9418,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5691fbe7bb67d9b4bb54bbda4b19127c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DifficultySettingsPanelUI
-  difficultyAmountSO: {fileID: 11400000, guid: 280693d57e4a23f4a955e40162b03f9e, type: 2}
   difficultyButtons:
   - {fileID: 1830712571}
   - {fileID: 1062462776}
@@ -9905,6 +9980,8 @@ MonoBehaviour:
   audioOffsetText: {fileID: 517221420}
   videoOffsetSlider: {fileID: 380104053}
   videoOffsetText: {fileID: 208798870}
+  audioZeroTick: {fileID: 1808773009}
+  videoZeroTick: {fileID: 291239588}
   resetButton: {fileID: 908078209}
   manualSettingsGroup: {fileID: 1359096179}
   calibrationTest: {fileID: 963687958}
@@ -14865,6 +14942,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1808773009}
   - {fileID: 934385400}
   m_Father: {fileID: 327615570}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -20698,6 +20776,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1798849860}
   m_CullTransparentMesh: 1
+--- !u!1 &1808773008
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1808773009}
+  - component: {fileID: 1808773011}
+  - component: {fileID: 1808773010}
+  m_Layer: 5
+  m_Name: ZeroTick
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1808773009
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1808773008}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1345872809}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.2857143, y: 0}
+  m_AnchorMax: {x: 0.2857143, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 3, y: 4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1808773010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1808773008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.15, g: 0.15, b: 0.15, a: 0.9}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1808773011
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1808773008}
+  m_CullTransparentMesh: 1
 --- !u!1 &1826277120
 GameObject:
   m_ObjectHideFlags: 0
@@ -24648,7 +24801,7 @@ PrefabInstance:
     - target: {fileID: 3321798695791371657, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
       propertyPath: m_PlayableAsset
       value: 
-      objectReference: {fileID: 11400000, guid: bbf3c7f9c63601046a7cf503f1c46a82, type: 2}
+      objectReference: {fileID: 11400000, guid: b2f658ee10c3df34092746877b45d4e4, type: 2}
     - target: {fileID: 3321798695791371657, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
       propertyPath: m_SceneBindings.Array.data[63].value
       value: 
@@ -24877,10 +25030,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1745487895}
     - target: {fileID: 96173370818232502, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: euphoriaButton
-      value: 
-      objectReference: {fileID: 1986652985}
-    - target: {fileID: 96173370818232502, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
       propertyPath: scoreToPassText
       value: 
       objectReference: {fileID: 1798849862}
@@ -24937,10 +25086,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1598496906}
     - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: HasPlayerX2Base
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
       propertyPath: scoreSettingsSO
       value: 
       objectReference: {fileID: 11400000, guid: e61e216d7c0a35a4b8fe44222d9b8a28, type: 2}
@@ -24957,201 +25102,45 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1598496910}
     - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: currentLevelScore
-      value: 
-      objectReference: {fileID: 11400000, guid: 6cee9a5532666d4499d4c453730fb13f, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: difficultyAmountSO
-      value: 
-      objectReference: {fileID: 11400000, guid: 280693d57e4a23f4a955e40162b03f9e, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: HasHarderMultiplier
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'managedReferences[-2]'
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: bossChartsList.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: songChartsList.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
       propertyPath: allUpgradesList.Array.size
       value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: chainBuffListSO.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: levelScoresList.Array.size
-      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
       propertyPath: allDowngradesList.Array.size
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'bossChartsList.Array.data[0]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 39e3b63a270433c488b06eb48eb600ca, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'songChartsList.Array.data[0]'
-      value: 
-      objectReference: {fileID: 11400000, guid: bbf3c7f9c63601046a7cf503f1c46a82, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'songChartsList.Array.data[1]'
-      value: 
-      objectReference: {fileID: 11400000, guid: e636793492644454aa42b384059176d6, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'songChartsList.Array.data[2]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 434484424b9853541b7bffe246601ab0, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'songChartsList.Array.data[3]'
-      value: 
-      objectReference: {fileID: 11400000, guid: fd675d6e782807b49a20cd1458dc6052, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'songChartsList.Array.data[4]'
-      value: 
-      objectReference: {fileID: 11400000, guid: fd675d6e782807b49a20cd1458dc6052, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'songChartsList.Array.data[5]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 2a3123ec8aecc2f4d9c3340bae568d20, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'songChartsList.Array.data[6]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 7348a15a3ae29024aa9a35620c7cf285, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'songChartsList.Array.data[7]'
-      value: 
-      objectReference: {fileID: 11400000, guid: ae5296b351b40bd488a4bad8b8e1a786, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'songChartsList.Array.data[8]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 36b42a42da000ea449e8f20243ffc336, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'songChartsList.Array.data[9]'
-      value: 
-      objectReference: {fileID: 11400000, guid: fe2e9c1d1c5657544bee3e929e22369d, type: 2}
+      propertyPath: difficultyConfigs.Array.size
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
       propertyPath: 'allUpgradesList.Array.data[3]'
       value: 
       objectReference: {fileID: 11400000, guid: 284db20d0c4d9174da71c335f1d577e0, type: 2}
     - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'chainBuffListSO.Array.data[0]'
-      value: -2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'chainBuffListSO.Array.data[1]'
-      value: -2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'chainBuffListSO.Array.data[2]'
-      value: -2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: easySongChartsList.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: hardSongChartsList.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'levelScoresList.Array.data[3]'
-      value: 
-      objectReference: {fileID: 11400000, guid: e0b850edc07df97448145b34995dc707, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'levelScoresList.Array.data[4]'
-      value: 
-      objectReference: {fileID: 11400000, guid: f5f3ad8606992be47b4df06026cfa372, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'songChartsList.Array.data[10]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 7baae8dcca3d5014f9dbf6569af15737, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'songChartsList.Array.data[11]'
-      value: 
-      objectReference: {fileID: 11400000, guid: dcb7e815ee6af044cb9ecdf45a06e591, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'songChartsList.Array.data[12]'
-      value: 
-      objectReference: {fileID: 11400000, guid: f0d1a7fd5958c8b448a074e9042495ec, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'songChartsList.Array.data[13]'
-      value: 
-      objectReference: {fileID: 11400000, guid: ac2a5a9b109faa048aae37dead74cf2a, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'songChartsList.Array.data[14]'
-      value: 
-      objectReference: {fileID: 11400000, guid: e636793492644454aa42b384059176d6, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
       propertyPath: 'allDowngradesList.Array.data[3]'
       value: 
       objectReference: {fileID: 11400000, guid: 976cfadce5dbb73479c38937b5d7d9c1, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'allDowngradesList.Array.data[4]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 18600425e9eeb7747b52b70e16a1f001, type: 2}
     - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
       propertyPath: chainBuffListSOPonte.Array.size
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: mediumSongChartsList.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: normalSongChartsList.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'easySongChartsList.Array.data[0]'
+      propertyPath: 'difficultyConfigs.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: f663d1f17c15a5e4a90254f2bf6c3071, type: 2}
+      objectReference: {fileID: 11400000, guid: 409a7780f3a7df6488423e6bd05ceff3, type: 2}
     - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'easySongChartsList.Array.data[1]'
+      propertyPath: 'difficultyConfigs.Array.data[1]'
       value: 
-      objectReference: {fileID: 11400000, guid: 122678b9e8c80d2418b9de36b83acd2f, type: 2}
+      objectReference: {fileID: 11400000, guid: 82222102417cd06438255ceeba420add, type: 2}
     - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'easySongChartsList.Array.data[2]'
+      propertyPath: 'difficultyConfigs.Array.data[2]'
       value: 
-      objectReference: {fileID: 11400000, guid: 9cd2dcf46e353e04d9996766c8eca730, type: 2}
+      objectReference: {fileID: 11400000, guid: 4e117c7bd3f967042b53ebeba44ae85b, type: 2}
     - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'easySongChartsList.Array.data[3]'
+      propertyPath: 'difficultyConfigs.Array.data[3]'
       value: 
-      objectReference: {fileID: 11400000, guid: 2cc30ed02272ae2478fd02754928ee0d, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'easySongChartsList.Array.data[4]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 99976b92f5cb99d4a8316956e2104a11, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'hardSongChartsList.Array.data[0]'
-      value: 
-      objectReference: {fileID: 11400000, guid: e636793492644454aa42b384059176d6, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'hardSongChartsList.Array.data[1]'
-      value: 
-      objectReference: {fileID: 11400000, guid: fd675d6e782807b49a20cd1458dc6052, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'hardSongChartsList.Array.data[2]'
-      value: 
-      objectReference: {fileID: 11400000, guid: bbf3c7f9c63601046a7cf503f1c46a82, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'hardSongChartsList.Array.data[3]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 434484424b9853541b7bffe246601ab0, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'hardSongChartsList.Array.data[4]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 434484424b9853541b7bffe246601ab0, type: 2}
+      objectReference: {fileID: 11400000, guid: ec6014f29f127294a8c689b5092e04ba, type: 2}
     - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
       propertyPath: 'chainBuffListSOPonte.Array.data[0]'
       value: 
@@ -25160,38 +25149,6 @@ PrefabInstance:
       propertyPath: 'chainBuffListSOPonte.Array.data[1]'
       value: 
       objectReference: {fileID: 11400000, guid: f9f152df823b4b4478c510852e74f722, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'normalSongChartsList.Array.data[0]'
-      value: 
-      objectReference: {fileID: 11400000, guid: a32bc13586a1abd44b808a9d67f47d89, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'normalSongChartsList.Array.data[1]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 70c4336b091117f408271d7e8c14a48b, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'normalSongChartsList.Array.data[2]'
-      value: 
-      objectReference: {fileID: 11400000, guid: ecfdfc59a4b246f4586de6aa49117592, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'normalSongChartsList.Array.data[3]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 99976b92f5cb99d4a8316956e2104a11, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'normalSongChartsList.Array.data[4]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 5f1c3de9db9e18148a3d41eadc084152, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: scrollSpeedIncreaseListSO.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'scrollSpeedIncreaseListSO.Array.data[0]'
-      value: 
-      objectReference: {fileID: 11400000, guid: ccd6ab55649a1c44bb6174e0a82c9153, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'scrollSpeedIncreaseListSO.Array.data[1]'
-      value: 
-      objectReference: {fileID: 11400000, guid: e5a76e006bfdd234e9a2cac04eca3d61, type: 2}
     - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
       propertyPath: scrollSpeedIncreaseListSOPonte.Array.size
       value: 2
@@ -25289,9 +25246,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8611589450627070693, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9021719783595813197}
-    - targetCorrespondingSourceObject: {fileID: 8611589450627070693, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 9021719783595813199}
   m_SourcePrefab: {fileID: 100100000, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
 --- !u!114 &9021719783595813159 stripped
 MonoBehaviour:
@@ -25607,39 +25561,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &9021719783595813199
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9021719783595813161}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08bdb0a42e69b3e43958afd6b71f38f9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ChartsManager
-  easySongChartsList:
-  - {fileID: 11400000, guid: f663d1f17c15a5e4a90254f2bf6c3071, type: 2}
-  - {fileID: 11400000, guid: 122678b9e8c80d2418b9de36b83acd2f, type: 2}
-  - {fileID: 11400000, guid: 9cd2dcf46e353e04d9996766c8eca730, type: 2}
-  - {fileID: 11400000, guid: 2cc30ed02272ae2478fd02754928ee0d, type: 2}
-  easyBossChartsList:
-  - {fileID: 11400000, guid: e39cf20e0eabc55448e8026b0763dd38, type: 2}
-  normalSongChartsList:
-  - {fileID: 11400000, guid: a32bc13586a1abd44b808a9d67f47d89, type: 2}
-  - {fileID: 11400000, guid: 70c4336b091117f408271d7e8c14a48b, type: 2}
-  - {fileID: 11400000, guid: ecfdfc59a4b246f4586de6aa49117592, type: 2}
-  - {fileID: 11400000, guid: 99976b92f5cb99d4a8316956e2104a11, type: 2}
-  normalBossChartsList:
-  - {fileID: 11400000, guid: b2f658ee10c3df34092746877b45d4e4, type: 2}
-  hardSongChartsList:
-  - {fileID: 11400000, guid: e636793492644454aa42b384059176d6, type: 2}
-  - {fileID: 11400000, guid: fd675d6e782807b49a20cd1458dc6052, type: 2}
-  - {fileID: 11400000, guid: bbf3c7f9c63601046a7cf503f1c46a82, type: 2}
-  - {fileID: 11400000, guid: 434484424b9853541b7bffe246601ab0, type: 2}
-  hardBossChartsList:
-  - {fileID: 11400000, guid: 39e3b63a270433c488b06eb48eb600ca, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
