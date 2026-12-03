@@ -47,7 +47,7 @@ public class CardManagerUI : MonoBehaviour{
         }
 
 
-        List<Card> cardsToChoose = GameloopManager.Instance.GetCardToChooseList();
+        List<Card> cardsToChoose = CardPoolManager.Instance.GetCardsToChoose();
 
         foreach(Card card in cardsToChoose){
 

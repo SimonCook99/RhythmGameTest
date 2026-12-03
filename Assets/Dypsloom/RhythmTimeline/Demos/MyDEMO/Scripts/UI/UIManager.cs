@@ -86,17 +86,16 @@ public class UIManager : MonoBehaviour{
         GameloopManager.Instance.OnLevelCompleted += ShowCardChoosingPanel;
         GameloopManager.Instance.OnRunEnded += ShowGameOverPanel;
 
-        GameloopManager.Instance.OnEuphoriaAcquired += ShowEuphoriaUI;
-        GameloopManager.Instance.OnMaxErrorLimitAcquired += ShowErrorLimitUI;
-
         GameloopManager.Instance.OnGamePaused += ShowPausePanelUI;
 
         GameloopManager.Instance.OnBossLevelStarting += ShowBossWarningUI;
         GameloopManager.Instance.OnBossDefeated += ShowCongratulationsPanel;
 
-        GameloopManager.Instance.OnErrorCountChanged += UpdateErrorLimitUI;
+        EuphoriaManager.Instance.OnEuphoriaAcquired += ShowEuphoriaUI;
+        EuphoriaManager.Instance.OnEuphoriaMeterChanged += UpdateEuphoriaUI;
 
-        GameloopManager.Instance.OnEuphoriaMeterChanged += UpdateEuphoriaUI;
+        ErrorManager.Instance.OnMaxErrorLimitAcquired += ShowErrorLimitUI;
+        ErrorManager.Instance.OnErrorCountChanged += UpdateErrorLimitUI;
 
         ScoreChainbuffManager.Instance.OnChainBuffActivated += ShowPointsBoostText;
     }
@@ -189,7 +188,7 @@ public class UIManager : MonoBehaviour{
 
     }
 
-    private void ShowScoreToPass(object sender, GameloopManager.ScoreToPass e){
+    private void ShowScoreToPass(object sender, GameloopManager.ScoreGoalSetEventArgs e){
     
         scoreToPassText.text = "Minimum required: " + e.requiredScore.ToString();
     }
@@ -224,17 +223,20 @@ public class UIManager : MonoBehaviour{
             GameloopManager.Instance.OnLevelCompleted -= ShowCardChoosingPanel;
             GameloopManager.Instance.OnRunEnded -= ShowGameOverPanel;
 
-            GameloopManager.Instance.OnEuphoriaAcquired -= ShowEuphoriaUI;
-            GameloopManager.Instance.OnMaxErrorLimitAcquired -= ShowErrorLimitUI;
-
             GameloopManager.Instance.OnGamePaused -= ShowPausePanelUI;
 
             GameloopManager.Instance.OnBossLevelStarting -= ShowBossWarningUI;
             GameloopManager.Instance.OnBossDefeated -= ShowCongratulationsPanel;
+        }
 
-            GameloopManager.Instance.OnEuphoriaMeterChanged -= UpdateEuphoriaUI;
+        if(EuphoriaManager.Instance != null){
+            EuphoriaManager.Instance.OnEuphoriaAcquired -= ShowEuphoriaUI;
+            EuphoriaManager.Instance.OnEuphoriaMeterChanged -= UpdateEuphoriaUI;
+        }
 
-            GameloopManager.Instance.OnErrorCountChanged -= UpdateErrorLimitUI;
+        if(ErrorManager.Instance != null){
+            ErrorManager.Instance.OnMaxErrorLimitAcquired -= ShowErrorLimitUI;
+            ErrorManager.Instance.OnErrorCountChanged -= UpdateErrorLimitUI;
         }
 
         if(ScoreChainbuffManager.Instance != null){

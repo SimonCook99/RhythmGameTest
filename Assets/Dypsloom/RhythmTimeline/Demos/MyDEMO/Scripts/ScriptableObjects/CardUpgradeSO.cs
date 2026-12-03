@@ -1,7 +1,7 @@
 using UnityEngine;
 
 //effetti possibili di un upgrade. None è il valore di default: una carta senza effetto assegnato non fa nulla
-//(GameloopManager lo segnala con un warning se la carta è nel pool). Per una carta nuova aggiungere qui il suo valore.
+//(CardPoolManager lo segnala con un warning se la carta è nel pool). Per una carta nuova aggiungere qui il suo valore.
 //ATTENZIONE: negli asset Unity salva il NUMERO, non il nome: non cambiare i numeri esistenti, aggiungere i nuovi in fondo
 public enum UpgradeEffect{
     None = 0,

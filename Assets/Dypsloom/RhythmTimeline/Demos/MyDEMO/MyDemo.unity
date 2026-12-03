@@ -25082,41 +25082,13 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1598496906}
     - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: scoreSettingsSO
-      value: 
-      objectReference: {fileID: 11400000, guid: e61e216d7c0a35a4b8fe44222d9b8a28, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: euphoriaCooldown
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: euphoriaDuration
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
       propertyPath: playableDirector
       value: 
       objectReference: {fileID: 1598496910}
     - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: allUpgradesList.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: allDowngradesList.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
       propertyPath: difficultyConfigs.Array.size
       value: 4
       objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'allUpgradesList.Array.data[3]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 284db20d0c4d9174da71c335f1d577e0, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'allDowngradesList.Array.data[3]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 976cfadce5dbb73479c38937b5d7d9c1, type: 2}
     - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
       propertyPath: 'difficultyConfigs.Array.data[0]'
       value: 
@@ -25218,6 +25190,18 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8611589450627070693, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9021719783595813197}
+    - targetCorrespondingSourceObject: {fileID: 8611589450627070693, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9021719783595813208}
+    - targetCorrespondingSourceObject: {fileID: 8611589450627070693, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9021719783595813207}
+    - targetCorrespondingSourceObject: {fileID: 8611589450627070693, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9021719783595813206}
+    - targetCorrespondingSourceObject: {fileID: 8611589450627070693, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9021719783595813205}
   m_SourcePrefab: {fileID: 100100000, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
 --- !u!114 &9021719783595813159 stripped
 MonoBehaviour:
@@ -25533,6 +25517,70 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &9021719783595813205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9021719783595813161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a78ec7d9a9ed9574d999a2ed3c3ab777, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardPoolManager
+  allUpgradesList:
+  - {fileID: 11400000, guid: ae2bf18db50ef4a4f9c6fe5f82a7b575, type: 2}
+  - {fileID: 11400000, guid: 3c668f6978acfdb4dac0622d46b4451f, type: 2}
+  - {fileID: 11400000, guid: a08bcf2eb354c6645a7352b16b67af51, type: 2}
+  - {fileID: 11400000, guid: 284db20d0c4d9174da71c335f1d577e0, type: 2}
+  allDowngradesList:
+  - {fileID: 11400000, guid: 36a89776a10cf604eb148aa0dbf1a9de, type: 2}
+  - {fileID: 11400000, guid: 3591876b9f7aa5b46bb6104d58ad0a8d, type: 2}
+  - {fileID: 11400000, guid: dd549523f3bcf584fbf4ebcae7ab1484, type: 2}
+  - {fileID: 11400000, guid: 976cfadce5dbb73479c38937b5d7d9c1, type: 2}
+--- !u!114 &9021719783595813206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9021719783595813161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d843717a6401f2e43b8578f4376caa5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErrorManager
+  scoreManager: {fileID: 9021719783595813178}
+--- !u!114 &9021719783595813207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9021719783595813161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a583fe3e8f1689d498dd53e0d62d7007, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EuphoriaManager
+  duration: 7
+  cooldown: 20
+--- !u!114 &9021719783595813208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9021719783595813161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8cbe2e1ac5dc544d8cb69ca08e341e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MultiplierManager
+  scoreManager: {fileID: 9021719783595813178}
+  defaultMultiplierChanges: 0a000000140000001e0000002800000032000000
+  harderMultiplierStep: 5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -128,26 +128,10 @@ MonoBehaviour:
   difficultyConfigs: []
   currentSongChartsList: []
   currentBossChartsList: []
-  allUpgradesList:
-  - {fileID: 11400000, guid: ae2bf18db50ef4a4f9c6fe5f82a7b575, type: 2}
-  - {fileID: 11400000, guid: 3c668f6978acfdb4dac0622d46b4451f, type: 2}
-  - {fileID: 11400000, guid: a08bcf2eb354c6645a7352b16b67af51, type: 2}
-  allDowngradesList:
-  - {fileID: 11400000, guid: 36a89776a10cf604eb148aa0dbf1a9de, type: 2}
-  - {fileID: 11400000, guid: 3591876b9f7aa5b46bb6104d58ad0a8d, type: 2}
-  - {fileID: 11400000, guid: dd549523f3bcf584fbf4ebcae7ab1484, type: 2}
   rhythmDirector: {fileID: 0}
   playableDirector: {fileID: 0}
   rhythmInputManager: {fileID: 0}
   currentLevelIndex: 0
-  hasMaxErrorLimit: 0
-  hasDoubleError: 0
-  scoreSettingsSO: {fileID: 0}
-  hasEuphoria: 0
-  euphoriaDuration: 7
-  euphoriaCooldown: 20
-  defaultMultiplierChanges: 0a000000140000001e0000002800000032000000
-  harderMultiplierStep: 5
 --- !u!114 &96173370818232502
 MonoBehaviour:
   m_ObjectHideFlags: 0

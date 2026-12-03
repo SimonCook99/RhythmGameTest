@@ -12,7 +12,7 @@ Elenco degli eventi C# degli script di MyDEMO, con la convenzione usata per i no
 |---|---|---|
 | Evento | `On` + soggetto + fatto. Participio passato se il fatto è già avvenuto, gerundio se sta per avvenire | `OnLevelCompleted`, `OnBossDefeated`, `OnBossLevelStarting` |
 | Metodo che ascolta (handler) | verbo + ciò che fa in risposta | `ShowCardChoosingPanel`, `PlayBossWarningSound` |
-| Classe dei dati dell'evento | nome del fatto + `EventArgs` | `CardChosenEventArgs` |
+| Classe dei dati dell'evento | nome del fatto + `EventArgs` | `CardChosenEventArgs`, `ScoreGoalSetEventArgs` |
 
 Da evitare nel nome dell'evento:
 - suffissi che dicono chi ascolta (`UI`, `Sound`, `Audio`): un evento può avere più ascoltatori, e il nome smette di essere vero appena se ne aggiunge uno di tipo diverso;
@@ -29,19 +29,22 @@ Per sapere **cosa succede** quando scatta un evento:
 
 | Classe che lo lancia | Evento | Quando scatta | Chi ascolta → cosa fa |
 |---|---|---|---|
-| GameloopManager | `OnScoreGoalSet` | inizio di ogni livello | UIManager → `ShowScoreToPass` |
+| GameloopManager | `OnScoreGoalSet` (`ScoreGoalSetEventArgs`) | inizio di ogni livello | UIManager → `ShowScoreToPass` |
+| | `OnLevelStarted` | canzone assegnata e punteggio azzerato, a ogni livello | MultiplierManager → `HandleLevelStarted` (ricalcola); EuphoriaManager → `HandleLevelStarted` (azzera i timer); ErrorManager → `HandleLevelStarted` (azzera il contatore) |
 | | `OnBossLevelStarting` | sta per partire il livello del boss | UIManager → `ShowBossWarningUI`; AudioManager → `PlayBossWarningSound` |
 | | `OnLevelCompleted` | livello superato, si passa alla scelta delle carte | UIManager → `ShowCardChoosingPanel`; AudioManager → `PlayCardAppearanceSound` |
 | | `OnBossDefeated` | boss battuto, partita vinta | UIManager → `ShowCongratulationsPanel`; AudioManager → `PlayBossDefeatedSound` |
 | | `OnRunEnded` | partita persa (punteggio insufficiente o limite errori) | UIManager → `ShowGameOverPanel`; Player → `GameOver` |
 | | `OnGamePaused` | il gioco è stato messo in pausa | UIManager → `ShowPausePanelUI` |
-| | `OnEuphoriaAcquired` | il giocatore ha preso l'upgrade Euphoria | UIManager → `ShowEuphoriaUI` |
-| | `OnMaxErrorLimitAcquired` | il giocatore ha preso il downgrade Max Error Limit | UIManager → `ShowErrorLimitUI` |
-| | `OnMultiplierChanged` | il moltiplicatore è cambiato | MultiplierBarUI → `UpdateMultiplierUI` |
+| MultiplierManager | `OnMultiplierChanged` | il moltiplicatore è stato ricalcolato | MultiplierBarUI → `UpdateMultiplierUI` |
+| EuphoriaManager | `OnEuphoriaAcquired` | primo livello in cui il giocatore ha l'upgrade Euphoria | UIManager → `ShowEuphoriaUI` |
 | | `OnEuphoriaMeterChanged` (float 0-1) | ogni frame in cui la barra di Euphoria si riempie o si svuota | UIManager → `UpdateEuphoriaUI` |
+| | `OnEuphoriaActivated` | il giocatore ha attivato Euphoria con Spazio | MultiplierManager → `HandleEuphoriaChanged`; AudioManager → `PlayEuphoriaActivatedSound` |
+| | `OnEuphoriaEnded` | finito l'effetto di Euphoria (o annullato a inizio livello) | MultiplierManager → `HandleEuphoriaChanged` |
+| ErrorManager | `OnMaxErrorLimitAcquired` | primo livello in cui il giocatore ha il downgrade Max Error Limit | UIManager → `ShowErrorLimitUI` |
 | | `OnErrorCountChanged` (errori, limite) | errore contato per Max Error Limit, o contatore azzerato | UIManager → `UpdateErrorLimitUI`; AudioManager → `UpdateErrorRatio` |
 | | `OnErrorRegistered` | una chain rotta è stata contata per Max Error Limit (una volta per errore) | AudioManager → `PlayMaxErrorLimitSound` |
-| | `OnEuphoriaActivated` | il giocatore ha attivato Euphoria con Spazio | AudioManager → `PlayEuphoriaActivatedSound` |
+| | `OnErrorLimitReached` | raggiunto il limite di errori | GameloopManager → `EndRunByErrors` (game over) |
 | UIManager | `OnRunStarted` | pulsante Start: inizia una nuova partita | GameloopManager → `StartRun` (difficoltà + primo livello); AudioManager → `StopAmbientMusic` |
 | | `OnBossWarningFinished` | finita l'animazione del pannello di warning del boss | GameloopManager → `ChangeGameStateAfterBossWarningPanel` |
 | | `OnEuphoriaReady` | la barra di Euphoria è piena | AudioManager → `PlayEuphoriaReadySound` |
@@ -89,3 +92,18 @@ Eventi lanciati nello stesso istante per lo stesso fatto (uno per la UI e uno pe
 
 ### Invariati
 `OnScoreGoalSet`, `OnRunEnded`, `OnChainBuffActivated`: descrivevano già un fatto.
+
+---
+
+## C7 (2026-12-03): eventi spostati nei nuovi manager
+
+Con la divisione di GameloopManager gli eventi di moltiplicatore, Euphoria ed errori sono passati ai componenti che gestiscono quei sistemi (stesso nome, classe diversa):
+
+| Evento | Prima | Dopo |
+|---|---|---|
+| `OnMultiplierChanged` | GameloopManager | MultiplierManager |
+| `OnEuphoriaAcquired`, `OnEuphoriaMeterChanged`, `OnEuphoriaActivated` | GameloopManager | EuphoriaManager |
+| `OnMaxErrorLimitAcquired`, `OnErrorCountChanged`, `OnErrorRegistered` | GameloopManager | ErrorManager |
+
+Nuovi: `GameloopManager.OnLevelStarted`, `EuphoriaManager.OnEuphoriaEnded`, `ErrorManager.OnErrorLimitReached`.
+Rinominata la classe dei dati di `OnScoreGoalSet`: `ScoreToPass` → `ScoreGoalSetEventArgs`.

@@ -5,8 +5,8 @@
   <Project Path="DTT.RuntimeUtilities.Runtime.csproj" />
   <Project Path="DTT.PublishingTools.Editor.csproj" />
   <Project Path="DTT.ProceduralUI.Runtime.csproj" />
-  <Project Path="Assembly-CSharp-firstpass.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Assembly-CSharp-firstpass.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="Dypsloom.RhythmTimeline.Midi.Editor.csproj" />
   <Project Path="Dypsloom.RhythmTimeline.Editor.csproj" />

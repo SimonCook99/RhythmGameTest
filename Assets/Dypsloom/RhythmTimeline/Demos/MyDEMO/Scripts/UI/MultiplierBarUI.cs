@@ -52,13 +52,13 @@ public class MultiplierBarUI : MonoBehaviour{
     }
 
     private void Start(){
-        GameloopManager.Instance.OnMultiplierChanged += UpdateMultiplierUI;
+        MultiplierManager.Instance.OnMultiplierChanged += UpdateMultiplierUI;
     }
 
     private void OnDestroy(){
-        //durante il cambio scena GameloopManager può essere già stato distrutto (e la sua Instance azzerata)
-        if(GameloopManager.Instance != null){
-            GameloopManager.Instance.OnMultiplierChanged -= UpdateMultiplierUI;
+        //durante il cambio scena MultiplierManager può essere già stato distrutto (e la sua Instance azzerata)
+        if(MultiplierManager.Instance != null){
+            MultiplierManager.Instance.OnMultiplierChanged -= UpdateMultiplierUI;
         }
     }
 
@@ -156,6 +156,6 @@ public class MultiplierBarUI : MonoBehaviour{
     }
 
     private bool GetEuphoriaActive(){
-        return GameloopManager.Instance.GetEuphoriaActive();
+        return EuphoriaManager.Instance.IsActive;
     }
 }

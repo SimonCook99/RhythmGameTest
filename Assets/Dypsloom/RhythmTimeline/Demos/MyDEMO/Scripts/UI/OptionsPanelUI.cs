@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 //pannello delle opzioni: gestisce la chiusura e il cambio tra le schede.
-//ogni scheda ha il suo script: General → AudioSettingsUI, Controls → ControlsSettingsUI, Calibration → (in arrivo)
+//ogni scheda ha il suo script: General → AudioSettingsUI, Controls → ControlsSettingsUI, Calibration → CalibrationSettingsUI
 public class OptionsPanelUI : MonoBehaviour{
 
     private enum OptionsTab{

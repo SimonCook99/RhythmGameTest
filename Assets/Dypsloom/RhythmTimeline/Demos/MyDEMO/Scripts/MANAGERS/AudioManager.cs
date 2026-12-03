@@ -98,9 +98,11 @@ public class AudioManager : MonoBehaviour{
         GameloopManager.Instance.OnBossLevelStarting += PlayBossWarningSound;
         GameloopManager.Instance.OnBossDefeated += PlayBossDefeatedSound;
         GameloopManager.Instance.OnLevelCompleted += PlayCardAppearanceSound;
-        GameloopManager.Instance.OnEuphoriaActivated += PlayEuphoriaActivatedSound;
-        GameloopManager.Instance.OnErrorRegistered += PlayMaxErrorLimitSound;
-        GameloopManager.Instance.OnErrorCountChanged += UpdateErrorRatio;
+
+        EuphoriaManager.Instance.OnEuphoriaActivated += PlayEuphoriaActivatedSound;
+
+        ErrorManager.Instance.OnErrorRegistered += PlayMaxErrorLimitSound;
+        ErrorManager.Instance.OnErrorCountChanged += UpdateErrorRatio;
 
         CardManagerUI.Instance.OnCardChosen += PlayCardClickSound;
 
@@ -242,9 +244,15 @@ public class AudioManager : MonoBehaviour{
             GameloopManager.Instance.OnBossLevelStarting -= PlayBossWarningSound;
             GameloopManager.Instance.OnBossDefeated -= PlayBossDefeatedSound;
             GameloopManager.Instance.OnLevelCompleted -= PlayCardAppearanceSound;
-            GameloopManager.Instance.OnEuphoriaActivated -= PlayEuphoriaActivatedSound;
-            GameloopManager.Instance.OnErrorRegistered -= PlayMaxErrorLimitSound;
-            GameloopManager.Instance.OnErrorCountChanged -= UpdateErrorRatio;
+        }
+
+        if(EuphoriaManager.Instance != null){
+            EuphoriaManager.Instance.OnEuphoriaActivated -= PlayEuphoriaActivatedSound;
+        }
+
+        if(ErrorManager.Instance != null){
+            ErrorManager.Instance.OnErrorRegistered -= PlayMaxErrorLimitSound;
+            ErrorManager.Instance.OnErrorCountChanged -= UpdateErrorRatio;
         }
 
         if(CardManagerUI.Instance != null){
