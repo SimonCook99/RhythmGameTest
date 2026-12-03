@@ -31,7 +31,8 @@ public class ScoreChainbuffManager : MonoBehaviour
 
     private void HandleChainBuff(int chain){
 
-        int chainBuffIndex = GameloopManager.Instance.GetChainBuffIndex();
+        //livello più alto di Chain Buff posseduto dal giocatore (0 = nessuno, 1-3 = I-III)
+        int chainBuffIndex = Player.Instance.GetEffectLevel(UpgradeEffect.ChainBuff);
 
         if(chainBuffIndex == 0) return;
 

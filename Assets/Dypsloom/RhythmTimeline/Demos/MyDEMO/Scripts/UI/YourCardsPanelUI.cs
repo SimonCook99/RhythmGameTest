@@ -42,9 +42,9 @@ public class YourCardsPanelUI : MonoBehaviour{
             Destroy(child.gameObject);
         }
 
-        List<CardSO> playerCards = Player.Instance.GetCardsList();
+        List<Card> playerCards = Player.Instance.GetCardsList();
 
-        foreach(CardSO playerCard in playerCards){
+        foreach(Card playerCard in playerCards){
 
             GameObject newCard = Instantiate(cardTemplate, cardContainer.transform);
             newCard.SetActive(true);

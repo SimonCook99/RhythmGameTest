@@ -16,5 +16,6 @@ MonoBehaviour:
   description: Se la combo non viene mai spezzata, l'obiettivo di punti successivo
     diminusice del 10%
   sprite: {fileID: 0}
-  isUpgrade: 1
-  isDowngrade: 0
+  level: 1
+  effect: 0
+  nextLevel: {fileID: 0}

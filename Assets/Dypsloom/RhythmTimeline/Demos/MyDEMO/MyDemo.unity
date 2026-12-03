@@ -25078,10 +25078,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1598496906}
     - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: chainBuffIndex
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
       propertyPath: rhythmDirector
       value: 
       objectReference: {fileID: 1598496906}
@@ -25122,10 +25118,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 976cfadce5dbb73479c38937b5d7d9c1, type: 2}
     - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: chainBuffListSOPonte.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
       propertyPath: 'difficultyConfigs.Array.data[0]'
       value: 
       objectReference: {fileID: 11400000, guid: 409a7780f3a7df6488423e6bd05ceff3, type: 2}
@@ -25141,26 +25133,6 @@ PrefabInstance:
       propertyPath: 'difficultyConfigs.Array.data[3]'
       value: 
       objectReference: {fileID: 11400000, guid: ec6014f29f127294a8c689b5092e04ba, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'chainBuffListSOPonte.Array.data[0]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 8e7fb7d15828374459c1e110ea7c4c02, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'chainBuffListSOPonte.Array.data[1]'
-      value: 
-      objectReference: {fileID: 11400000, guid: f9f152df823b4b4478c510852e74f722, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: scrollSpeedIncreaseListSOPonte.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'scrollSpeedIncreaseListSOPonte.Array.data[0]'
-      value: 
-      objectReference: {fileID: 11400000, guid: ccd6ab55649a1c44bb6174e0a82c9153, type: 2}
-    - target: {fileID: 8006754833071528580, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
-      propertyPath: 'scrollSpeedIncreaseListSOPonte.Array.data[1]'
-      value: 
-      objectReference: {fileID: 11400000, guid: e5a76e006bfdd234e9a2cac04eca3d61, type: 2}
     - target: {fileID: 8174169364904292256, guid: 76cbd46f016a79d469695dd5845be2a5, type: 3}
       propertyPath: m_ChainTmp
       value: 

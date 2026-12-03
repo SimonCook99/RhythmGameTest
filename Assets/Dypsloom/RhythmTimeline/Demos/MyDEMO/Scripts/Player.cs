@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-    [SerializeField] private List<CardSO> playerCardsList; //lista delle carte che il giocatore possiede
+    [SerializeField] private List<Card> playerCardsList; //lista delle carte che il giocatore possiede
 
     public static Player Instance {get; private set;}
 
@@ -16,7 +16,7 @@ public class Player : MonoBehaviour
         }
         Instance = this;
 
-        playerCardsList = new List<CardSO>();
+        playerCardsList = new List<Card>();
     }
 
     void Start(){
@@ -43,33 +43,36 @@ public class Player : MonoBehaviour
     }
 
 
-    //funzione pubblica per ricavare la lista di tutti gli upgrade correnti del giocatore
-    public List<IEquipable> GetAllUpgradesList(){
-
-        List<IEquipable> allUpgradesList = new List<IEquipable>();
-
-        foreach(CardSO card in playerCardsList){
-            allUpgradesList.Add(card.upgrade);
-        }
-
-        return allUpgradesList;
+    //il giocatore ha almeno una carta con questo upgrade? (es. HasEffect(UpgradeEffect.X2Base))
+    public bool HasEffect(UpgradeEffect effect){
+        return playerCardsList.Exists(card => card.upgrade.effect == effect);
     }
 
+    //il giocatore ha almeno una carta con questo downgrade? (es. HasEffect(DowngradeEffect.DoubleError))
+    public bool HasEffect(DowngradeEffect effect){
+        return playerCardsList.Exists(card => card.downgrade.effect == effect);
+    }
 
-    //funzione pubblica per ricavare la lista di tutti i downgrades correnti del giocatore
-    public List<IEquipable> GetAllDowngradesList(){
-
-        List<IEquipable> allDownGradesList = new List<IEquipable>();
-
-        foreach(CardSO card in playerCardsList){
-            allDownGradesList.Add(card.downgrade);
+    //livello più alto posseduto di un upgrade progressivo (0 = non posseduto, 1-3 = I-III), es. per ChainBuff
+    public int GetEffectLevel(UpgradeEffect effect){
+        int level = 0;
+        foreach(Card card in playerCardsList){
+            if(card.upgrade.effect == effect) level = Mathf.Max(level, card.upgrade.level);
         }
+        return level;
+    }
 
-        return allDownGradesList;
+    //livello più alto posseduto di un downgrade progressivo (0 = non posseduto, 1-3 = I-III), es. per ScrollSpeed
+    public int GetEffectLevel(DowngradeEffect effect){
+        int level = 0;
+        foreach(Card card in playerCardsList){
+            if(card.downgrade.effect == effect) level = Mathf.Max(level, card.downgrade.level);
+        }
+        return level;
     }
 
     //funzione richiamata dal pannello yourCardsPanel per mostrare le carte attualmente in possesso del giocatore
-    public List<CardSO> GetCardsList(){
+    public List<Card> GetCardsList(){
         return playerCardsList;
     }
 

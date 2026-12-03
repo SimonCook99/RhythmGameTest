@@ -146,10 +146,6 @@ MonoBehaviour:
   hasEuphoria: 0
   euphoriaDuration: 7
   euphoriaCooldown: 20
-  chainBuffIndex: 0
-  chainBuffListSOPonte: []
-  scrollSpeedIncreaseIndex: 0
-  scrollSpeedIncreaseListSOPonte: []
   defaultMultiplierChanges: 0a000000140000001e0000002800000032000000
   harderMultiplierStep: 5
 --- !u!114 &96173370818232502

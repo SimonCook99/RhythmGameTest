@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Dypsloom.RhythmTimeline.Core;
 using Dypsloom.RhythmTimeline.Core.Input;
 using Dypsloom.RhythmTimeline.Core.Managers;
@@ -76,7 +75,7 @@ public class GameloopManager : MonoBehaviour{
 
 
 
-    private List<CardSO> cardToChooseList; //lista che conterrà le carte che il giocatore potrà scegliere al termine della canzone, inizialmente vuota
+    private List<Card> cardToChooseList; //lista che conterrà le carte che il giocatore potrà scegliere al termine della canzone, inizialmente vuota
     [SerializeField] private int currentLevelIndex; //l'indice che aumenterà a fine canzone e regola il livello corrente dalla lista
     
     /* [SerializeField] */ private bool hasPlayerX2Base = false; //Variabile che monitora se il giocatore ha l'upgrade x2 base, aggiornando il punteggio di conseguenza
@@ -95,20 +94,6 @@ public class GameloopManager : MonoBehaviour{
     private bool euphoriaActive = false;
     
     /* [SerializeField] private int harderMultiplierCounter = 5; */ //quando il player ha il downgrade "HarderMultiplier", questo valore sarà sommato a quello base per settare il moltiplicatore
-
-    //la List<Monobehaviour> serve come ponte per aggiungere gli elemetni dall'inspector, poi la lista di interfaccia è quella che viene utilizzata effettivamente nel metodo CheckProgressiveUpgradeOrDowngrade
-    [SerializeField] private int chainBuffIndex = 0;
-    [SerializeField] private List<ScriptableObject> chainBuffListSOPonte;
-    private List<IEquipable> chainBuffListSO => chainBuffListSOPonte.OfType<IEquipable>().ToList();
-
-    //[SerializeField] private List<CardUpgradeSO> chainBuffListSO; //lista con gli upgrade successivi di chain buff I
-
-
-    [SerializeField] private int scrollSpeedIncreaseIndex = 0;
-    [SerializeField] private List<ScriptableObject> scrollSpeedIncreaseListSOPonte;
-    private List<IEquipable> scrollSpeedIncreaseListSO => scrollSpeedIncreaseListSOPonte.OfType<IEquipable>().ToList();
-    //[SerializeField] private List<CardDowngradeSO> scrollSpeedIncreaseListSO; //lista con i downgrade successivi di scrollspeed+ I
-
 
     [SerializeField] private int[] defaultMultiplierChanges = new int[] {10, 20, 30, 40, 50}; //soglie di chain (in ordine crescente) a cui il moltiplicatore sale di 1. Non vengono mai modificate durante la partita
     [SerializeField] private int harderMultiplierStep = 5; //con il downgrade Harder Multiplier, la soglia i-esima aumenta di step*(i+1): 10,20,30,40,50 => 15,30,45,60,75
@@ -135,11 +120,12 @@ public class GameloopManager : MonoBehaviour{
         currentLevelIndex = 0;
         //valore di partenza valido anche prima che il giocatore scelga la difficoltà (viene riletto in ApplyDifficulty)
         currentDifficulty = GetDifficultyConfig(DifficultySettings.SelectedDifficulty);
-        cardToChooseList = new List<CardSO>();
+        cardToChooseList = new List<Card>();
 
         //lavoro su copie: le liste dell'Inspector restano intatte e una nuova partita può ripartire da quelle
         upgradesPool = new List<CardUpgradeSO>(allUpgradesList);
         downgradesPool = new List<CardDowngradeSO>(allDowngradesList);
+        WarnCardsWithoutEffect();
 
         state = State.Menu;
         Time.timeScale = 1;
@@ -291,8 +277,8 @@ public class GameloopManager : MonoBehaviour{
     //2) poi carte con almeno uno dei due nuovo
     //3) poi qualsiasi combinazione non ancora proposta
     //4) solo se le combinazioni possibili sono meno delle carte da mostrare, accetta carte uguali
-    private List<CardSO> CreateRandomCards(){
-        List<CardSO> cardsList = new List<CardSO>();
+    private List<Card> CreateRandomCards(){
+        List<Card> cardsList = new List<Card>();
 
         if(upgradesPool.Count == 0 || downgradesPool.Count == 0){
             Debug.LogError("Impossibile creare le carte: upgrade disponibili " + upgradesPool.Count + ", downgrade disponibili " + downgradesPool.Count + ". Aggiungi carte alle liste del GameloopManager.");
@@ -331,10 +317,7 @@ public class GameloopManager : MonoBehaviour{
         }
 
         foreach(var combination in chosen){
-            CardSO card = ScriptableObject.CreateInstance<CardSO>();
-            card.upgrade = combination.up;
-            card.downgrade = combination.down;
-            cardsList.Add(card);
+            cardsList.Add(new Card(combination.up, combination.down)); //normale oggetto C#: lo libera il garbage collector
         }
 
         return cardsList;
@@ -386,17 +369,16 @@ public class GameloopManager : MonoBehaviour{
 
 	    scoreManager.SetSong(playableDirector.playableAsset as RhythmTimelineAsset);
 
-        List<IEquipable> playerUpgradesList = Player.Instance.GetAllUpgradesList();
-        List<IEquipable> playerDowngradesList = Player.Instance.GetAllDowngradesList();
+        //upgrade e downgrade che il giocatore ha o non ha (l'effetto si riconosce dal campo Effect della carta, non dal nome)
+        //il moltiplicatore (es. X2 Base) viene ricalcolato alla fine di StartGame, dopo questi controlli
+        Player player = Player.Instance;
+        hasPlayerX2Base = player.HasEffect(UpgradeEffect.X2Base);
+        hasPlayerX6 = player.HasEffect(UpgradeEffect.X6);
+        hasEuphoria = player.HasEffect(UpgradeEffect.Euphoria);
 
-        //questo metodo gestisce gli upgrade/downgrade che usano variabili booleane (il giocatore ce l'ha o non ce l'ha)
-        CheckUpgradeOrDownGrade("X2 Base", ref hasPlayerX2Base, playerUpgradesList);
-        CheckUpgradeOrDownGrade("X6", ref hasPlayerX6, playerUpgradesList);
-        CheckUpgradeOrDownGrade("Euphoria", ref hasEuphoria, playerUpgradesList);
-
-        CheckUpgradeOrDownGrade("Harder Multiplier", ref hasHarderMultiplier, playerDowngradesList);
-        CheckUpgradeOrDownGrade("Max Error Limit", ref hasMaxErrorLimit, playerDowngradesList);
-        CheckUpgradeOrDownGrade("Double Error", ref hasDoubleError, playerDowngradesList);
+        hasHarderMultiplier = player.HasEffect(DowngradeEffect.HarderMultiplier);
+        hasMaxErrorLimit = player.HasEffect(DowngradeEffect.MaxErrorLimit);
+        hasDoubleError = player.HasEffect(DowngradeEffect.DoubleError);
 
         //Reimposto il contatore dell'harder multiplier al suo valore iniziale, in caso sia stato aumentato nel corso della canzone precedente
         /* ResetHarderMultiplierCounter(); */
@@ -436,70 +418,27 @@ public class GameloopManager : MonoBehaviour{
         }
     }
 
-    //funzione che viene chiamata a inizio canzone, vede se è presente un determinato upgrade e in caso, modifica la sua variabile booleana dedicata
-    private void CheckUpgradeOrDownGrade(string name, ref bool toggle, List<IEquipable> playerUpgradeOrDowngradeList){
-        if(toggle) return; //se il giocatore ha già l'upgrade/downgrade in questione, non serve controllare di nuovo
-
-        //se tra gli upgrade del giocatore c'è quello passato come parametro, allora cambio il valore della variabile booleana dedicata
-        if(playerUpgradeOrDowngradeList.Find(x => x.Name == name) != null){
-            toggle = true;
-            //il moltiplicatore (es. X2 Base) viene ricalcolato alla fine di StartGame, dopo tutti questi controlli
+    //una carta nel pool senza effetto assegnato (Effect = None) non farebbe nulla: lo segnalo subito, indicando l'asset
+    private void WarnCardsWithoutEffect(){
+        foreach(CardUpgradeSO upgrade in allUpgradesList){
+            if(upgrade != null && upgrade.effect == UpgradeEffect.None)
+                Debug.LogWarning("L'upgrade " + upgrade.name + " non ha un Effect assegnato: scelto, non farà nulla.", upgrade);
+        }
+        foreach(CardDowngradeSO downgrade in allDowngradesList){
+            if(downgrade != null && downgrade.effect == DowngradeEffect.None)
+                Debug.LogWarning("Il downgrade " + downgrade.name + " non ha un Effect assegnato: scelto, non farà nulla.", downgrade);
         }
     }
 
-    //funzione che controlla se la carta che il giocatore ha appena scelto appartiene a un upgrade progressivo
-    //(es. chain buff, scroll speed ecc.) e aggiornano la lista globale, aggiungendo il livello successivo dell'upgrade in questione da poter trovare
-    private void CheckProgressiveUpgradeOrDowngrade(CardSO chosedCard, string name, List<IEquipable> progressionList, ref int index){        
+    public void NextLevel(Card chosenCard){
 
-        if(index > progressionList.Count) return; //se l'indice è già al massimo, non serve controllare di nuovo
-
-        //controllo se la lista passata come parametro progressionList è una lista ponte di upgrade o di downgrade, per fare ciò mi basta controllare solo un elemento
-        //stessa logica se la funzione sta controllando un downgrade
-        if(progressionList[0].isUpgrade){
-        
-            if(chosedCard.upgrade.Name == name + " I"){
-                index++;
-                upgradesPool.Add((CardUpgradeSO)progressionList[0]);
-            }else if (chosedCard.upgrade.Name == name + " II"){
-                index++;
-                upgradesPool.Add((CardUpgradeSO)progressionList[1]);
-            }else if(chosedCard.upgrade.Name == name + " III"){
-                index++;
-            }
-
-        }else if (progressionList[0].isDowngrade){
-
-            if(chosedCard.downgrade.Name == name + " I"){
-                index++;
-                downgradesPool.Add((CardDowngradeSO)progressionList[0]);
-            }else if (chosedCard.downgrade.Name == name + " II"){
-                index++;
-                downgradesPool.Add((CardDowngradeSO)progressionList[1]);
-            }else if(chosedCard.downgrade.Name == name + " III"){
-                index++;
-            }
-
-        }
-
-
-    }
-
-    public void NextLevel(CardSO chosenCard){
-
-        //Rimuovere l'upgrade della carta dalla lista globale degli upgrade, in modo che non esca più come upgrade possibile per le carte future
+        //upgrade e downgrade scelti escono dal pool, così non vengono più proposti nelle carte future.
+        //se la carta ha un livello successivo (es. ChainBuff I → ChainBuff II), è quello a entrare nel pool al suo posto
         upgradesPool.Remove(chosenCard.upgrade);
-        
-        
-        //passo la card appena scelta, il nome dell'upgrade/downgrade da controllare, la lista di upgrade/downgrade in progressione di riferimento e l'indice relativo, utile a livello di gameplay
-        //questo metodo gestisce gli upgrade/downgrade in progressione, usando un'indice da 1 a 3
-        CheckProgressiveUpgradeOrDowngrade(chosenCard, "Chain Buff", chainBuffListSO, ref chainBuffIndex);
-        CheckProgressiveUpgradeOrDowngrade(chosenCard, "Scrollspeed+", scrollSpeedIncreaseListSO, ref scrollSpeedIncreaseIndex);
+        if(chosenCard.upgrade.nextLevel != null) upgradesPool.Add(chosenCard.upgrade.nextLevel);
 
-        
-
-
-        //Rimuovere il downgrade dalla lista globale degli downgrade, in modo che non esca più come upgrade possibile per le carte future
         downgradesPool.Remove(chosenCard.downgrade);
+        if(chosenCard.downgrade.nextLevel != null) downgradesPool.Add(chosenCard.downgrade.nextLevel);
 
         //rimuovere anche la canzone appena fatta dalla lista globale dei charts
         currentSongChartsList.Remove(playableDirector.playableAsset as RhythmTimelineAsset);
@@ -519,11 +458,11 @@ public class GameloopManager : MonoBehaviour{
         }
 
         //in caso il giocatore abbia scelto un'upgrade che aggiorni la UI di gioco, chiamo il suo evento dedicato
-        if(chosenCard.upgrade.Name == "Euphoria"){
+        if(chosenCard.upgrade.effect == UpgradeEffect.Euphoria){
             OnEuphoriaAcquired?.Invoke(this, EventArgs.Empty);
         }
 
-        if(chosenCard.downgrade.Name == "Max Error Limit"){
+        if(chosenCard.downgrade.effect == DowngradeEffect.MaxErrorLimit){
             OnMaxErrorLimitAcquired?.Invoke(this, EventArgs.Empty);
         }
 
@@ -667,17 +606,10 @@ public class GameloopManager : MonoBehaviour{
         return threshold;
     }
 
-    public List<CardSO> GetCardToChooseList(){
+    public List<Card> GetCardToChooseList(){
         return cardToChooseList;
     }
 
-    public int GetChainBuffIndex(){
-        return chainBuffIndex;
-    }
-
-    public int GetScrollSpeedIndex(){
-        return scrollSpeedIncreaseIndex;
-    }
 
     //servirà a multiplierBarUI per cambiare colore alla barra se l'euphoria è attiva
     public bool GetEuphoriaActive(){

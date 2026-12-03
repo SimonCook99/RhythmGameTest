@@ -16,5 +16,6 @@ MonoBehaviour:
   description: Adds a maximum error limit. Gameover if the limit is reached within
     the same song
   sprite: {fileID: 21300000, guid: 13cee11171604c448a8306aa51b3f1b2, type: 3}
-  isUpgrade: 0
-  isDowngrade: 1
+  level: 1
+  effect: 2
+  nextLevel: {fileID: 0}

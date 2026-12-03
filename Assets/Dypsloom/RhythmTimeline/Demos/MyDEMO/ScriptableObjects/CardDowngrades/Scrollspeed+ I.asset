@@ -15,5 +15,6 @@ MonoBehaviour:
   Name: Scrollspeed+ I
   description: Note scrolling speed increases by 10%
   sprite: {fileID: 21300000, guid: 5b43fa30ebf39b946aeb689ef282db96, type: 3}
-  isUpgrade: 0
-  isDowngrade: 1
+  level: 1
+  effect: 4
+  nextLevel: {fileID: 11400000, guid: ccd6ab55649a1c44bb6174e0a82c9153, type: 2}

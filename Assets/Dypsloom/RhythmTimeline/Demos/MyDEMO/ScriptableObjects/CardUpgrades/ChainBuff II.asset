@@ -15,5 +15,6 @@ MonoBehaviour:
   Name: Chain Buff II
   description: Chain buff boost increases to +1000 points
   sprite: {fileID: 21300000, guid: a40ca0ba6dee31f45930d26ea95894cc, type: 3}
-  isUpgrade: 1
-  isDowngrade: 0
+  level: 2
+  effect: 4
+  nextLevel: {fileID: 11400000, guid: f9f152df823b4b4478c510852e74f722, type: 2}

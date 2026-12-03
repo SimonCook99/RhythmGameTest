@@ -8,7 +8,7 @@ public class CardManagerUI : MonoBehaviour{
 
     //evento che scatta quando il giocatore sceglie una carta: Player la aggiunge alla sua lista, AudioManager suona il click
     public class CardChosenEventArgs : EventArgs{
-        public CardSO chosenCard;
+        public Card chosenCard;
     }
     public event EventHandler<CardChosenEventArgs> OnCardChosen;
 
@@ -47,9 +47,9 @@ public class CardManagerUI : MonoBehaviour{
         }
 
 
-        List<CardSO> cardsToChoose = GameloopManager.Instance.GetCardToChooseList();
+        List<Card> cardsToChoose = GameloopManager.Instance.GetCardToChooseList();
 
-        foreach(CardSO card in cardsToChoose){
+        foreach(Card card in cardsToChoose){
 
             GameObject newCard = Instantiate(cardTemplate, cardContainer.transform);
             newCard.SetActive(true);
