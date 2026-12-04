@@ -48,7 +48,7 @@ Per sapere **cosa succede** quando scatta un evento:
 | UIManager | `OnRunStarted` | pulsante Start: inizia una nuova partita | GameloopManager → `StartRun` (difficoltà + primo livello); AudioManager → `StopAmbientMusic` |
 | | `OnBossWarningFinished` | finita l'animazione del pannello di warning del boss | GameloopManager → `ChangeGameStateAfterBossWarningPanel` |
 | | `OnEuphoriaReady` | la barra di Euphoria è piena | AudioManager → `PlayEuphoriaReadySound` |
-| CardManagerUI | `OnCardChosen` (`CardChosenEventArgs`) | il giocatore ha cliccato una carta | Player → `UpdatePlayerCardsList`; ScrollSpeedManager → `HandleScrollSpeed`; AudioManager → `PlayCardClickSound` |
+| CardManagerUI | `OnCardChosen` (`CardChosenEventArgs`) | il giocatore ha cliccato una carta | GameloopManager → `HandleCardChosen` (`Player.AddCard` + livello successivo); UIManager → `HideCardChoosingPanel`; ScrollSpeedManager → `HandleScrollSpeed`; AudioManager → `PlayCardClickSound` |
 | PausePanelUI | `OnResumeCountdownFinished` | finito il countdown dopo Resume | GameloopManager → `ResumeGame` |
 | | `OnYourCardsOpened` | aperto il pannello "Your cards" dalla pausa | YourCardsPanelUI → `ShowPlayerCards` |
 | DifficultySettingsPanelUI | `OnDifficultySelected` | il giocatore ha scelto una difficoltà | AudioManager → `PlayDifficultySettingsSound` |

@@ -20,8 +20,6 @@ public class Player : MonoBehaviour
     }
 
     void Start(){
-        CardManagerUI.Instance.OnCardChosen += UpdatePlayerCardsList;
-
         GameloopManager.Instance.OnRunEnded += GameOver;
     }
 
@@ -32,14 +30,11 @@ public class Player : MonoBehaviour
         Debug.Log("Carte del giocatore dopo la sconfitta: " + playerCardsList.Count);
     }
 
-    private void UpdatePlayerCardsList(object sender, CardManagerUI.CardChosenEventArgs e){
-        playerCardsList.Add(e.chosenCard);
-        Debug.Log("Carte del giocatore: " + playerCardsList.Count);
-        Debug.Log("Upgrade carta: " + e.chosenCard.upgrade.Name);
-        Debug.Log("Downgrade carta: " + e.chosenCard.downgrade.Name);
-
-        //Una volta aggiunta la carta scelta del giocatore, passo al livello successivo con un nuovo brano (sempre random)
-        GameloopManager.Instance.NextLevel(e.chosenCard);
+    //aggiunge la carta scelta dal giocatore. La chiama GameloopManager quando arriva CardManagerUI.OnCardChosen,
+    //PRIMA di far partire il livello successivo (che rilegge le carte con HasEffect)
+    public void AddCard(Card card){
+        playerCardsList.Add(card);
+        Debug.Log("Carte del giocatore: " + playerCardsList.Count + " (ultima: " + card.upgrade.Name + " + " + card.downgrade.Name + ")");
     }
 
 
@@ -78,10 +73,6 @@ public class Player : MonoBehaviour
 
     private void OnDestroy(){
         if(Instance == this) Instance = null;
-
-        if(CardManagerUI.Instance != null){
-            CardManagerUI.Instance.OnCardChosen -= UpdatePlayerCardsList;
-        }
 
         if(GameloopManager.Instance != null){
             GameloopManager.Instance.OnRunEnded -= GameOver;

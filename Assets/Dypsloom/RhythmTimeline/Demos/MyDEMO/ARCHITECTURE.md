@@ -43,7 +43,8 @@ L'unica eccezione voluta sono gli **input del giocatore** che passano dalla UI: 
 ### Regista
 
 **`GameloopManager`**, su `Managers`.
-- Stati del gioco (`Menu`, `Playing`, `Pause`, `ChoosingCard`) e flusso della partita: `StartRun` → `StartGame` (un livello) → `VictoryCheck` → `NextLevel`.
+- Stati del gioco (`Menu`, `Playing`, `Pause`, `ChoosingCard`) e flusso della partita: `StartRun` → `StartGame` (un livello) → `VictoryCheck` → `HandleCardChosen` → `NextLevel`.
+- Carta scelta (`CardManagerUI.OnCardChosen`): la dà al giocatore con `Player.AddCard` e **poi** avvia il livello successivo. L'ordine è garantito qui, perché `OnLevelStarted` rilegge le carte.
 - Difficoltà: la lista `difficultyConfigs` e `CurrentDifficulty`, letta da `DifficultySettings`.
 - Scelta delle canzoni (normali e boss) e VFX: con VFX off scollega le Signal Track prima del `Play`.
 - Pausa (`PauseGame`, collegato anche al pulsante di pausa nella scena) e ripresa.
@@ -62,7 +63,7 @@ Sono tutti su `Managers`.
 | `ScoreChainbuffManager` | bonus Chain Buff ogni 20 note, in base al livello posseduto | `ScoreManager.OnContinueChain` | `OnChainBuffActivated` |
 | `ScrollSpeedManager` | aumento della velocità delle note con Scrollspeed+ | `CardManagerUI.OnCardChosen` | — |
 | `VisualAnimationsManager` | funzioni chiamate dai Signal delle timeline (velocità, animazione dei tasti) | SignalReceiver di `Managers` | — |
-| `Player` | carte possedute: `HasEffect`, `GetEffectLevel`, `GetCardsList` | `OnCardChosen`, `OnRunEnded` | — |
+| `Player` | contenitore delle carte possedute: `AddCard` (chiamato da GameloopManager), `HasEffect`, `GetEffectLevel`, `GetCardsList` | `OnRunEnded` (svuota le carte) | — |
 
 Altre classi del gameplay:
 - **`ProgressiveHoldNote`** (`Scripts/Notes/`): hold note con punteggio progressivo in stile Guitar Hero, sottoclasse di `HoldNote` di Dypsloom.
@@ -73,7 +74,7 @@ Altre classi del gameplay:
 - **`UIManager`**: pannelli principali (start, difficoltà, opzioni, carte, game over, boss, congratulazioni), obiettivo di punteggio, barra di Euphoria, contatore degli errori. Lancia `OnRunStarted`, `OnBossWarningFinished` e `OnEuphoriaReady`.
 - **Pannelli**:
   - `DifficultySettingsPanelUI` e `DifficultySettingsButtonUI`: difficoltà e spunta VFX;
-  - `CardManagerUI`: le 3 carte, con `OnCardChosen`;
+  - `CardManagerUI`: le 3 carte, con `OnCardChosen` (non chiude il pannello: lo fa `UIManager`);
   - `PausePanelUI`: pausa e countdown;
   - `YourCardsPanelUI`;
   - `BossWarningPanelUI`;
@@ -128,7 +129,10 @@ Fine canzone (PlayableDirector.stopped) → GameloopManager.VictoryCheck
    ├─ punteggio insufficiente → OnRunEnded (game over)
    ├─ ultimo livello → OnBossDefeated (vittoria)
    └─ altrimenti → CardPoolManager.CreateCards → OnLevelCompleted → pannello delle carte
-         └─ CardManagerUI.OnCardChosen → Player aggiunge la carta → GameloopManager.NextLevel → StartGame
+         └─ CardManagerUI.OnCardChosen
+               ├─ UIManager: chiude il pannello delle carte
+               ├─ ScrollSpeedManager (Scrollspeed+) / AudioManager (suono)
+               └─ GameloopManager.HandleCardChosen → Player.AddCard → NextLevel → StartGame
 
 Troppi errori → ErrorManager.OnErrorLimitReached → GameloopManager.EndRunByErrors → OnRunEnded
 ```
@@ -167,16 +171,44 @@ Crea un componente su `Managers` con lo schema singleton. Si iscrive a `Gameloop
 
 ## 6. Punti aperti
 
-Migliorie note, da valutare:
-- **`Player` chiama `GameloopManager.Instance.NextLevel(...)`.** Il passaggio di livello è nascosto dentro il giocatore. Sarebbe più chiaro se `GameloopManager` ascoltasse `OnCardChosen` e `Player` tenesse solo le carte.
-- **`CardManagerUI` spegne il pannello di `UIManager`** (`GetCardChoosingPanel().SetActive(false)`): una UI che comanda un'altra UI.
-- **Pannelli UI come singleton** (`CardManagerUI`, `PausePanelUI`, `DifficultySettingsPanelUI`): sono "cose", non sistemi. Funzionano perché c'è una sola scena e un solo pannello per tipo.
-- **C8, effetti polimorfici**: quando le carte diventeranno molte, ogni effetto potrebbe essere una classe con i propri agganci (`OnNoteScored`, `OnLevelStarted`, …) invece di logica negli specialisti.
+**Da fare a breve**
 - **E, build web**: `PlayScheduled` e click in WebGL, attesa del caricamento dell'audio, Canvas divisi, DSP Buffer Size, profilazione, verifica della calibrazione.
+
+**Migliorie note, senza urgenza**
+- **Pannelli UI come singleton** (`CardManagerUI`, `PausePanelUI`, `DifficultySettingsPanelUI`): sono "cose", non sistemi. Funzionano perché c'è una sola scena e un solo pannello per tipo.
+
+**Futuro (non a medio termine)**
+- **C8, effetti polimorfici**: quando le carte diventeranno molte, ogni effetto potrebbe essere una classe con i propri agganci (`OnNoteScored`, `OnLevelStarted`, …) invece di logica negli specialisti. Da valutare quando aggiungere una carta comincerà a richiedere modifiche ai manager ogni volta.
+
+**Risolti**
+- ~~`Player` chiamava `GameloopManager.NextLevel`~~ (2026-12-04): ora `GameloopManager` ascolta `OnCardChosen` e `Player` è solo un contenitore di carte.
+- ~~`CardManagerUI` spegneva il pannello di `UIManager`~~ (2026-12-04): ora `UIManager` chiude il proprio pannello ascoltando `OnCardChosen`.
 
 ---
 
-## 7. Storico
+## 7. Ambiente di sviluppo
+
+| Strumento | Versione | Note |
+|---|---|---|
+| Unity | 6000.3.2f1 | installato su **C:** (`C:\Program Files\Unity\Hub\Editor\…`); il progetto sta su **D:** |
+| VS Code | 1.109.x | soluzione predefinita: `RhythmGameTest.slnx` |
+| Estensione **C#** (`ms-dotnettools.csharp`) | **2.160.4**, bloccata | non aggiornare: vedi sotto |
+| Estensione **C# Dev Kit** (`ms-dotnettools.csdevkit`) | **3.40.215**, bloccata | non aggiornare: vedi sotto |
+| Unity per VS Code (`visualstudiotoolsforunity.vstuc`) | 1.3.2 | richiede C# Dev Kit |
+| .NET SDK | 10.0.404 (anche 8 e 6) | runtime usato dall'estensione: 10.0.5 |
+
+**Problema delle estensioni (2026-12-04).** Il 4 dicembre C# e C# Dev Kit si sono aggiornate da sole a 11.10.7 / 11.12.6. Da quel momento VS Code segnalava centinaia di errori finti (`CS0518 Predefined type 'System.Object' is not defined`, `CS0246 MonoBehaviour could not be found`), mentre Unity e `dotnet build` compilavano senza errori.
+- **Causa:** la nuova C# Dev Kit salva una cache dei progetti (`.lscache`, ora in `%LOCALAPPDATA%\Microsoft\dotnet-projectdata\`) con percorsi *relativi* alla cartella del progetto. Con il progetto su D: e Unity su C: il percorso `../../../../C:/Program Files/Unity/...` non si risolve, quindi i progetti vengono caricati senza riferimenti.
+- **Soluzione:** reinstallate le versioni precedenti con `code --install-extension ms-dotnettools.csharp@2.160.4 --force` e `code --install-extension ms-dotnettools.csdevkit@3.40.215 --force`, poi **aggiornamento automatico disattivato** per entrambe. Il badge "aggiornamento disponibile" nella vista Estensioni è normale: va ignorato.
+- **Prima di aggiornarle in futuro:** controlla se nelle note di rilascio di C# Dev Kit il problema dei percorsi tra dischi diversi è stato corretto. Se dopo un aggiornamento tornano gli errori, reinstalla le versioni sopra.
+- **Altre impostazioni legate a questo problema:**
+  - `*.lscache` è nel `.gitignore`, perché è una cache locale con percorsi della macchina;
+  - in `.vscode/settings.json` c'è `"dotnet.projects.enableFileBasedPrograms": false`, per evitare che un `.cs` aperto venga trattato come programma a sé.
+- **Come riconoscere il problema:** se un file aperto mostra le graffe `{ }` vuote in basso a destra invece di `Assembly-CSharp`, VS Code non lo sta associando al progetto. I log sono in `%APPDATA%\Code\logs\<sessione>\window1\exthost\ms-dotnettools.csharp\C#.log`.
+
+---
+
+## 8. Storico
 
 | Data | Modifica |
 |---|---|
@@ -185,3 +217,4 @@ Migliorie note, da valutare:
 | 2026-12-01 | Spunta VFX (`VfxSettings`) |
 | 2026-12-02 | C4: `DifficultyConfigSO` e `DifficultySettings` (eliminati `LevelScoreSO`, `DifficultyAmountSO`, `ChartsManager`); C6: convenzione dei nomi degli eventi (`EVENTS.md`) |
 | 2026-12-03 | C5: carte con base `CardEffectSO`, enum degli effetti, `nextLevel`, classe `Card`. C7: `GameloopManager` diviso in regista + `MultiplierManager`, `EuphoriaManager`, `ErrorManager`, `CardPoolManager`. Creato questo file |
+| 2026-12-04 | Scelta della carta: `GameloopManager.HandleCardChosen` (`Player.AddCard` + `NextLevel`), `UIManager` chiude il proprio pannello; tolto `GetCardChoosingPanel`. Aggiunta la sezione "Ambiente di sviluppo" (estensioni C# bloccate) |

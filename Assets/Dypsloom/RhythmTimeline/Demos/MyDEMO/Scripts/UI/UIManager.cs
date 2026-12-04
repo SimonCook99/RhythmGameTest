@@ -98,6 +98,8 @@ public class UIManager : MonoBehaviour{
         ErrorManager.Instance.OnErrorCountChanged += UpdateErrorLimitUI;
 
         ScoreChainbuffManager.Instance.OnChainBuffActivated += ShowPointsBoostText;
+
+        CardManagerUI.Instance.OnCardChosen += HideCardChoosingPanel;
     }
 
     public void ShowDifficultySettingsPanelUI(){
@@ -242,10 +244,15 @@ public class UIManager : MonoBehaviour{
         if(ScoreChainbuffManager.Instance != null){
             ScoreChainbuffManager.Instance.OnChainBuffActivated -= ShowPointsBoostText;
         }
+
+        if(CardManagerUI.Instance != null){
+            CardManagerUI.Instance.OnCardChosen -= HideCardChoosingPanel;
+        }
     }
 
-    public GameObject GetCardChoosingPanel(){
-        return cardChoosingPanel;
+    //carta scelta: il pannello delle carte si chiude (prima lo chiudeva CardManagerUI, cioè una UI che comandava un'altra UI)
+    private void HideCardChoosingPanel(object sender, CardManagerUI.CardChosenEventArgs e){
+        cardChoosingPanel.SetActive(false);
     }
 
 }

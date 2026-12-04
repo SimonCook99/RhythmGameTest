@@ -71,10 +71,8 @@ public class CardManagerUI : MonoBehaviour{
 
 
             //aggiungo il listener al bottone, che se premuto fa scattare l'evento, passando la carta come parametro
+            //(il pannello lo chiude UIManager, che ascolta OnCardChosen)
             newCard.GetComponent<Button>().onClick.AddListener(() => {
-
-                UIManager.Instance.GetCardChoosingPanel().SetActive(false);
-
                 OnCardChosen?.Invoke(this, new CardChosenEventArgs{
                     chosenCard = card
                 });

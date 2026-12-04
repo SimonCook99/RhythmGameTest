@@ -37,6 +37,8 @@ ExportedObj/
 *.csproj
 *.unityproj
 *.sln
+# cache del language server di C# Dev Kit (VS Code): cambia a ogni sessione e contiene percorsi della macchina locale
+*.lscache
 *.suo
 *.tmp
 *.user

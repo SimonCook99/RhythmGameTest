@@ -100,6 +100,7 @@ public class GameloopManager : MonoBehaviour{
 
         PausePanelUI.Instance.OnResumeCountdownFinished += ResumeGame;
 
+        CardManagerUI.Instance.OnCardChosen += HandleCardChosen;
     }
 
 
@@ -251,7 +252,14 @@ public class GameloopManager : MonoBehaviour{
         }
     }
 
-    public void NextLevel(Card chosenCard){
+    //il giocatore ha scelto una carta: la carta va al Player e poi parte il livello successivo.
+    //l'ordine conta: StartGame lancia OnLevelStarted, e i manager rileggono le carte del Player in quel momento
+    private void HandleCardChosen(object sender, CardManagerUI.CardChosenEventArgs e){
+        Player.Instance.AddCard(e.chosenCard);
+        NextLevel(e.chosenCard);
+    }
+
+    private void NextLevel(Card chosenCard){
 
         //la carta scelta esce dal pool (al suo posto entra l'eventuale livello successivo)
         CardPoolManager.Instance.ApplyChosenCard(chosenCard);
@@ -350,6 +358,10 @@ public class GameloopManager : MonoBehaviour{
 
         if(ErrorManager.Instance != null){
             ErrorManager.Instance.OnErrorLimitReached -= EndRunByErrors;
+        }
+
+        if(CardManagerUI.Instance != null){
+            CardManagerUI.Instance.OnCardChosen -= HandleCardChosen;
         }
 
         if(playableDirector != null) playableDirector.stopped -= VictoryCheck;

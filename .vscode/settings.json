@@ -66,5 +66,6 @@
     "explorer.fileNesting.patterns": {
         "*.sln": "*.csproj"
     },
-    "dotnet.defaultSolution": "RhythmGameTest.slnx"
+    "dotnet.defaultSolution": "RhythmGameTest.slnx",
+    "dotnet.projects.enableFileBasedPrograms": false
 }
