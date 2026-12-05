@@ -171,6 +171,9 @@ Crea un componente su `Managers` con lo schema singleton. Si iscrive a `Gameloop
 
 ## 6. Punti aperti
 
+**Decisioni in sospeso**
+- **Titolo definitivo del gioco.** Quello provvisorio è "Ups&Downs" (Product Name nelle Player Settings e nei profili Web). È un'espressione molto comune e poco ricercabile, e la `&` è scomoda nei nomi dei file. Alternative discusse: *Ritornello*, *Sincopa/Syncopa*, *Flipside*, *B-Side*, oppure "Ups & Downs" come sottotitolo. Cambiare Company o Product Name azzera le impostazioni salvate dei giocatori su Windows: va fatto una volta sola.
+
 **Da fare a breve**
 - **E, build web**: `PlayScheduled` e click in WebGL, attesa del caricamento dell'audio, Canvas divisi, DSP Buffer Size, profilazione, verifica della calibrazione.
 

@@ -291,13 +291,13 @@ public class GameloopManager : MonoBehaviour{
 
                 //Euphoria (tasto Spazio) è gestita da EuphoriaManager
 
-                //DEBUG RAPIDO PER TERMINARE LA CANZONE NON APPENA SI RAGGIUNGE L'OBIETTIVO IN PUNTI
-                //DA RIMUOVERE
+                //funzione della difficoltà 100% Chill (canSkipSongs nel DifficultyConfigSO): con P il giocatore completa subito la canzone.
+                //il punteggio aggiunto supera l'obiettivo, poi fermare il director fa scattare VictoryCheck come a fine canzone.
+                //(nata come scorciatoia di debug, ora è descritta al giocatore nel pannello della difficoltà)
                 if(Keyboard.current.pKey.wasPressedThisFrame && currentDifficulty.canSkipSongs){
                     scoreManager.AddScore(CurrentRequiredScore * 2);
                     rhythmDirector.EndSong();
                     playableDirector.Stop();
-                    /* VictoryCheck(playableDirector); */
                 }
 
                 //gestione di cambio stato in pausa
