@@ -101,6 +101,10 @@ Cartelle: `ScriptableObjects/` per gli asset, `Scripts/ScriptableObjects/` per l
 
 Sono classi statiche sui PlayerPrefs: `DifficultySettings`, `VfxSettings`, `LatencySettings`. I volumi stanno invece in `AudioManager` (`Volume_*`) e i tasti in `ControlsSettingsUI` (`InputBinding0-3`).
 
+`AudioManager` legge dal mixer il livello di partenza di ogni canale **una sola volta per sessione** (campo statico `mixerBaseDb`). Il mixer è un asset e conserva i valori impostati da codice: rileggerlo dopo il ricaricamento della scena ("Back to main menu") restituiva il volume del giocatore al posto del livello originale.
+
+**Build web:** il profilo *Web - Desktop - Release* usa il template `Assets/WebGLTemplates/Fit16x9`, che adatta il gioco alla finestra in 16:9 (a schermo intero riempie i monitor 16:9). Nella build web il pulsante Exit del menu è nascosto da `UIManager`. Dettagli e procedura per creare un template: sezione 7, "Build web e template WebGL".
+
 ---
 
 ## 3. Come si parlano i componenti
@@ -167,15 +171,41 @@ Crea un `DifficultyConfigSO`, aggiungilo a `difficultyConfigs` di `GameloopManag
 **Un nuovo sistema del gameplay**
 Crea un componente su `Managers` con lo schema singleton. Si iscrive a `GameloopManager.OnLevelStarted` se deve azzerarsi a ogni livello, e comunica con eventi propri. Poi aggiorna questo file ed `EVENTS.md`.
 
+**Un chart (o note in un chart)**
+
+Come Dypsloom usa le clip:
+
+| Tipo di nota | Dove arriva sulla linea ed è giudicata "perfetta" |
+|---|---|
+| Tap | a **metà della clip** (inizio + durata / 2): con le tap di mezzo battito, 1/4 di battito dopo l'inizio |
+| Hold | testa a **inizio + mezzo battito**, rilascio a **fine − mezzo battito** (mezzo battito = HalfCrochet del BPM dell'asset) |
+
+Il procedimento:
+1. **BPM giusto in due posti.** Nel *BPM dell'asset* (Inspector del chart) e nel *Tempo Track* (BPM + Offset = inizio dell'audio, poi genera i marker una volta sola). Il BPM dell'asset decide anche la velocità delle note (`RhythmDirector`: `ScaleNoteSpeedToBpm`, 0,07 × BPM) e il tempo delle hold.
+2. **Controlla la griglia sulla forma d'onda.** I marker on-beat devono cadere all'inizio dei colpi di cassa all'inizio, a metà e alla fine del brano. Se a fine brano la griglia "scivola", il BPM non è esatto.
+3. **Piazza le note in modo che il momento perfetto cada sul suono**, agganciato alla griglia. Per una tap: il **centro** della clip sul colpo. Per una hold: la testa mezzo battito dopo l'inizio della clip.
+4. **Nessuna compensazione della latenza nel chart.** Quella la gestisce la calibrazione. La frase della documentazione Dypsloom ("the sound happen a little bit after it is shown in the waveform") riguarda l'**ascolto in anteprima nell'Editor**: lì il suono esce in ritardo, quindi non correggere a orecchio.
+5. **Verifica** con *Tools → MyDEMO → Chart Aligner*: *Analizza* deve dire "suono sul MOMENTO PERFETTO, compensazione 0 ms" e tutte le note sulla griglia.
+
+**Chart Aligner** (`MyDEMO/Editor/ChartAlignerWindow.cs`):
+- **Analizza** legge la griglia dal Tempo Track e segnala BPM diversi tra asset e griglia, oppure griglie sovrapposte. Indica dove il suono sembra essere (inizio clip o momento perfetto) e con quale compensazione, scegliendo l'ipotesi che mette più note su battiti e mezzi battiti.
+- **Anteprima** calcola gli spostamenti: il momento perfetto di ogni nota va sul punto di griglia più vicino (1/4, 1/2 o 1/4 + terzine). Le note a metà strada tra due punti, o sovrapposte nella stessa corsia, vengono solo elencate.
+- **Applica** sposta le clip (Ctrl+Z annulla) e poi bisogna salvare con Ctrl+S. *Seleziona nella Timeline le note da controllare* evidenzia quelle saltate.
+- **Stato a dicembre 2026:** i chart di MyDEMO hanno il suono sull'**inizio** delle clip, quindi il momento perfetto è in ritardo di circa 35-75 ms secondo il BPM. Ápeiron ha il BPM dell'asset a 140 ma il brano è a **125**.
+
 ---
 
 ## 6. Punti aperti
 
 **Decisioni in sospeso**
-- **Titolo definitivo del gioco.** Quello provvisorio è "Ups&Downs" (Product Name nelle Player Settings e nei profili Web). È un'espressione molto comune e poco ricercabile, e la `&` è scomoda nei nomi dei file. Alternative discusse: *Ritornello*, *Sincopa/Syncopa*, *Flipside*, *B-Side*, oppure "Ups & Downs" come sottotitolo. Cambiare Company o Product Name azzera le impostazioni salvate dei giocatori su Windows: va fatto una volta sola.
+- **Titolo definitivo del gioco.** Quello provvisorio è "Ups&Downs" (Product Name nelle Player Settings e nei profili Web). È un'espressione molto comune e poco ricercabile, e la `&` è scomoda nei nomi dei file. Alternative discusse: *Ritornello*, *Sincopa/Syncopa*, *Flipside*, *B-Side*, oppure "Ups & Downs" come sottotitolo. Cambiare Company o Product Name azzera le impostazioni salvate dei giocatori su Windows: va fatto una volta sola. Ragionamenti completi, giochi simili e visione del gioco: **`GAME_VISION.md`**.
 
 **Da fare a breve**
-- **E, build web**: `PlayScheduled` e click in WebGL, attesa del caricamento dell'audio, Canvas divisi, DSP Buffer Size, profilazione, verifica della calibrazione.
+- **E, build web.**
+  - *Fase 1, 2026-12-05.* Build Release senza LTO, con Decompression Fallback. Audio, sync e calibrazione funzionano nel browser; lo scorrimento delle note era meno fluido che in Editor.
+  - *Fase 2, 2026-12-05.* Diagnostica temporanea nel browser: 144 FPS stabili e orologio della Timeline regolare. Lo scorrimento non ha problemi misurabili, quindi il tempo livellato che avevo provato è stato tolto (vedi `DYPSLOOM_EDITS.md`, "Modifiche provate e annullate"). LTO non necessario.
+  - Restano, solo se in futuro ne emerge il bisogno: attesa del caricamento dell'audio, Canvas divisi, rimozione dei `Debug.Log`, `devicePixelRatio`.
+  - Ora: build finale web (stesse impostazioni della prova: Runtime Speed senza LTO, Decompression Fallback) e Windows, partita completa, upload su itch con la nota "la versione scaricabile è la migliore".
 
 **Migliorie note, senza urgenza**
 - **Pannelli UI come singleton** (`CardManagerUI`, `PausePanelUI`, `DifficultySettingsPanelUI`): sono "cose", non sistemi. Funzionano perché c'è una sola scena e un solo pannello per tipo.
@@ -209,6 +239,40 @@ Crea un componente su `Managers` con lo schema singleton. Si iscrive a `Gameloop
   - in `.vscode/settings.json` c'è `"dotnet.projects.enableFileBasedPrograms": false`, per evitare che un `.cs` aperto venga trattato come programma a sé.
 - **Come riconoscere il problema:** se un file aperto mostra le graffe `{ }` vuote in basso a destra invece di `Assembly-CSharp`, VS Code non lo sta associando al progetto. I log sono in `%APPDATA%\Code\logs\<sessione>\window1\exthost\ms-dotnettools.csharp\C#.log`.
 
+### Build web e template WebGL
+
+**Impostazioni delle build** (2026-12):
+
+| Profilo | Impostazioni da tenere |
+|---|---|
+| *Web - Desktop - Release* | Code Optimization **Runtime Speed** (senza LTO: con LTO la build richiedeva più di un'ora e 14 GB di RAM, senza benefici visibili), Brotli + **Decompression Fallback**, canvas 1280×720, WebGL Template **Fit16x9** |
+| *Windows* | usa le Player Settings globali. Nello zip va esclusa la cartella `…_BurstDebugInformation_DoNotShip` |
+
+I profili Web hanno una **copia propria** di nome, azienda e versione: quando cambiano vanno aggiornati in tutti e tre i posti (Player Settings globali + i due profili Web).
+
+**Perché un template personalizzato.** Il template Default di Unity fissa il gioco a *Default Canvas Width/Height* in **pixel** (`canvas.style.width = "{{{ WIDTH }}}px"` in `index.html`), e nessuna impostazione lo rende dinamico. A schermo intero su itch il gioco restava quindi 1280×720 al centro, con bordi neri tanto più grandi quanto più grande era lo schermo. Le alternative sono peggiori:
+- modificare `index.html` nella cartella della build va rifatto a mano a ogni build, perché Unity lo riscrive;
+- modificare i template nella cartella di installazione di Unity cambia tutti i progetti, non finisce in git e si perde a ogni aggiornamento di Unity.
+
+**Come si crea un template WebGL:**
+1. Crea la cartella `Assets/WebGLTemplates/<NomeTemplate>/`. Il nome `WebGLTemplates` è obbligatorio: Unity cerca i template solo lì.
+2. Copia un template di partenza da `C:\Program Files\Unity\Hub\Editor\<versione>\Editor\Data\PlaybackEngines\WebGLSupport\BuildTools\WebGLTemplates\Base\` (`Default`, `Minimal`, `PWA`). Ti servono:
+   - `index.html`, l'unico obbligatorio;
+   - `TemplateData/`, con immagini e CSS della pagina di caricamento;
+   - `thumbnail.png`, l'anteprima mostrata nelle impostazioni.
+3. Modifica `index.html` e il CSS:
+   - le parti tra `{{{ }}}` (`{{{ WIDTH }}}`, `{{{ PRODUCT_NAME }}}`…) vengono sostituite da Unity con i valori delle Player Settings durante la build;
+   - le righe `#if …` sono condizioni, per esempio `DEVELOPMENT_PLAYER` per le sole build Development.
+4. Selezionalo in *Player Settings* (o negli override del profilo) → *Resolution and Presentation* → *WebGL Template*. Unity lo trova da solo.
+
+**`Fit16x9`, il template del progetto.** Rispetto a Default:
+- nel CSS il canvas è largo `min(100vw, 100vh × WIDTH/HEIGHT)` e alto in proporzione, cioè "il più grande 16:9 che entra nella finestra". Nella pagina itch (1280×720) resta uguale; a schermo intero riempie i monitor 16:9, mentre su schermi di formato diverso restano due bande sottili;
+- niente barra inferiore (logo, titolo, pulsante fullscreen), perché su itch c'è il pulsante fullscreen di itch;
+- niente stile mobile;
+- titolo della scheda = solo il nome del gioco.
+
+Il 16:9 è voluto: l'interfaccia è progettata per 1920×1080 (CanvasScaler con Match Width), e su schermi più larghi i pulsanti in basso verrebbero tagliati.
+
 ---
 
 ## 8. Storico
@@ -221,3 +285,6 @@ Crea un componente su `Managers` con lo schema singleton. Si iscrive a `Gameloop
 | 2026-12-02 | C4: `DifficultyConfigSO` e `DifficultySettings` (eliminati `LevelScoreSO`, `DifficultyAmountSO`, `ChartsManager`); C6: convenzione dei nomi degli eventi (`EVENTS.md`) |
 | 2026-12-03 | C5: carte con base `CardEffectSO`, enum degli effetti, `nextLevel`, classe `Card`. C7: `GameloopManager` diviso in regista + `MultiplierManager`, `EuphoriaManager`, `ErrorManager`, `CardPoolManager`. Creato questo file |
 | 2026-12-04 | Scelta della carta: `GameloopManager.HandleCardChosen` (`Player.AddCard` + `NextLevel`), `UIManager` chiude il proprio pannello; tolto `GetCardChoosingPanel`. Aggiunta la sezione "Ambiente di sviluppo" (estensioni C# bloccate) |
+| 2026-12-14 | Strumento Editor *Chart Aligner* (analisi e allineamento delle note alla griglia); metodo per piazzare le note (sezione 5) |
+| 2026-12-13 | Fix del volume dopo il ritorno al menu (`AudioManager`); avviso nella calibrazione con Master o SFX a 0; Exit nascosto nel browser; template web `Fit16x9` |
+| 2026-12-05 | Punto E: prima build web di prova. Provati e poi tolti il tempo livellato delle note e la diagnostica `TimingDiagnostics`: nel browser il gioco era già regolare. Creato `GAME_VISION.md` (visione e titolo) |

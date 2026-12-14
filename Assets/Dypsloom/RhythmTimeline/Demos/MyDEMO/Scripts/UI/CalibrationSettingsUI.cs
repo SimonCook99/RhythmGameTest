@@ -60,7 +60,7 @@ public class CalibrationSettingsUI : MonoBehaviour{
         if(audioTestButton != null) audioTestButton.onClick.AddListener(() => OnTestButton(LatencyCalibrationTest.TestType.Audio));
         if(videoTestButton != null) videoTestButton.onClick.AddListener(() => OnTestButton(LatencyCalibrationTest.TestType.Video));
 
-        SetStatus("Run the Audio Test first, then the Video Test.\nRepeat them whenever you change headphones or speakers (Bluetooth adds a lot of delay).");
+        SetStatus("Run the Audio Test first, then the Video Test.\nRepeat them whenever you change headphones or speakers.");
         RefreshTestUI();
     }
 
@@ -94,6 +94,13 @@ public class CalibrationSettingsUI : MonoBehaviour{
                 calibrationTest.Cancel();
             }
             RefreshTestUI();
+            return;
+        }
+
+        //entrambi i test usano i click, che passano dal canale SFX (sotto il Master): con uno dei due a 0 non si sentirebbero
+        if(AudioManager.Instance != null &&
+           (AudioManager.Instance.GetVolume(VolumeChannel.Master) <= 0f || AudioManager.Instance.GetVolume(VolumeChannel.Sfx) <= 0f)){
+            SetStatus("The clicks can't be heard: raise the Master and SFX volume in the General tab.");
             return;
         }
 

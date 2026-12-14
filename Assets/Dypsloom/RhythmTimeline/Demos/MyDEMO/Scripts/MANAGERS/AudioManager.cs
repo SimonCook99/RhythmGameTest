@@ -54,6 +54,11 @@ public class AudioManager : MonoBehaviour{
     private readonly float[] channelBaseDb = { 0f, 0f, 0f }; //livello di ogni canale nel mixer, letto in Start
     private bool mixerReady = false; //SetFloat funziona solo da Start in poi
 
+    //livello di partenza di ogni canale, letto dal mixer UNA SOLA VOLTA per sessione (static: sopravvive al ricaricamento della scena).
+    //il mixer è un asset e conserva i valori impostati da codice: rileggendolo dopo "Back to main menu" si otteneva il volume
+    //del giocatore al posto del livello originale (con il master a 0 la base diventava -80 dB e il volume non tornava più)
+    private static float[] mixerBaseDb;
+
     private void Awake(){
         if(Instance != null && Instance != this){
             Debug.LogError("C'è più di un AudioManager nella scena: questo viene disattivato.", gameObject);
@@ -119,16 +124,20 @@ public class AudioManager : MonoBehaviour{
     private void InitializeMixerVolumes(){
         if(mainMixer == null) return;
 
-        for(int i = 0; i < MixerVolumeParameters.Length; i++){
-            //il mixer è un asset: i valori cambiati da codice restano in memoria anche dopo la ricarica della scena.
-            //ClearFloat riporta il parametro al valore dello snapshot, così il livello di partenza non si sposta a ogni ricarica
-            mainMixer.ClearFloat(MixerVolumeParameters[i]);
-
-            if(mainMixer.GetFloat(MixerVolumeParameters[i], out float baseDb)){
-                channelBaseDb[i] = baseDb;
-            }else{
-                Debug.LogWarning("Parametro \"" + MixerVolumeParameters[i] + "\" non trovato tra quelli esposti nel Main Mixer.");
+        //primo avvio della sessione: il mixer non è ancora stato toccato, quindi i valori letti sono quelli originali
+        if(mixerBaseDb == null){
+            mixerBaseDb = new float[MixerVolumeParameters.Length];
+            for(int i = 0; i < MixerVolumeParameters.Length; i++){
+                if(mainMixer.GetFloat(MixerVolumeParameters[i], out float baseDb)){
+                    mixerBaseDb[i] = baseDb;
+                }else{
+                    Debug.LogWarning("Parametro \"" + MixerVolumeParameters[i] + "\" non trovato tra quelli esposti nel Main Mixer.");
+                }
             }
+        }
+
+        for(int i = 0; i < MixerVolumeParameters.Length; i++){
+            channelBaseDb[i] = mixerBaseDb[i];
         }
 
         mixerReady = true;

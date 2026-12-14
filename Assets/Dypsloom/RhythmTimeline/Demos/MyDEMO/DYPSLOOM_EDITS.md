@@ -55,6 +55,16 @@ Le modifiche nel codice sono riconoscibili dai commenti `AGGIUNTO DA ME`, `AGGIU
 
 ---
 
+## Modifiche provate e annullate
+
+### Tempo livellato della canzone (2026-12-05)
+- **Cosa era:** una proprietà `SongTime` in `RhythmDirector`, usata da `RhythmBehaviour.MixerProcessFrame` e `Note.CurrentTime` al posto di `PlayableDirector.time`. Doveva rendere più fluido lo scorrimento delle note nella build web.
+- **Perché è stata tolta:** la diagnostica nel browser (Chrome, 144 Hz) ha mostrato che il tempo della Timeline in `DSPClock` avanza già in modo perfettamente regolare: 0 frame fermi e jitter 0,0 ms, a 144 FPS stabili. La modifica non portava benefici misurabili.
+- I tre file sono stati riportati alla versione precedente e i backup temporanei sono stati eliminati.
+- **Da non riprovare** senza nuovi dati.
+
+---
+
 ## Verifica completa (2026-12-02)
 
 Tutti i 52 script di `Scripts/` sono stati confrontati con quelli del pacchetto originale (`Rhythm Timeline 2 - Rhythm Game Framework Editor.unitypackage`, nella cache dell'Asset Store in `%APPDATA%/Unity/Asset Store-5.x/dypsloom/`), ignorando le differenze di fine riga.

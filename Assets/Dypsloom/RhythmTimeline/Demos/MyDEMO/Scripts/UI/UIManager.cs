@@ -13,6 +13,7 @@ public class UIManager : MonoBehaviour{
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private GameObject difficultySettingsPanel;
     [SerializeField] private GameObject optionsPanel;
+    [SerializeField] private GameObject exitButton; //pulsante Exit del menù principale, nascosto nella build web
     private CanvasGroup difficultySettingsCanvasGroup;
 
     private CanvasGroup optionsCanvasGroup;
@@ -80,6 +81,11 @@ public class UIManager : MonoBehaviour{
     void Start(){
         //tutti gli Awake sono già stati eseguiti, quindi CardManagerUI.Instance è stato impostato
         cardChoosingPanel.SetActive(false);
+
+        //nel browser una pagina non può chiudere la scheda: Application.Quit non funzionerebbe, quindi il pulsante Exit non serve
+        if(Application.platform == RuntimePlatform.WebGLPlayer && exitButton != null){
+            exitButton.SetActive(false);
+        }
 
         GameloopManager.Instance.OnScoreGoalSet += ShowScoreToPass;
 
