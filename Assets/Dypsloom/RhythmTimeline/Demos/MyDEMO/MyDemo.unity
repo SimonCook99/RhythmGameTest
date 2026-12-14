@@ -24388,7 +24388,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.5369873, y: 4.550415}
+  m_AnchoredPosition: {x: -0.5371094, y: 4.550415}
   m_SizeDelta: {x: 27.976, y: 28.515}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2098926005
@@ -24801,7 +24801,7 @@ PrefabInstance:
     - target: {fileID: 3321798695791371657, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
       propertyPath: m_PlayableAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 39e3b63a270433c488b06eb48eb600ca, type: 2}
+      objectReference: {fileID: 11400000, guid: bbf3c7f9c63601046a7cf503f1c46a82, type: 2}
     - target: {fileID: 3321798695791371657, guid: 5496413cdab4af54d9672da7e5d92b03, type: 3}
       propertyPath: m_SceneBindings.Array.data[63].value
       value: 

@@ -49,6 +49,7 @@ public class ChartAlignerWindow : EditorWindow{
         public NoteInfo note;
         public double newStart, newDuration;
         public string skipReason; //null = da applicare
+        public string reviewNote; //applicata, ma da verificare a orecchio
     }
 
     [SerializeField] private RhythmTimelineAsset chart;
@@ -82,7 +83,16 @@ public class ChartAlignerWindow : EditorWindow{
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Impostazioni dell'allineamento", EditorStyles.boldLabel);
-        referencePoint = (ReferencePoint)EditorGUILayout.EnumPopup(new GUIContent("Il suono è su", "Inizio clip: come sono stati piazzati finora i chart di MyDEMO. Momento perfetto: chart già costruiti centrando le note sul suono."), referencePoint);
+        var newReference = (ReferencePoint)EditorGUILayout.EnumPopup(new GUIContent("Il suono è su", "Inizio clip: come sono stati piazzati finora i chart di MyDEMO. Momento perfetto: chart già costruiti centrando le note sul suono."), referencePoint);
+        if(newReference != referencePoint){
+            referencePoint = newReference;
+            //la compensazione dipende dal riferimento: la ricalcolo (scegliendo la direzione più "musicale")
+            if(gridValid && notes.Count > 0){
+                var hypotheses = Hypotheses(referencePoint, beatLength / 4.0);
+                var best = hypotheses[0].odd <= hypotheses[1].odd ? hypotheses[0] : hypotheses[1];
+                compensationMs = (float)Math.Round(best.compMs);
+            }
+        }
         gridType = (GridType)EditorGUILayout.EnumPopup(new GUIContent("Griglia", "Punti a cui agganciare le note"), gridType);
         compensationMs = EditorGUILayout.FloatField(new GUIContent("Compensazione (ms)", "Quanto aggiungere al punto di riferimento prima di agganciarlo alla griglia. Analizza la calcola in automatico."), compensationMs);
         ambiguityMargin = EditorGUILayout.Slider(new GUIContent("Margine di incertezza", "Più è alto, più note vengono lasciate da controllare a mano invece di essere spostate."), ambiguityMargin, 0.05f, 0.45f);
@@ -96,8 +106,8 @@ public class ChartAlignerWindow : EditorWindow{
                     if(GUILayout.Button("3. Applica")) Apply();
                 }
             }
-            using(new EditorGUI.DisabledScope(moves.Count == 0)){
-                if(GUILayout.Button("Seleziona nella Timeline le note da controllare")) SelectSkipped();
+            using(new EditorGUI.DisabledScope(moves.Count == 0 && toReview.Count == 0)){
+                if(GUILayout.Button("Seleziona nella Timeline le note da controllare (non spostate + hold da verificare)")) SelectSkipped();
             }
         }
 
@@ -111,6 +121,7 @@ public class ChartAlignerWindow : EditorWindow{
         report = "";
         notes.Clear();
         moves.Clear();
+        toReview.Clear();
     }
 
     // ---------- LETTURA DEL CHART ----------
@@ -163,8 +174,13 @@ public class ChartAlignerWindow : EditorWindow{
         diffs.Sort();
         beatLength = diffs[diffs.Count / 2];
         gridAnchor = beats[0];
+        //un marker mancante (distanza = 2 battiti) non è un problema; lo è un marker fuori posto (griglie sovrapposte)
         int irregular = 0;
-        for(int i = 1; i < beats.Count; i++) if(Math.Abs(beats[i] - beats[i - 1] - beatLength) > 0.001) irregular++;
+        for(int i = 1; i < beats.Count; i++){
+            double d = beats[i] - beats[i - 1];
+            double k = Math.Round(d / beatLength);
+            if(k < 1 || Math.Abs(d - k * beatLength) > 0.001) irregular++;
+        }
 
         double gridBpm = 60.0 / beatLength;
         sb.AppendLine("Griglia del Tempo Track: " + gridBpm.ToString("0.##") + " BPM, primo battito a " + gridAnchor.ToString("0.000") + " s (" + markerCount + " marker)");
@@ -206,20 +222,28 @@ public class ChartAlignerWindow : EditorWindow{
         sb.AppendLine("Note già sulla griglia (±3 ms): " + onGrid + "/" + notes.Count);
         sb.AppendLine();
 
-        //quale riferimento (e quale direzione della compensazione) rende il chart "musicale":
-        //in un chart la maggior parte delle note cade su battiti e mezzi battiti, pochissime sui sedicesimi dispari.
-        //la compensazione può portare al sedicesimo successivo o al precedente: si provano entrambe
-        sb.AppendLine("Dove cadono le note con ogni ipotesi (battito / mezzo battito / sedicesimi dispari):");
+        //1) riferimento: per le tap "inizio + X" e "momento perfetto − Y" danno lo stesso risultato, per le hold no
+        //   (la testa è mezzo battito dopo l'inizio). Si decide in base a come è stato costruito il chart:
+        //   - pochi momenti perfetti sulla griglia → chart "vecchio stile", con il suono sull'inizio delle clip
+        //     (verificato sull'audio, dicembre 2026, sia per le tap sia per le hold);
+        //   - la maggior parte sulla griglia → chart già allineato, il suono è sul momento perfetto.
+        bool aligned = notes.Count > 0 && onGrid >= notes.Count / 2;
+        var suggested = aligned ? ReferencePoint.PerfectMoment : ReferencePoint.ClipStart;
+        sb.AppendLine(aligned
+            ? "Chart già allineato in gran parte: il suono è sul MOMENTO PERFETTO delle note."
+            : "Chart non ancora allineato: come nei chart di MyDEMO fino a dicembre 2026, il suono è sull'INIZIO delle clip.");
+
+        //2) compensazione: può portare al sedicesimo successivo o al precedente. Si sceglie quella che rende il chart
+        //   "musicale": in un chart la maggior parte delle note cade su battiti e mezzi battiti, poche sui sedicesimi dispari
+        sb.AppendLine("Dove cadono le note (battito / mezzo battito / sedicesimi dispari):");
         RefStats best = default;
         bool first = true;
-        foreach(ReferencePoint reference in new[]{ ReferencePoint.ClipStart, ReferencePoint.PerfectMoment }){
-            foreach(var candidate in Hypotheses(reference, quarter)){
-                sb.AppendLine("  suono sull'" + (reference == ReferencePoint.ClipStart ? "INIZIO clip      " : "MOMENTO PERFETTO ") + ", compensazione " + candidate.compMs.ToString("+0;-0").PadLeft(4) + " ms:  " + candidate.onBeat + " / " + candidate.onHalf + " / " + candidate.odd);
-                if(first || candidate.odd < best.odd){ best = candidate; first = false; }
-            }
+        foreach(var candidate in Hypotheses(suggested, quarter)){
+            sb.AppendLine("  compensazione " + candidate.compMs.ToString("+0;-0").PadLeft(4) + " ms:  " + candidate.onBeat + " / " + candidate.onHalf + " / " + candidate.odd);
+            if(first || candidate.odd < best.odd){ best = candidate; first = false; }
         }
-        sb.AppendLine("→ Più probabile: suono sull'" + (best.reference == ReferencePoint.ClipStart ? "INIZIO della clip" : "MOMENTO PERFETTO") + ", compensazione " + best.compMs.ToString("+0;-0") + " ms (coerenza con la griglia " + best.coherence.ToString("0.00") + ", 1 = perfetta).");
-        var suggested = best.reference;
+        sb.AppendLine("→ Proposta: suono sull'" + (suggested == ReferencePoint.ClipStart ? "INIZIO della clip" : "MOMENTO PERFETTO") + ", compensazione " + best.compMs.ToString("+0;-0") + " ms (coerenza con la griglia " + best.coherence.ToString("0.00") + ", 1 = perfetta).");
+        sb.AppendLine("  Se il chart è stato costruito in modo diverso, cambia \"Il suono è su\" a mano e premi Anteprima.");
 
         if(best.coherence < 0.3f){
             sb.AppendLine("⚠ Coerenza bassa: le note non seguono la griglia in modo regolare. Controlla BPM e Offset del Tempo Track prima di allineare.");
@@ -299,14 +323,34 @@ public class ChartAlignerWindow : EditorWindow{
             if(used.Contains(key)){ move.skipReason = "sovrapposta a un'altra nota della stessa corsia"; continue; }
 
             if(n.isHold){
+                //nei chart "vecchio stile" le hold non seguono sempre la stessa regola delle tap: in alcuni brani sono
+                //spostate di un sedicesimo. Tra le due posizioni possibili scelgo quella su battito o mezzo battito
+                //(le hold partono quasi sempre lì) e la segnalo da verificare
+                double holdShift = 0;
+                double quarter = beatLength / 4.0;
+                if(referencePoint == ReferencePoint.ClipStart && gridType != GridType.Eighth){
+                    double index = (head - gridAnchor) / quarter;
+                    long rounded = (long)Math.Round(index);
+                    bool onQuarterGrid = Math.Abs(index - rounded) < 0.01;
+                    if(onQuarterGrid && rounded % 2 != 0){
+                        holdShift = quarter;
+                        head += holdShift;
+                        move.reviewNote = "hold: testa spostata sul battito/mezzo battito successivo (" + (head - quarter).ToString("0.000") + " s → " + head.ToString("0.000") + " s)";
+                        key = (long)Math.Round(head * 10000.0);
+                        if(used.Contains(key)){ move.skipReason = "sovrapposta a un'altra nota della stessa corsia"; move.reviewNote = null; continue; }
+                    }
+                }
+
                 if(!Snap(ReferenceRelease(n, referencePoint) + compensation, out double release, out reason)){
                     move.skipReason = "fine della hold: " + reason;
+                    move.reviewNote = null;
                     continue;
                 }
+                release += holdShift;
                 move.newStart = head - assetHalfCrochet - n.offsetStart;
                 double newEnd = release + assetHalfCrochet - n.offsetEnd;
                 move.newDuration = newEnd - move.newStart;
-                if(release - head < beatLength / 4.0 - 0.0001){ move.skipReason = "hold troppo corta dopo l'aggancio"; continue; }
+                if(release - head < beatLength / 4.0 - 0.0001){ move.skipReason = "hold troppo corta dopo l'aggancio"; move.reviewNote = null; continue; }
             }else{
                 move.newStart = head - n.offsetStart - n.clip.duration / 2.0;
                 move.newDuration = n.clip.duration;
@@ -333,14 +377,29 @@ public class ChartAlignerWindow : EditorWindow{
         sb.AppendLine("  da controllare a mano (non verranno toccate): " + skipped);
         if(bpmMismatch) sb.AppendLine("⚠ Applica è disattivato finché il BPM dell'asset non coincide con quello della griglia.");
 
+        int reviews = 0;
+        foreach(var m in moves) if(m.skipReason == null && m.reviewNote != null) reviews++;
+        if(reviews > 0) sb.AppendLine("  di cui hold da verificare a orecchio dopo l'applicazione: " + reviews);
+
         if(skipped > 0){
             sb.AppendLine();
-            sb.AppendLine("Note da controllare (tempo nella timeline, corsia, motivo):");
+            sb.AppendLine("Note NON spostate, da controllare a mano (tempo nella timeline, corsia, motivo):");
             int shown = 0;
             foreach(var m in moves){
                 if(m.skipReason == null) continue;
                 if(shown++ >= 80){ sb.AppendLine("  …"); break; }
                 sb.AppendLine("  " + m.note.clip.start.ToString("0.000") + " s  " + m.note.track.name + "  " + m.skipReason);
+            }
+        }
+
+        if(reviews > 0){
+            sb.AppendLine();
+            sb.AppendLine("Hold spostate ma da verificare (se la testa ti sembra in ritardo di un sedicesimo, anticipala a mano):");
+            int shown = 0;
+            foreach(var m in moves){
+                if(m.skipReason != null || m.reviewNote == null) continue;
+                if(shown++ >= 80){ sb.AppendLine("  …"); break; }
+                sb.AppendLine("  " + m.note.track.name + "  " + m.reviewNote);
             }
         }
 
@@ -399,14 +458,28 @@ public class ChartAlignerWindow : EditorWindow{
         foreach(var t in targets) EditorUtility.SetDirty(t);
         TimelineEditor.Refresh(RefreshReason.ContentsModified);
 
+        //tengo da parte le note da controllare: dopo l'applicazione si possono ancora selezionare nella Timeline
+        toReview.Clear();
+        var reviewText = new StringBuilder();
+        foreach(var m in moves){
+            if(m.skipReason == null && m.reviewNote == null) continue;
+            toReview.Add(m.note.clip);
+            reviewText.AppendLine("  " + m.note.clip.start.ToString("0.000") + " s  " + m.note.track.name + "  " + (m.skipReason ?? m.reviewNote));
+        }
+
         moves.Clear();
         Analyze(false);
-        report = "Applicato: " + applied + " note spostate. Salva il progetto (Ctrl+S) per scrivere il chart su disco; Ctrl+Z per annullare.\n\n" + report;
+        report = "Applicato: " + applied + " note spostate. Salva il progetto (Ctrl+S) per scrivere il chart su disco; Ctrl+Z per annullare.\n"
+               + (toReview.Count > 0 ? "\nDa controllare (" + toReview.Count + "): note non spostate e hold da verificare\n" + reviewText + "\n" : "\n")
+               + report;
     }
+
+    private readonly List<TimelineClip> toReview = new List<TimelineClip>();
 
     private void SelectSkipped(){
         var clips = new List<TimelineClip>();
-        foreach(var m in moves) if(m.skipReason != null) clips.Add(m.note.clip);
+        foreach(var m in moves) if(m.skipReason != null || m.reviewNote != null) clips.Add(m.note.clip);
+        if(clips.Count == 0) clips.AddRange(toReview); //dopo Applica
         TimelineEditor.selectedClips = clips.ToArray();
         TimelineEditor.Refresh(RefreshReason.WindowNeedsRedraw);
     }

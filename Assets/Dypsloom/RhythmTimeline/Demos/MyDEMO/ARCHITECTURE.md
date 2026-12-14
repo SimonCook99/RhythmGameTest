@@ -191,6 +191,8 @@ Il procedimento:
 - **Analizza** legge la griglia dal Tempo Track e segnala BPM diversi tra asset e griglia, oppure griglie sovrapposte. Indica dove il suono sembra essere (inizio clip o momento perfetto) e con quale compensazione, scegliendo l'ipotesi che mette più note su battiti e mezzi battiti.
 - **Anteprima** calcola gli spostamenti: il momento perfetto di ogni nota va sul punto di griglia più vicino (1/4, 1/2 o 1/4 + terzine). Le note a metà strada tra due punti, o sovrapposte nella stessa corsia, vengono solo elencate.
 - **Applica** sposta le clip (Ctrl+Z annulla) e poi bisogna salvare con Ctrl+S. *Seleziona nella Timeline le note da controllare* evidenzia quelle saltate.
+- **Come sceglie le ipotesi.** Se meno di metà delle note è già sulla griglia, il chart è "vecchio stile" e il suono è sull'inizio delle clip; altrimenti è sul momento perfetto. La compensazione è quella che mette più note su battiti e mezzi battiti. Nei chart vecchio stile le hold a volte sono spostate di un sedicesimo rispetto alle tap: per ognuna lo strumento sceglie, tra le due posizioni possibili, quella su battito o mezzo battito, la applica e la elenca come "hold da verificare".
+- **Margine di incertezza:** 0,2 di default. Nei brani veloci (195 BPM) lascia molte note da controllare; con 0,1 ne aggancia di più.
 - **Stato a dicembre 2026:** i chart di MyDEMO hanno il suono sull'**inizio** delle clip, quindi il momento perfetto è in ritardo di circa 35-75 ms secondo il BPM. Ápeiron ha il BPM dell'asset a 140 ma il brano è a **125**.
 
 ---
