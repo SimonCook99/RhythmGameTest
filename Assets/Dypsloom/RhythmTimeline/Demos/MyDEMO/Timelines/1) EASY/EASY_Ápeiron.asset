@@ -4189,7 +4189,7 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 8.71000000290573
+    m_Start: 8.720000002682209
     m_ClipIn: 0
     m_Asset: {fileID: 1115428482293509070}
     m_Duration: 0.23999999463558197
@@ -4258,7 +4258,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 10.630000002905732
+    m_Start: 10.640000002682207
     m_ClipIn: 0
     m_Asset: {fileID: -2849077524999799216}
     m_Duration: 0.23999999463558197
@@ -4327,7 +4327,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 16.390000002905737
+    m_Start: 16.400000002682205
     m_ClipIn: 0
     m_Asset: {fileID: -7338804935281933830}
     m_Duration: 0.23999999463558197
@@ -4465,7 +4465,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 23.590000002905743
+    m_Start: 23.600000002682204
     m_ClipIn: 0
     m_Asset: {fileID: -4316549837513076465}
     m_Duration: 0.23999999463558197
@@ -4534,7 +4534,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 31.27000000290575
+    m_Start: 31.28000000268221
     m_ClipIn: 0
     m_Asset: {fileID: -7561904896571132462}
     m_Duration: 0.23999999463558197
@@ -4603,7 +4603,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 46.63000000290576
+    m_Start: 46.640000002682214
     m_ClipIn: 0
     m_Asset: {fileID: -7569947163352921484}
     m_Duration: 0.23999999463558197
@@ -4672,7 +4672,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 38.95000000290575
+    m_Start: 38.96000000268221
     m_ClipIn: 0
     m_Asset: {fileID: 1319497012583976542}
     m_Duration: 0.23999999463558197
@@ -4879,7 +4879,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 62.54331982235114
+    m_Start: 62.35999999999999
     m_ClipIn: 0
     m_Asset: {fileID: 1638798547826499284}
     m_Duration: 1.002380950252217
@@ -5086,7 +5086,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 91.06012845357259
+    m_Start: 90.92
     m_ClipIn: 0
     m_Asset: {fileID: -144217921953467023}
     m_Duration: 1.1166666666666671
@@ -5158,7 +5158,7 @@ MonoBehaviour:
     m_Start: 93.08000000000008
     m_ClipIn: 0
     m_Asset: {fileID: 9128499770308331406}
-    m_Duration: 1.4399999999999977
+    m_Duration: 1.1999999999999176
     m_TimeScale: 1
     m_ParentTrack: {fileID: -2039627913004123602}
     m_EaseInDuration: 0
@@ -5224,7 +5224,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 98.74012845357258
+    m_Start: 98.6
     m_ClipIn: 0
     m_Asset: {fileID: -7222215041443073347}
     m_Duration: 1.1166666666666671
@@ -5362,7 +5362,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 41.19570077260336
+    m_Start: 40.99999999999999
     m_ClipIn: 0
     m_Asset: {fileID: -1948041068236479997}
     m_Duration: 2.2233333333333327
@@ -5572,7 +5572,7 @@ MonoBehaviour:
     m_Start: 83.24000000000008
     m_ClipIn: 0
     m_Asset: {fileID: 7364687646885624325}
-    m_Duration: 1.559999999999988
+    m_Duration: 1.4399999999999125
     m_TimeScale: 1
     m_ParentTrack: {fileID: -2039627913004123602}
     m_EaseInDuration: 0
@@ -5707,7 +5707,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 71.11000000290579
+    m_Start: 71.12000000268222
     m_ClipIn: 0
     m_Asset: {fileID: -126297982493430275}
     m_Duration: 0.23999999463558197
@@ -5776,7 +5776,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 73.03000000290578
+    m_Start: 73.0400000026822
     m_ClipIn: 0
     m_Asset: {fileID: -1684551255232175529}
     m_Duration: 0.23999999463558197
@@ -5845,7 +5845,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 86.4700000029058
+    m_Start: 86.4800000026822
     m_ClipIn: 0
     m_Asset: {fileID: 3802311325209625065}
     m_Duration: 0.23999999463558197
@@ -5914,7 +5914,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 88.3900000029058
+    m_Start: 88.40000000268222
     m_ClipIn: 0
     m_Asset: {fileID: -7639344863204469831}
     m_Duration: 0.23999999463558197
@@ -6528,7 +6528,7 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 4.870000002905726
+    m_Start: 4.880000002682209
     m_ClipIn: 0
     m_Asset: {fileID: -1142229770874153100}
     m_Duration: 0.23999999463558197
@@ -6597,7 +6597,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 6.790000002905728
+    m_Start: 6.800000002682209
     m_ClipIn: 0
     m_Asset: {fileID: 7099755251893284482}
     m_Duration: 0.23999999463558197
@@ -6735,7 +6735,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 12.550000002905733
+    m_Start: 12.560000002682209
     m_ClipIn: 0
     m_Asset: {fileID: -1369140165891321508}
     m_Duration: 0.23999999463558197
@@ -6804,7 +6804,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 14.470000002905735
+    m_Start: 14.48000000268221
     m_ClipIn: 0
     m_Asset: {fileID: -5872603021989104715}
     m_Duration: 0.23999999463558197
@@ -6873,7 +6873,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 17.86236743927002
+    m_Start: 17.720000000000006
     m_ClipIn: 0
     m_Asset: {fileID: 3867906174727176638}
     m_Duration: 0.7378676978871228
@@ -6942,7 +6942,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 25.845700772603355
+    m_Start: 25.64
     m_ClipIn: 0
     m_Asset: {fileID: 8670868149488027183}
     m_Duration: 2.2233333333333327
@@ -7149,7 +7149,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 61.51000000290578
+    m_Start: 61.52000000268222
     m_ClipIn: 0
     m_Asset: {fileID: 8279029966534773446}
     m_Duration: 0.23999999463558197
@@ -7218,7 +7218,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 73.51000000290578
+    m_Start: 73.52000000268221
     m_ClipIn: 0
     m_Asset: {fileID: 7644963959588510397}
     m_Duration: 0.23999999463558197
@@ -7356,7 +7356,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 88.8700000029058
+    m_Start: 88.8800000026822
     m_ClipIn: 0
     m_Asset: {fileID: -2120523096087661971}
     m_Duration: 0.23999999463558197
@@ -8614,7 +8614,7 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 6.345700772603353
+    m_Start: 6.199999999999999
     m_ClipIn: 0
     m_Asset: {fileID: -2104831779076224945}
     m_Duration: 0.7378676978871228
@@ -8683,7 +8683,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 8.262367439270022
+    m_Start: 8.12
     m_ClipIn: 0
     m_Asset: {fileID: -8904004440732127692}
     m_Duration: 0.7378676978871228
@@ -9028,7 +9028,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 33.42903410593669
+    m_Start: 33.32000000000001
     m_ClipIn: 0
     m_Asset: {fileID: 6113502266053704698}
     m_Duration: 1.8733333333333277
@@ -9166,7 +9166,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 100.91236743927001
+    m_Start: 100.76
     m_ClipIn: 0
     m_Asset: {fileID: 2653675035085878480}
     m_Duration: 1.002380950252217
@@ -9235,7 +9235,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 77.86139043867588
+    m_Start: 77.72
     m_ClipIn: 0
     m_Asset: {fileID: -3129268974586779993}
     m_Duration: 1.002380950252217
@@ -9307,7 +9307,7 @@ MonoBehaviour:
     m_Start: 19.160000000000014
     m_ClipIn: 0
     m_Asset: {fileID: 8309067223930624933}
-    m_Duration: 1.1999999999999957
+    m_Duration: 0.9599999999999831
     m_TimeScale: 1
     m_ParentTrack: {fileID: 1193652168153288208}
     m_EaseInDuration: 0
@@ -9442,7 +9442,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 65.36236743927002
+    m_Start: 65.23999999999998
     m_ClipIn: 0
     m_Asset: {fileID: 7647324068435019204}
     m_Duration: 1.0333333333333314
@@ -9511,7 +9511,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 69.19000000290578
+    m_Start: 69.2000000026822
     m_ClipIn: 0
     m_Asset: {fileID: -2791312527971036170}
     m_Duration: 0.23999999463558197
@@ -9649,7 +9649,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 84.55000000290579
+    m_Start: 84.56000000268222
     m_ClipIn: 0
     m_Asset: {fileID: -3439883517678123028}
     m_Duration: 0.23999999463558197
@@ -12983,7 +12983,7 @@ MonoBehaviour:
     m_Start: 5.720000000000001
     m_ClipIn: 0
     m_Asset: {fileID: 1795074192589874600}
-    m_Duration: 1.200000000000001
+    m_Duration: 0.8686104610562317
     m_TimeScale: 1
     m_ParentTrack: {fileID: 8035224068857435404}
     m_EaseInDuration: 0
@@ -13052,7 +13052,7 @@ MonoBehaviour:
     m_Start: 7.640000000000002
     m_ClipIn: 0
     m_Asset: {fileID: -8144812964781213130}
-    m_Duration: 1.200000000000001
+    m_Duration: 0.8540889739990245
     m_TimeScale: 1
     m_ParentTrack: {fileID: 8035224068857435404}
     m_EaseInDuration: 0
@@ -13121,7 +13121,7 @@ MonoBehaviour:
     m_Start: 9.560000000000004
     m_ClipIn: 0
     m_Asset: {fileID: 4348409572392196807}
-    m_Duration: 1.200000000000001
+    m_Duration: 0.9599999999999955
     m_TimeScale: 1
     m_ParentTrack: {fileID: 8035224068857435404}
     m_EaseInDuration: 0
@@ -13190,7 +13190,7 @@ MonoBehaviour:
     m_Start: 11.480000000000006
     m_ClipIn: 0
     m_Asset: {fileID: 2823977600302895834}
-    m_Duration: 1.200000000000001
+    m_Duration: 0.9599999999999937
     m_TimeScale: 1
     m_ParentTrack: {fileID: 8035224068857435404}
     m_EaseInDuration: 0
@@ -13259,7 +13259,7 @@ MonoBehaviour:
     m_Start: 13.400000000000007
     m_ClipIn: 0
     m_Asset: {fileID: 7863832728397952238}
-    m_Duration: 1.200000000000001
+    m_Duration: 0.959999999999992
     m_TimeScale: 1
     m_ParentTrack: {fileID: 8035224068857435404}
     m_EaseInDuration: 0
@@ -13328,7 +13328,7 @@ MonoBehaviour:
     m_Start: 15.32000000000001
     m_ClipIn: 0
     m_Asset: {fileID: 2160363595743356702}
-    m_Duration: 1.1999999999999975
+    m_Duration: 0.959999999999992
     m_TimeScale: 1
     m_ParentTrack: {fileID: 8035224068857435404}
     m_EaseInDuration: 0
@@ -13397,7 +13397,7 @@ MonoBehaviour:
     m_Start: 17.240000000000013
     m_ClipIn: 0
     m_Asset: {fileID: 1046150092811243417}
-    m_Duration: 1.1999999999999957
+    m_Duration: 0.8412773132324176
     m_TimeScale: 1
     m_ParentTrack: {fileID: 8035224068857435404}
     m_EaseInDuration: 0
@@ -13463,7 +13463,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 18.31000000290574
+    m_Start: 18.320000002682207
     m_ClipIn: 0
     m_Asset: {fileID: -7919424392241006301}
     m_Duration: 0.23999999463558197
@@ -13532,7 +13532,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 20.23000000290574
+    m_Start: 20.24000000268221
     m_ClipIn: 0
     m_Asset: {fileID: -6639696300845841209}
     m_Duration: 0.23999999463558197
@@ -13601,7 +13601,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 20.95000000290574
+    m_Start: 20.960000002682207
     m_ClipIn: 0
     m_Asset: {fileID: -6819416780477839203}
     m_Duration: 0.23999999463558197
@@ -13670,7 +13670,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 22.87000000290574
+    m_Start: 22.88000000268221
     m_ClipIn: 0
     m_Asset: {fileID: -5701154187137594234}
     m_Duration: 0.23999999463558197
@@ -13739,7 +13739,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 22.150000002905742
+    m_Start: 22.16000000268221
     m_ClipIn: 0
     m_Asset: {fileID: 3912604263040352092}
     m_Duration: 0.23999999463558197
@@ -13808,7 +13808,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 28.630000002905746
+    m_Start: 28.640000002682207
     m_ClipIn: 0
     m_Asset: {fileID: -5626914900004135869}
     m_Duration: 0.23999999463558197
@@ -13877,7 +13877,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 29.83000000290575
+    m_Start: 29.84000000268221
     m_ClipIn: 0
     m_Asset: {fileID: -8840782525845659191}
     m_Duration: 0.23999999463558197
@@ -13946,7 +13946,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 30.550000002905747
+    m_Start: 30.56000000268221
     m_ClipIn: 0
     m_Asset: {fileID: -5531513043548545034}
     m_Duration: 0.23999999463558197
@@ -14015,7 +14015,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 27.910000002905747
+    m_Start: 27.920000002682208
     m_ClipIn: 0
     m_Asset: {fileID: 5090183182179433476}
     m_Duration: 0.23999999463558197
@@ -14153,7 +14153,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 43.27000000290576
+    m_Start: 43.280000002682215
     m_ClipIn: 0
     m_Asset: {fileID: 3853426741111295449}
     m_Duration: 0.23999999463558197
@@ -14222,7 +14222,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 43.99000000290576
+    m_Start: 44.000000002682214
     m_ClipIn: 0
     m_Asset: {fileID: -4002416789799571701}
     m_Duration: 0.23999999463558197
@@ -14291,7 +14291,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 45.19000000290576
+    m_Start: 45.200000002682216
     m_ClipIn: 0
     m_Asset: {fileID: -6465700377739764946}
     m_Duration: 0.23999999463558197
@@ -14360,7 +14360,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 45.91000000290576
+    m_Start: 45.920000002682215
     m_ClipIn: 0
     m_Asset: {fileID: -7926303349720761537}
     m_Duration: 0.23999999463558197
@@ -14498,7 +14498,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 36.31000000290575
+    m_Start: 36.32000000268221
     m_ClipIn: 0
     m_Asset: {fileID: -5665329257812535044}
     m_Duration: 0.23999999463558197
@@ -14567,7 +14567,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 37.510000002905755
+    m_Start: 37.52000000268221
     m_ClipIn: 0
     m_Asset: {fileID: -3795517220270200600}
     m_Duration: 0.23999999463558197
@@ -14636,7 +14636,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 38.230000002905754
+    m_Start: 38.24000000268221
     m_ClipIn: 0
     m_Asset: {fileID: -1029710436848932328}
     m_Duration: 0.23999999463558197
@@ -14705,7 +14705,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 35.590000002905754
+    m_Start: 35.60000000268221
     m_ClipIn: 0
     m_Asset: {fileID: 7383410404199966984}
     m_Duration: 0.23999999463558197
@@ -14774,7 +14774,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 63.43000000290578
+    m_Start: 63.440000002682204
     m_ClipIn: 0
     m_Asset: {fileID: -3106836302810659096}
     m_Duration: 0.23999999463558197
@@ -14843,7 +14843,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 58.630000002905774
+    m_Start: 58.6400000026822
     m_ClipIn: 0
     m_Asset: {fileID: -4973770024847683843}
     m_Duration: 0.23999999463558197
@@ -14912,7 +14912,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 59.590000002905775
+    m_Start: 59.600000002682215
     m_ClipIn: 0
     m_Asset: {fileID: -1376557305806228086}
     m_Duration: 0.23999999463558197
@@ -14981,7 +14981,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 66.31000000290578
+    m_Start: 66.3200000026822
     m_ClipIn: 0
     m_Asset: {fileID: 6972962027664357116}
     m_Duration: 0.23999999463558197
@@ -15050,7 +15050,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 67.27000000290579
+    m_Start: 67.28000000268221
     m_ClipIn: 0
     m_Asset: {fileID: -6503856651802232015}
     m_Duration: 0.23999999463558197
@@ -15119,7 +15119,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 90.31000000290581
+    m_Start: 90.3200000026822
     m_ClipIn: 0
     m_Asset: {fileID: -171326673167923498}
     m_Duration: 0.23999999463558197
@@ -15188,7 +15188,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 92.2300000029058
+    m_Start: 92.24000000268222
     m_ClipIn: 0
     m_Asset: {fileID: 6025012377664719516}
     m_Duration: 0.23999999463558197
@@ -15257,7 +15257,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 94.15000000290581
+    m_Start: 94.16000000268221
     m_ClipIn: 0
     m_Asset: {fileID: 8311760400774619106}
     m_Duration: 0.23999999463558197
@@ -15329,7 +15329,7 @@ MonoBehaviour:
     m_Start: 95.48000000000009
     m_ClipIn: 0
     m_Asset: {fileID: -6003474712537326402}
-    m_Duration: 1.1999999999999886
+    m_Duration: 0.9235962242632212
     m_TimeScale: 1
     m_ParentTrack: {fileID: 8035224068857435404}
     m_EaseInDuration: 0
@@ -15395,7 +15395,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 97.03000000290581
+    m_Start: 97.0400000026822
     m_ClipIn: 0
     m_Asset: {fileID: 1521573744147603887}
     m_Duration: 0.23999999463558197
@@ -15464,7 +15464,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 97.99000000290582
+    m_Start: 98.00000000268219
     m_ClipIn: 0
     m_Asset: {fileID: 1267787424160786565}
     m_Duration: 0.23999999463558197
@@ -15533,7 +15533,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 99.9100000029058
+    m_Start: 99.9200000026822
     m_ClipIn: 0
     m_Asset: {fileID: 2580713290742744105}
     m_Duration: 0.23999999463558197
@@ -15602,7 +15602,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 101.83000000290582
+    m_Start: 101.84000000268219
     m_ClipIn: 0
     m_Asset: {fileID: -8468898964982766990}
     m_Duration: 0.23999999463558197
@@ -15671,7 +15671,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 89.3500000029058
+    m_Start: 89.3600000026822
     m_ClipIn: 0
     m_Asset: {fileID: 1787134203000966259}
     m_Duration: 0.23999999463558197
@@ -15740,7 +15740,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 74.9500000029058
+    m_Start: 74.96000000268222
     m_ClipIn: 0
     m_Asset: {fileID: 5070380380495294038}
     m_Duration: 0.23999999463558197
@@ -15809,7 +15809,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 76.87000000290578
+    m_Start: 76.88000000268221
     m_ClipIn: 0
     m_Asset: {fileID: 26696307026418117}
     m_Duration: 0.23999999463558197
@@ -15878,7 +15878,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 78.7900000029058
+    m_Start: 78.80000000268222
     m_ClipIn: 0
     m_Asset: {fileID: -3128347967379690751}
     m_Duration: 0.23999999463558197
@@ -15947,7 +15947,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 73.99000000290579
+    m_Start: 74.00000000268221
     m_ClipIn: 0
     m_Asset: {fileID: -1741179910126151924}
     m_Duration: 0.23999999463558197
@@ -16016,7 +16016,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 82.6300000029058
+    m_Start: 82.6400000026822
     m_ClipIn: 0
     m_Asset: {fileID: -3516325765982860906}
     m_Duration: 0.23999999463558197
@@ -16085,7 +16085,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 81.6700000029058
+    m_Start: 81.68000000268222
     m_ClipIn: 0
     m_Asset: {fileID: 2020387637107496255}
     m_Duration: 0.23999999463558197
@@ -16154,7 +16154,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 70.17903410593668
+    m_Start: 70.03999999999999
     m_ClipIn: 0
     m_Asset: {fileID: -2885689411817918187}
     m_Duration: 1.002380950252217
@@ -16223,7 +16223,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\u2001"
   - m_Version: 1
-    m_Start: 85.53486874898275
+    m_Start: 85.40000000000002
     m_ClipIn: 0
     m_Asset: {fileID: 8815027924705509646}
     m_Duration: 1.002380950252217

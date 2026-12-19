@@ -180,10 +180,14 @@ Come Dypsloom usa le clip:
 | Tap | a **metà della clip** (inizio + durata / 2): con le tap di mezzo battito, 1/4 di battito dopo l'inizio |
 | Hold | testa a **inizio + mezzo battito**, rilascio a **fine − mezzo battito** (mezzo battito = HalfCrochet del BPM dell'asset) |
 
+**Finestra di colpo.** I prefab delle tap hanno `m_ActivateDeactivateTimeOffset` a (0,01, -0,01): la nota è colpibile da 10 ms prima dell'inizio della clip a 10 ms dopo la fine. Allarga solo la finestra, non sposta il momento perfetto (`TapNote.cs` modificato, vedi `DYPSLOOM_EDITS.md`). Quei 20 ms in più danno comunque *Bad* invece di *Miss*: per rendere il gioco più permissivo si alzano le soglie di `MyScoreSetting` (Perfect 35%, Good 50%, Great 70% di mezza clip).
+
 Il procedimento:
 1. **BPM giusto in due posti.** Nel *BPM dell'asset* (Inspector del chart) e nel *Tempo Track* (BPM + Offset = inizio dell'audio, poi genera i marker una volta sola). Il BPM dell'asset decide anche la velocità delle note (`RhythmDirector`: `ScaleNoteSpeedToBpm`, 0,07 × BPM) e il tempo delle hold.
 2. **Controlla la griglia sulla forma d'onda.** I marker on-beat devono cadere all'inizio dei colpi di cassa all'inizio, a metà e alla fine del brano. Se a fine brano la griglia "scivola", il BPM non è esatto.
+   **Se tutta la griglia è in anticipo o in ritardo della stessa quantità**, il BPM è giusto ma l'audio è tagliato nel punto sbagliato: si corregge il *Clip In* della clip audio, senza toccare griglia e note. Clip In è il punto del file da cui parte la traccia. TPazolite: 1,304 s (era 1,296, cioè 8 ms di silenzio prima del primo colpo).
 3. **Piazza le note in modo che il momento perfetto cada sul suono**, agganciato alla griglia. Per una tap: il **centro** della clip sul colpo. Per una hold: la testa mezzo battito dopo l'inizio della clip.
+   Nella Timeline i rombi mostrano già il momento perfetto: per le tap sono al centro della clip, per le hold sulla testa e sul rilascio veri, cioè mezzo battito dentro la clip. La fascia sbiadita ai lati di una hold è il mezzo battito di "rincorsa". Basta mettere il rombo sul colpo nella forma d'onda. Fino al 2026-12-19 i rombi delle hold erano disegnati sui bordi della clip e facevano sembrare le hold in ritardo; ora li disegna `RhythmClipEditor.cs` di Dypsloom, modificato (vedi `DYPSLOOM_EDITS.md`).
 4. **Nessuna compensazione della latenza nel chart.** Quella la gestisce la calibrazione. La frase della documentazione Dypsloom ("the sound happen a little bit after it is shown in the waveform") riguarda l'**ascolto in anteprima nell'Editor**: lì il suono esce in ritardo, quindi non correggere a orecchio.
 5. **Verifica** con *Tools → MyDEMO → Chart Aligner*: *Analizza* deve dire "suono sul MOMENTO PERFETTO, compensazione 0 ms" e tutte le note sulla griglia.
 
@@ -193,7 +197,8 @@ Il procedimento:
 - **Applica** sposta le clip (Ctrl+Z annulla) e poi bisogna salvare con Ctrl+S. *Seleziona nella Timeline le note da controllare* evidenzia quelle saltate.
 - **Come sceglie le ipotesi.** Se meno di metà delle note è già sulla griglia, il chart è "vecchio stile" e il suono è sull'inizio delle clip; altrimenti è sul momento perfetto. La compensazione è quella che mette più note su battiti e mezzi battiti. Nei chart vecchio stile le hold a volte sono spostate di un sedicesimo rispetto alle tap: per ognuna lo strumento sceglie, tra le due posizioni possibili, quella su battito o mezzo battito, la applica e la elenca come "hold da verificare".
 - **Margine di incertezza:** 0,2 di default. Nei brani veloci (195 BPM) lascia molte note da controllare; con 0,1 ne aggancia di più.
-- **Stato a dicembre 2026:** i chart di MyDEMO hanno il suono sull'**inizio** delle clip, quindi il momento perfetto è in ritardo di circa 35-75 ms secondo il BPM. Ápeiron ha il BPM dell'asset a 140 ma il brano è a **125**.
+- **Dopo l'allineamento** restano in elenco anche le hold con il *rilascio* fuori griglia: è normale, la fine di una hold è una scelta e non un attacco. Non premere *Applica* in automatico su un chart già sistemato: in Ápeiron Hard, per esempio, sposterebbe un rullo voluto (41,24 → 41,34 → 41,41 s).
+- **Stato al 2026-12-19:** tutti i 15 chart sono allineati, con il momento perfetto sull'attacco (verificato sull'audio: 0-4 ms). Ápeiron è a 125 BPM anche nell'asset.
 
 ---
 
@@ -287,6 +292,8 @@ Il 16:9 è voluto: l'interfaccia è progettata per 1920×1080 (CanvasScaler con 
 | 2026-12-02 | C4: `DifficultyConfigSO` e `DifficultySettings` (eliminati `LevelScoreSO`, `DifficultyAmountSO`, `ChartsManager`); C6: convenzione dei nomi degli eventi (`EVENTS.md`) |
 | 2026-12-03 | C5: carte con base `CardEffectSO`, enum degli effetti, `nextLevel`, classe `Card`. C7: `GameloopManager` diviso in regista + `MultiplierManager`, `EuphoriaManager`, `ErrorManager`, `CardPoolManager`. Creato questo file |
 | 2026-12-04 | Scelta della carta: `GameloopManager.HandleCardChosen` (`Player.AddCard` + `NextLevel`), `UIManager` chiude il proprio pannello; tolto `GetCardChoosingPanel`. Aggiunta la sezione "Ambiente di sviluppo" (estensioni C# bloccate) |
+| 2026-12-19 | Tutti i chart riallineati sull'attacco dei suoni; momento perfetto delle tap al centro esatto della clip (`TapNote.cs` di Dypsloom, *Chart Aligner*); Clip In di TPazolite a 1,304 |
+| 2026-12-19 | Timeline: i rombi delle hold sono disegnati sulla testa e sul rilascio veri, mezzo battito dentro la clip (`RhythmClipEditor.cs` di Dypsloom) |
 | 2026-12-14 | Strumento Editor *Chart Aligner* (analisi e allineamento delle note alla griglia); metodo per piazzare le note (sezione 5) |
 | 2026-12-13 | Fix del volume dopo il ritorno al menu (`AudioManager`); avviso nella calibrazione con Master o SFX a 0; Exit nascosto nel browser; template web `Fit16x9` |
 | 2026-12-05 | Punto E: prima build web di prova. Provati e poi tolti il tempo livellato delle note e la diagnostica `TimingDiagnostics`: nel browser il gioco era già regolare. Creato `GAME_VISION.md` (visione e titolo) |

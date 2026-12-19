@@ -40,7 +40,8 @@ public class ChartAlignerWindow : EditorWindow{
         public TrackAsset track;
         public bool isHold;
         public double offsetStart, offsetEnd; //m_ActivateDeactivateTimeOffset del prefab
-        public double PerfectHead(double halfCrochet) => isHold ? clip.start + offsetStart + halfCrochet : clip.start + offsetStart + clip.duration / 2.0;
+        //tap: centro esatto della clip (l'offset del prefab allarga solo la finestra di colpo, vedi TapNote.OnTriggerInput)
+        public double PerfectHead(double halfCrochet) => isHold ? clip.start + offsetStart + halfCrochet : clip.start + clip.duration / 2.0;
         public double PerfectRelease(double halfCrochet) => clip.end + offsetEnd - halfCrochet;
     }
 
@@ -352,7 +353,7 @@ public class ChartAlignerWindow : EditorWindow{
                 move.newDuration = newEnd - move.newStart;
                 if(release - head < beatLength / 4.0 - 0.0001){ move.skipReason = "hold troppo corta dopo l'aggancio"; move.reviewNote = null; continue; }
             }else{
-                move.newStart = head - n.offsetStart - n.clip.duration / 2.0;
+                move.newStart = head - n.clip.duration / 2.0;
                 move.newDuration = n.clip.duration;
             }
             used.Add(key);
