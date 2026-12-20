@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DifficultyConfigSO
   levelScoreGoals: a0860100f0490200605b0300e0930400237a0800
   maxErrorLimit: 20
-  canSkipSongs: 1
+  canSkipSongs: 0
   hasVfxOption: 1
   songCharts:
   - {fileID: 11400000, guid: e636793492644454aa42b384059176d6, type: 2}

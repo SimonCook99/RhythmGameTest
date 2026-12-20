@@ -280,6 +280,11 @@ I profili Web hanno una **copia propria** di nome, azienda e versione: quando ca
 
 Il 16:9 è voluto: l'interfaccia è progettata per 1920×1080 (CanvasScaler con Match Width), e su schermi più larghi i pulsanti in basso verrebbero tagliati.
 
+**Limite di risoluzione a 1080p: rimandato di proposito (2026-12-19).** A schermo intero il gioco viene disegnato alla risoluzione piena dello schermo (in 2K sono 4 volte i pixel del riquadro 1280×720), quindi con una scheda grafica debole può andare a scatti. Si può limitare la risoluzione a 1080p e lasciare che il browser ingrandisca l'immagine.
+- **Perché non è applicato:** aiuta solo chi ha uno schermo più grande di 1080p *e* una scheda debole (su schermi 1080p o più piccoli non cambia nulla), ammorbidisce un po' testi e interfaccia in 2K, e la pagina itch consiglia già la versione Windows.
+- **Quando applicarlo:** se i giocatori segnalano scatti eccessivi a schermo intero. Prima va chiesto se nel riquadro piccolo il gioco è fluido: se scatta anche lì, la causa non è la risoluzione. Vanno chiesti anche monitor, scheda grafica, browser e se l'accelerazione hardware è attiva.
+- **Come (da provare):** in `index.html`, dentro `config`, impostare `devicePixelRatio` al minimo tra `window.devicePixelRatio` e `1080 / altezza CSS del canvas`, aggiornandolo quando si passa a schermo intero. Va modificato nel template `Fit16x9` per le build future; per una build già fatta basta cambiare il suo `index.html` e rifare lo zip.
+
 ---
 
 ## 8. Storico
@@ -292,6 +297,7 @@ Il 16:9 è voluto: l'interfaccia è progettata per 1920×1080 (CanvasScaler con 
 | 2026-12-02 | C4: `DifficultyConfigSO` e `DifficultySettings` (eliminati `LevelScoreSO`, `DifficultyAmountSO`, `ChartsManager`); C6: convenzione dei nomi degli eventi (`EVENTS.md`) |
 | 2026-12-03 | C5: carte con base `CardEffectSO`, enum degli effetti, `nextLevel`, classe `Card`. C7: `GameloopManager` diviso in regista + `MultiplierManager`, `EuphoriaManager`, `ErrorManager`, `CardPoolManager`. Creato questo file |
 | 2026-12-04 | Scelta della carta: `GameloopManager.HandleCardChosen` (`Player.AddCard` + `NextLevel`), `UIManager` chiude il proprio pannello; tolto `GetCardChoosingPanel`. Aggiunta la sezione "Ambiente di sviluppo" (estensioni C# bloccate) |
+| 2026-12-19 | Annotato il limite di risoluzione a 1080p per la build web, rimandato di proposito (sezione 7) |
 | 2026-12-19 | Tutti i chart riallineati sull'attacco dei suoni; momento perfetto delle tap al centro esatto della clip (`TapNote.cs` di Dypsloom, *Chart Aligner*); Clip In di TPazolite a 1,304 |
 | 2026-12-19 | Timeline: i rombi delle hold sono disegnati sulla testa e sul rilascio veri, mezzo battito dentro la clip (`RhythmClipEditor.cs` di Dypsloom) |
 | 2026-12-14 | Strumento Editor *Chart Aligner* (analisi e allineamento delle note alla griglia); metodo per piazzare le note (sezione 5) |
